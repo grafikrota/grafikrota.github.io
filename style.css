@@ -88,3 +88,29 @@ footer.bottom a:hover { color: var(--text); }
   nav.links { display: none; }
   article.doc h1 { font-size: 30px; }
 }
+
+/* kayan fiyat şeridi (assets/ticker.js) */
+.ticker { height: 0; overflow: hidden; background: #08101F; border-bottom: 1px solid var(--line); transition: height .3s; }
+.ticker.ready { height: 40px; }
+.ticker-track { display: flex; width: max-content; animation: tick 120s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker .tr { display: flex; align-items: center; height: 40px; flex-shrink: 0; }
+.ticker .tg { color: var(--navy); background: var(--gold); font-size: 11.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; border-radius: 6px; padding: 2px 8px; margin: 0 10px 0 18px; white-space: nowrap; }
+.ticker .ti { display: inline-flex; align-items: baseline; gap: 7px; padding: 0 14px; font-size: 14px; white-space: nowrap; color: var(--text); border-radius: 6px; transition: background .6s; }
+.ticker .ti:hover { text-decoration: none; background: var(--panel); }
+.ticker .ts { font-weight: 700; }
+.ticker .tp { font-variant-numeric: tabular-nums; color: #D5DBE7; }
+.ticker .tc { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ticker .tc.up { color: var(--green); }
+.ticker .tc.down { color: #E5566B; }
+.ticker .tc.flat { color: var(--muted); }
+.ticker .ti.flash-up { animation: fu 1.2s; }
+.ticker .ti.flash-down { animation: fd 1.2s; }
+.ticker .tn { color: var(--muted); font-size: 12px; padding: 0 28px; white-space: nowrap; }
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes fu { from { background: rgba(47,208,138,.28); } to { background: transparent; } }
+@keyframes fd { from { background: rgba(229,86,107,.28); } to { background: transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  .ticker { overflow-x: auto; }
+  .ticker-track { animation: none; }
+}
