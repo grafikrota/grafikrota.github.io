@@ -1,10 +1,11 @@
 /* GrafikRota kayan fiyat şeridi.
    Döviz, emtia, BIST 30 ve ABD: sunucudaki ticker.json (dakikada bir; BIST 15 dk gecikmeli).
-   Kripto: aynı dosyadan gelir, ayrıca Binance WebSocket ile tarayıcıda canlı güncellenir. */
+   Kripto: aynı dosyadan gelir, ayrıca Binance WebSocket ile tarayıcıda canlı güncellenir.
+   Veriyi "gr:data" / "gr:live" olaylarıyla portal.js'e (piyasa kartları) da iletir. */
 (function () {
   "use strict";
   var SRC = "https://84-200-128-159.sslip.io/ticker.json";
-  var GROUPS = [["doviz", "Döviz"], ["emtia", "Emtia"], ["kripto", "Kripto"], ["bist", "BIST 30"], ["abd", "ABD"]];
+  var GROUPS = [["endeks", "Endeks"], ["doviz", "Döviz"], ["emtia", "Emtia"], ["kripto", "Kripto"], ["bist", "BIST 30"], ["abd", "ABD"]];
   var SPEED = 70; // piksel / saniye
   var track = document.getElementById("tickerTrack");
   if (!track) return;
@@ -14,7 +15,7 @@
   function fmt(p, unit, fx) {
     var d = fx ? 4 : p >= 1 ? 2 : p >= 0.01 ? 4 : 6;
     var s = p.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
-    return unit === "$" ? "$" + s : s + " ₺";
+    return unit === "$" ? "$" + s : unit ? s + " " + unit : s;
   }
 
   function pct(c) {
@@ -86,10 +87,12 @@
       if (last[m.s] && now - last[m.s] < 1500) return; // saniyede bir yeter
       last[m.s] = now;
       var p = parseFloat(m.c), o = parseFloat(m.o);
+      var c = o ? (p / o - 1) * 100 : 0;
       track.querySelectorAll('[data-b="' + m.s + '"]').forEach(function (el) {
         el.setAttribute("data-live", "1");
-        setItem(el, p, o ? (p / o - 1) * 100 : 0, "$");
+        setItem(el, p, c, "$");
       });
+      window.dispatchEvent(new CustomEvent("gr:live", { detail: { b: m.s, p: p, c: c } }));
     };
     ws.onclose = function () { wsKeys = ""; };
   }
@@ -97,7 +100,11 @@
   function load() {
     fetch(SRC, { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-      .then(function (d) { document.getElementById("ticker").classList.add("ready"); apply(d); })
+      .then(function (d) {
+        document.getElementById("ticker").classList.add("ready");
+        apply(d);
+        window.dispatchEvent(new CustomEvent("gr:data", { detail: d })); // piyasa kartları (portal.js)
+      })
       .catch(function () { /* veri gelmezse şerit gizli kalır */ });
   }
 

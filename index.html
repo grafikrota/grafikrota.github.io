@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GrafikRota — Piyasada yönünü bul</title>
-  <meta name="description" content="Kripto, BIST, ABD hisseleri, emtia ve döviz için ücretsiz teknik analiz grafikleri. Telegram'da /analiz yaz, grafiğin hazır.">
+  <title>GrafikRota — Canlı piyasalar, teknik analiz ve ekonomi gündemi</title>
+  <meta name="description" content="Canlı BIST 100, dolar, euro, gram altın, Bitcoin fiyatları; günün ekonomi haberleri, haftalık ekonomik takvim ve ücretsiz teknik analiz grafikleri.">
   <meta property="og:title" content="GrafikRota — Piyasada yönünü bul">
   <meta property="og:description" content="Ücretsiz teknik analiz grafikleri: EMA, Bollinger, RSI, MACD, destek/direnç.">
   <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://grafikrota.com/">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="ticker" id="ticker" aria-label="Piyasa fiyatları"><div class="ticker-track" id="tickerTrack"></div></div>
@@ -20,15 +20,25 @@
     <div class="wrap">
       <a class="brand" href="./"><img src="assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
       <nav class="links">
+        <a href="#ozet">Piyasalar</a>
+        <a href="#videolar">Videolar</a>
+        <a href="#gundem">Gündem</a>
+        <a href="#takvim">Takvim</a>
         <a href="#nasil">Nasıl çalışır</a>
-        <a href="#piyasalar">Piyasalar</a>
-        <a href="gizlilik.html">Gizlilik</a>
-        <a href="kullanim-sartlari.html">Kullanım şartları</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
       </nav>
     </div>
   </header>
 
   <main>
+    <section class="mkt" id="ozet" aria-labelledby="ozetBaslik">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="ozetBaslik">Piyasa özeti</h2><span class="sec-note" id="cardsTime"></span></div>
+        <div class="mcards" id="marketCards"></div>
+        <p class="fine">BIST ve döviz verileri gecikmeli olabilir · Kripto canlı · Yatırım tavsiyesi değildir</p>
+      </div>
+    </section>
+
     <div class="wrap">
       <section class="hero">
         <div>
@@ -46,6 +56,29 @@
         <img class="shot" src="assets/ornek-grafik.jpg" width="1080" height="1350" alt="GrafikRota örnek BTC grafiği: mumlar, EMA çizgileri, Bollinger bandı, RSI ve MACD panelleri">
       </section>
     </div>
+
+    <section class="block" id="videolar" hidden>
+      <div class="wrap">
+        <div class="sec-head"><h2>Günün videoları</h2><a class="sec-link" href="https://www.youtube.com/@grafikrota">Tümü YouTube'da →</a></div>
+        <p class="sub">BIST açılışı, ABD açılışı ve akşam kripto görünümü; her gün kısa ve sesli.</p>
+        <div class="vgrid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap news-cal">
+        <div id="gundem">
+          <div class="sec-head"><h2>Ekonomi gündemi</h2></div>
+          <ul class="nw" id="newsList"><li class="nw-empty">Manşetler yükleniyor…</li></ul>
+          <p class="fine">Başlıklar AA, TRT Haber ve NTV'den derlenir; haberin tamamı kaynağında açılır.</p>
+        </div>
+        <div id="takvim">
+          <div class="sec-head"><h2>Ekonomik takvim</h2></div>
+          <ul class="cal" id="calList"><li class="nw-empty">Takvim yükleniyor…</li></ul>
+          <p class="fine">Saatler Türkiye saatidir · Bu haftanın önemli verileri ve merkez bankası konuşmaları.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="block" id="nasil">
       <div class="wrap">
@@ -94,6 +127,7 @@
       </nav>
     </div>
   </footer>
-  <script src="ticker.js?v=2" defer></script>
+  <script src="portal.js?v=1" defer></script>
+  <script src="ticker.js?v=3" defer></script>
 </body>
 </html>
