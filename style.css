@@ -317,3 +317,8 @@ details.faq p { margin: 8px 0 0; }
   .ha-kpi span { font-size: 22px; }
   .calc { grid-template-columns: 1fr; }
 }
+.rh-fig { margin: 22px 0; }
+.rh-fig img { width: 100%; max-width: 560px; height: auto; display: block; border-radius: 16px; border: 1px solid var(--line); }
+.rh-fig figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.rh ol { padding-left: 22px; }
+.rh ol li { margin: 6px 0; color: #D5DBE7; }

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bollinger Bantları Nedir, Nasıl Yorumlanır? (20, 2) | GrafikRota</title>
+  <meta name="description" content="Bollinger bantları nasıl hesaplanır, üst ve alt bant ne anlama gelir? Bant daralması (sıkışma), banda dokunma ve bant dışı kapanışlar nasıl yorumlanır, örneklerle.">
+  <meta property="og:title" content="Bollinger Bantları Nedir, Nasıl Yorumlanır? (20, 2) | GrafikRota">
+  <meta property="og:description" content="Bollinger bantları nasıl hesaplanır, üst ve alt bant ne anlama gelir? Bant daralması (sıkışma), banda dokunma ve bant dışı kapanışlar nasıl yorumlanır, örneklerle.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/rehber/bollinger-bantlari.html">
+  <link rel="canonical" href="https://grafikrota.com/rehber/bollinger-bantlari.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=7">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrafikRota", "item": "https://grafikrota.com/"}, {"@type": "ListItem", "position": 2, "name": "Rehber", "item": "https://grafikrota.com/rehber/"}, {"@type": "ListItem", "position": 3, "name": "Bollinger bantları nedir, nasıl yorumlanır?", "item": "https://grafikrota.com/rehber/bollinger-bantlari.html"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "Bollinger bantları nedir, nasıl yorumlanır?", "description": "Bollinger bantları nasıl hesaplanır, üst ve alt bant ne anlama gelir? Bant daralması (sıkışma), banda dokunma ve bant dışı kapanışlar nasıl yorumlanır, örneklerle.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "tr", "author": {"@type": "Organization", "name": "GrafikRota", "url": "https://grafikrota.com/"}, "publisher": {"@type": "Organization", "name": "GrafikRota", "logo": {"@type": "ImageObject", "url": "https://grafikrota.com/assets/logo-512.png"}}, "mainEntityOfPage": "https://grafikrota.com/rehber/bollinger-bantlari.html"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Fiyat üst banda dokunursa düşer mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır, bu kesin bir satış sinyali değildir. Güçlü yükseliş trendlerinde fiyat uzun süre üst bandın yakınında ilerleyebilir. Üst banda yakınlık, fiyatın kısa vadede ortalamadan uzaklaştığını gösterir."}}, {"@type": "Question", "name": "Bollinger sıkışması ne demek?", "acceptedAnswer": {"@type": "Answer", "text": "Bantların belirgin şekilde daralmasıdır. Fiyat hareketlerinin küçüldüğünü gösterir ve çoğu zaman daha büyük bir hareketten önce görülür; ancak hareketin yönünü söylemez."}}, {"@type": "Question", "name": "Bollinger ayarı (20, 2) ne demek?", "acceptedAnswer": {"@type": "Answer", "text": "Orta bant 20 mumluk basit ortalamadır; üst ve alt bantlar bu ortalamanın 2 standart sapma yukarısına ve aşağısına çizilir."}}]}]</script>
+</head>
+<body data-yorum="son">
+  <div class="ticker" id="ticker" aria-label="Piyasa fiyatları"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="../#ozet">Piyasalar</a>
+        <a href="../grafik.html">Grafik çiz</a>
+        <a href="../piyasa/">Varlıklar</a>
+        <a href="../halka-arz/">Halka arz</a>
+        <a href="../rehber/" aria-current="page">Rehber</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <nav class="crumb" aria-label="Konum"><a href="../">Ana sayfa</a> › <a href="./">Rehber</a> › <span>Bollinger bantları nedir, nasıl yorumlanır?</span></nav>
+    <article class="doc rh">
+      <h1>Bollinger bantları nedir, nasıl yorumlanır?</h1>
+      <p class="meta">GrafikRota · 30 Kasım 2026</p>
+<p class="lead">GrafikRota grafiklerinde fiyatın etrafındaki gri, gölgeli alan Bollinger bandıdır. Bu bant iki soruya cevap verir: Fiyat şu an ne kadar oynak, ve son dönemin ortalamasına göre ne kadar uzaklaşmış?</p>
+
+<h2>Bollinger bantları nasıl hesaplanır?</h2>
+<p>Bollinger bantları üç çizgiden oluşur. Grafiklerimizde standart ayar olan <strong>(20, 2)</strong> kullanılır:</p>
+<ul>
+  <li><strong>Orta bant:</strong> Son 20 mumun basit hareketli ortalaması.</li>
+  <li><strong>Üst bant:</strong> Orta bant + 2 × standart sapma.</li>
+  <li><strong>Alt bant:</strong> Orta bant − 2 × standart sapma.</li>
+</ul>
+<p>Standart sapma, fiyatların ortalamadan ne kadar dağıldığının ölçüsüdür. Fiyatlar çok oynadığında standart sapma büyür ve bantlar açılır; fiyat sakinleştiğinde bantlar daralır. Yani bantlar sabit değil, piyasanın oynaklığına göre nefes alıp verir.</p>
+
+<figure class="rh-fig">
+  <img src="../assets/rehber/ornek-btc.webp" width="900" height="1125" loading="lazy" alt="Bitcoin günlük grafiğinde fiyatın etrafındaki gri Bollinger bandı">
+  <figcaption>Gri gölgeli alan: Bollinger bandı (20, 2). Bantların genişleyip daraldığı dönemlere dikkat et.</figcaption>
+</figure>
+
+<h2>Bant genişliği: oynaklık</h2>
+<h3>Geniş bantlar</h3>
+<p>Bantlar açıldığında fiyat büyük hareketler yapıyordur; bu genellikle güçlü bir yükseliş ya da düşüşün içinde görülür.</p>
+<h3>Dar bantlar (sıkışma)</h3>
+<p>Bantların belirgin şekilde daraldığı dönemlere <strong>sıkışma</strong> denir. Piyasa sakinleşmiştir ve bu sakinlik çoğu zaman daha büyük bir hareketten önce görülür. Ancak sıkışma yönü söylemez: Kırılım yukarı da olabilir, aşağı da. Yön için <a href="ema-hareketli-ortalama.html">trend</a> ve <a href="destek-direnc.html">destek-direnç</a> seviyelerine bakmak gerekir.</p>
+
+<h2>Fiyatın bant içindeki konumu</h2>
+<p>GrafikRota'nın yorumundaki "Bollinger" satırı, fiyatın bandın neresinde olduğunu söyler:</p>
+<ul>
+  <li><strong>"Fiyat üst banda yakın":</strong> Fiyat kısa vadede ortalamanın belirgin şekilde üzerinde. Yükseliş güçlü olabilir; ama kısa vadede ortalamaya doğru geri çekilme ihtimali de artmıştır.</li>
+  <li><strong>"Fiyat alt banda yakın":</strong> Fiyat ortalamanın belirgin şekilde altında. Düşüş güçlü olabilir; ama kısa vadeli bir tepki yükselişi de görülebilir.</li>
+  <li><strong>"Fiyat bantların ortasında":</strong> Fiyat orta banda yakın; kısa vadede belirgin bir aşırılık yok.</li>
+  <li><strong>"Fiyat üst/alt bandın dışında":</strong> Fiyat 2 standart sapmanın da ötesine geçmiş; bu olağandışı güçlü bir hareketi gösterir.</li>
+</ul>
+
+<h2>Banda dokunmak sinyal mi?</h2>
+<p>Yaygın bir yanlış, fiyat üst banda değince "sat", alt banda değince "al" demektir. Güçlü trendlerde fiyat haftalarca üst bandın kenarından yükselebilir; buna <strong>bant boyunca yürüme</strong> denir. Düşüş trendinde de fiyat alt bandı izleyerek düşmeye devam edebilir.</p>
+<p>Daha anlamlı okuma, bant temasını trendle birlikte değerlendirmektir:</p>
+<ul>
+  <li>Yükseliş trendinde (fiyat EMA'ların üzerinde) orta banda geri çekilmeler sık görülür.</li>
+  <li>Yatay piyasada fiyat bantlar arasında gidip gelebilir; bu durumda bantlar kabaca bir aralık sınırı gibi davranır.</li>
+  <li>Bant dışına taşan bir kapanıştan sonra fiyatın tekrar bandın içine dönmesi, hareketin hız kestiğine işaret edebilir.</li>
+</ul>
+
+<h2>Bollinger'ı diğer göstergelerle birlikte kullan</h2>
+<p>Bollinger bantları fiyatın oynaklığını ve göreceli konumunu gösterir; momentumu değil. Fiyat üst bandın yakınındayken <a href="rsi-nedir.html">RSI</a> aşırı alım bölgesindeyse ve <a href="macd-nedir.html">MACD</a> histogramı küçülüyorsa, yükselişin yorulduğuna dair işaretler birbirini destekliyor demektir. Bunlar yine kesinlik değil, olasılık sunar.</p>
+
+<h2>Dene</h2>
+<p>Telegram'da <span class="cmd">/analiz eth</span> ya da <span class="cmd">/analiz altın</span> yaz; grafikte gri bandın genişliğine ve yorumdaki Bollinger satırına bak. Farklı zaman dilimlerinde (1 saat, 4 saat, 1 gün) bantların nasıl değiştiğini karşılaştırmak iyi bir alıştırmadır.</p>
+<p class="notice">Bu rehber eğitim amaçlıdır, <strong>yatırım tavsiyesi değildir</strong>.</p>
+
+      <h2>Sık sorulan sorular</h2>
+<details class="faq"><summary>Fiyat üst banda dokunursa düşer mi?</summary><p>Hayır, bu kesin bir satış sinyali değildir. Güçlü yükseliş trendlerinde fiyat uzun süre üst bandın yakınında ilerleyebilir. Üst banda yakınlık, fiyatın kısa vadede ortalamadan uzaklaştığını gösterir.</p></details><details class="faq"><summary>Bollinger sıkışması ne demek?</summary><p>Bantların belirgin şekilde daralmasıdır. Fiyat hareketlerinin küçüldüğünü gösterir ve çoğu zaman daha büyük bir hareketten önce görülür; ancak hareketin yönünü söylemez.</p></details><details class="faq"><summary>Bollinger ayarı (20, 2) ne demek?</summary><p>Orta bant 20 mumluk basit ortalamadır; üst ve alt bantlar bu ortalamanın 2 standart sapma yukarısına ve aşağısına çizilir.</p></details>
+    </article>
+    <div class="gp-cta">
+      <div>
+        <strong>Yeni halka arzları ilk sen öğren</strong>
+        <span>SPK onayı çıktığında Telegram kanalımızda duyuruyoruz; halka arz hisselerinin grafiğini de <span class="cmd">/analiz KOD</span> ile isteyebilirsin.</span>
+      </div>
+      <a class="btn primary" href="https://t.me/grafikrota">Kanala katıl</a>
+    </div>
+
+    <section class="vp-rel"><h2>Diğer rehberler</h2><ul class="rh-list"><li><a href="grafik-nasil-okunur.html">Teknik analiz grafiği nasıl okunur?</a></li><li><a href="halka-arz-nedir.html">Halka arz nedir, nasıl katılınır?</a></li><li><a href="halka-arz-kac-lot-duser.html">Halka arzda kaç lot düşer?</a></li><li><a href="ema-hareketli-ortalama.html">EMA nedir? EMA 20, 50 ve 200 ile trend okuma</a></li><li><a href="rsi-nedir.html">RSI nedir, nasıl yorumlanır?</a></li><li><a href="macd-nedir.html">MACD nedir, nasıl kullanılır?</a></li><li><a href="destek-direnc.html">Destek ve direnç nasıl belirlenir?</a></li><li><a href="../halka-arz/">Halka arz takvimi ve getiriler</a></li></ul></section>
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:grafikrota.tr@gmail.com">grafikrota.tr@gmail.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="../gizlilik.html">Gizlilik</a>
+        <a href="../kullanim-sartlari.html">Kullanım şartları</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../halka.js?v=2" defer></script>
+  <script src="../ticker.js?v=3" defer></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teknik Analiz Grafiği Nasıl Okunur? Mum, EMA, Bollinger, RSI ve MACD | GrafikRota</title>
+  <meta name="description" content="Borsa ve kripto grafiklerini okumayı öğren: mum çubukları, EMA 20/50/200, Bollinger bantları, RSI, MACD ve destek-direnç seviyeleri tek bir grafikte nasıl birlikte yorumlanır?">
+  <meta property="og:title" content="Teknik Analiz Grafiği Nasıl Okunur? Mum, EMA, Bollinger, RSI ve MACD | GrafikRota">
+  <meta property="og:description" content="Borsa ve kripto grafiklerini okumayı öğren: mum çubukları, EMA 20/50/200, Bollinger bantları, RSI, MACD ve destek-direnç seviyeleri tek bir grafikte nasıl birlikte yorumlanır?">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/rehber/grafik-nasil-okunur.html">
+  <link rel="canonical" href="https://grafikrota.com/rehber/grafik-nasil-okunur.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=7">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrafikRota", "item": "https://grafikrota.com/"}, {"@type": "ListItem", "position": 2, "name": "Rehber", "item": "https://grafikrota.com/rehber/"}, {"@type": "ListItem", "position": 3, "name": "Teknik analiz grafiği nasıl okunur?", "item": "https://grafikrota.com/rehber/grafik-nasil-okunur.html"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "Teknik analiz grafiği nasıl okunur?", "description": "Borsa ve kripto grafiklerini okumayı öğren: mum çubukları, EMA 20/50/200, Bollinger bantları, RSI, MACD ve destek-direnç seviyeleri tek bir grafikte nasıl birlikte yorumlanır?", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "tr", "author": {"@type": "Organization", "name": "GrafikRota", "url": "https://grafikrota.com/"}, "publisher": {"@type": "Organization", "name": "GrafikRota", "logo": {"@type": "ImageObject", "url": "https://grafikrota.com/assets/logo-512.png"}}, "mainEntityOfPage": "https://grafikrota.com/rehber/grafik-nasil-okunur.html"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Teknik analiz tek başına yeterli mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Teknik analiz fiyat ve işlem geçmişine bakar; şirketin finansalları, haberler ve genel piyasa koşulları da fiyatı etkiler. Göstergeler bir olasılık resmi çizer, kesinlik vermez."}}, {"@type": "Question", "name": "Hangi zaman dilimini kullanmalıyım?", "acceptedAnswer": {"@type": "Answer", "text": "Kısa vadeli işlemler için 1 saatlik ve 4 saatlik, genel eğilimi görmek için günlük grafik daha uygundur. Aynı göstergeler her zaman diliminde çalışır; farklı zaman dilimlerinin aynı yönü göstermesi sinyali güçlendirir."}}, {"@type": "Question", "name": "Göstergeler birbiriyle çelişirse ne yapmalıyım?", "acceptedAnswer": {"@type": "Answer", "text": "Çelişki, piyasanın kararsız olduğunu gösterir. Örneğin trend yukarı ama RSI aşırı alımdaysa yükseliş sürebilir ama geri çekilme riski de artmıştır. Böyle dönemlerde destek ve direnç seviyelerini izlemek daha anlamlıdır."}}]}]</script>
+</head>
+<body data-yorum="son">
+  <div class="ticker" id="ticker" aria-label="Piyasa fiyatları"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="../#ozet">Piyasalar</a>
+        <a href="../grafik.html">Grafik çiz</a>
+        <a href="../piyasa/">Varlıklar</a>
+        <a href="../halka-arz/">Halka arz</a>
+        <a href="../rehber/" aria-current="page">Rehber</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <nav class="crumb" aria-label="Konum"><a href="../">Ana sayfa</a> › <a href="./">Rehber</a> › <span>Teknik analiz grafiği nasıl okunur?</span></nav>
+    <article class="doc rh">
+      <h1>Teknik analiz grafiği nasıl okunur?</h1>
+      <p class="meta">GrafikRota · 30 Kasım 2026</p>
+<p class="lead">Bir teknik analiz grafiği ilk bakışta karmaşık görünür: mumlar, renkli çizgiler, bantlar, altta iki ayrı panel. Ama her parçanın tek bir sorusu vardır. Bu rehberde GrafikRota'nın Telegram'da ve sitede çizdiği grafiği parça parça okuyoruz.</p>
+
+<figure class="rh-fig">
+  <img src="../assets/rehber/ornek-thyao.webp" width="900" height="1125" loading="lazy" alt="GrafikRota THYAO günlük grafiği: mum çubukları, EMA 20/50/200, Bollinger bandı, destek ve direnç çizgileri, RSI ve MACD panelleri">
+  <figcaption>Örnek: THYAO günlük grafiği. Üstte fiyat paneli, altta RSI ve MACD panelleri.</figcaption>
+</figure>
+
+<h2>1. Mum çubukları: fiyat ne yaptı?</h2>
+<p>Grafiğin ana panelindeki her mum, seçtiğin zaman diliminin bir dilimini (1 saat, 4 saat ya da 1 gün) gösterir. Mumun gövdesi o dilimin <strong>açılış</strong> ve <strong>kapanış</strong> fiyatı arasını, ince fitilleri ise o dilimde görülen <strong>en yüksek</strong> ve <strong>en düşük</strong> fiyatı gösterir.</p>
+<ul>
+  <li><strong>Yeşil mum:</strong> Kapanış açılıştan yüksek, yani fiyat o dilimde yükseldi.</li>
+  <li><strong>Kırmızı mum:</strong> Kapanış açılıştan düşük, yani fiyat düştü.</li>
+  <li><strong>Uzun fitil:</strong> Fiyat o yöne gitmiş ama geri itilmiş demektir; örneğin uzun alt fitil, düşüşün alıcılar tarafından karşılandığını gösterebilir.</li>
+</ul>
+
+<h2>2. EMA 20, 50 ve 200: trendin yönü</h2>
+<p>Fiyatın üzerinden geçen üç renkli çizgi, üssel hareketli ortalamalardır (EMA). Sarı çizgi son 20, mavi çizgi son 50, mor çizgi son 200 mumun ortalamasıdır. Fiyat bu çizgilerin üzerindeyse alıcılar, altındaysa satıcılar baskındır. Üç ortalamanın sıralaması da trendin gücünü anlatır. Ayrıntılar için: <a href="ema-hareketli-ortalama.html">EMA nedir, trend nasıl okunur?</a></p>
+
+<h2>3. Bollinger bantları: fiyat ne kadar oynak?</h2>
+<p>Fiyatın etrafındaki gri, gölgeli alan Bollinger bandıdır. Bant genişliyorsa fiyat hareketleri büyüyor, daralıyorsa piyasa sakinleşiyor demektir. Fiyatın bandın üst ya da alt kenarına yakınlığı, kısa vadede ne kadar uzaklaştığını gösterir. Ayrıntılar: <a href="bollinger-bantlari.html">Bollinger bantları nasıl yorumlanır?</a></p>
+
+<h2>4. Destek ve direnç: fiyat nerede durabilir?</h2>
+<p>Yeşil kesikli çizgiler <strong>destek</strong>, kırmızı kesikli çizgiler <strong>direnç</strong> seviyeleridir. GrafikRota bu seviyeleri son 150 mumdaki tepe ve diplerden otomatik hesaplar ve fiyata en yakın ikişer seviyeyi çizer. Fiyatın sağında, altın rengi etiket ise son fiyattır. Ayrıntılar: <a href="destek-direnc.html">Destek ve direnç nasıl belirlenir?</a></p>
+
+<h2>5. RSI paneli: alım satım dengesi</h2>
+<p>Grafiğin altındaki ilk panel RSI'dır (Göreceli Güç Endeksi). 0 ile 100 arasında gider; 70 üzeri "aşırı alım", 30 altı "aşırı satım" bölgesi olarak bilinir. 50 çizgisi alıcılar ile satıcılar arasındaki denge noktasıdır. Ayrıntılar: <a href="rsi-nedir.html">RSI nedir, nasıl yorumlanır?</a></p>
+
+<h2>6. MACD paneli: momentum</h2>
+<p>En alttaki panel MACD'dir. Mavi çizgi MACD, sarı çizgi sinyal çizgisidir; çubuklar (histogram) ikisi arasındaki farkı gösterir. Mavi çizgi sarıyı yukarı kestiğinde momentum yukarı, aşağı kestiğinde aşağı döner. Çubukların büyümesi hareketin güçlendiğini, küçülmesi zayıfladığını anlatır. Ayrıntılar: <a href="macd-nedir.html">MACD nasıl kullanılır?</a></p>
+
+<h2>Hepsini birlikte okumak</h2>
+<p>Tek bir gösterge yanıltabilir; güçlü bir resim için göstergelerin aynı yönü göstermesine bakılır. Yukarıdaki THYAO örneğinde:</p>
+<ul>
+  <li>Fiyat (314 TL) EMA 200'ün ve EMA 20'nin üzerinde: orta vadede alıcılar önde.</li>
+  <li>RSI 58 civarında: nötrün üzerinde ama aşırı alımda değil.</li>
+  <li>MACD çizgisi sinyal çizgisinin altına inmiş ve histogram küçülüyor: yükseliş momentumu zayıflamış.</li>
+  <li>Hemen altta 304 TL destek, üstte 324 TL direnç var: kısa vadede bu aralık izlenir.</li>
+</ul>
+<p>Bu okuma "al" ya da "sat" demek değildir; fiyatın şu an hangi koşullarda olduğunu tarif eder. Her grafiğin altına GrafikRota'nın yazdığı kısa yorum da aynı mantıkla hazırlanır.</p>
+
+<h2>Kendi grafiğini çizdir</h2>
+<p>Telegram kanalımızın yorumlarına ya da botumuza özelden <span class="cmd">/analiz thyao</span>, <span class="cmd">/analiz btc</span> gibi bir komut yaz; bu rehberdeki göstergelerin hepsiyle çizilmiş grafiğin saniyeler içinde gelsin. Sitede de <a href="../piyasa/">varlık sayfalarında</a> her gün güncellenen teknik görünümü, <a href="../grafik.html">grafik çiz</a> sayfasında da kendi çizgilerini çizebileceğin grafikleri bulabilirsin.</p>
+<p class="notice">Bu rehber eğitim amaçlıdır, <strong>yatırım tavsiyesi değildir</strong>. Teknik göstergeler geçmiş fiyatlardan hesaplanır ve geleceği garanti etmez.</p>
+
+      <h2>Sık sorulan sorular</h2>
+<details class="faq"><summary>Teknik analiz tek başına yeterli mi?</summary><p>Hayır. Teknik analiz fiyat ve işlem geçmişine bakar; şirketin finansalları, haberler ve genel piyasa koşulları da fiyatı etkiler. Göstergeler bir olasılık resmi çizer, kesinlik vermez.</p></details><details class="faq"><summary>Hangi zaman dilimini kullanmalıyım?</summary><p>Kısa vadeli işlemler için 1 saatlik ve 4 saatlik, genel eğilimi görmek için günlük grafik daha uygundur. Aynı göstergeler her zaman diliminde çalışır; farklı zaman dilimlerinin aynı yönü göstermesi sinyali güçlendirir.</p></details><details class="faq"><summary>Göstergeler birbiriyle çelişirse ne yapmalıyım?</summary><p>Çelişki, piyasanın kararsız olduğunu gösterir. Örneğin trend yukarı ama RSI aşırı alımdaysa yükseliş sürebilir ama geri çekilme riski de artmıştır. Böyle dönemlerde destek ve direnç seviyelerini izlemek daha anlamlıdır.</p></details>
+    </article>
+    <div class="gp-cta">
+      <div>
+        <strong>Yeni halka arzları ilk sen öğren</strong>
+        <span>SPK onayı çıktığında Telegram kanalımızda duyuruyoruz; halka arz hisselerinin grafiğini de <span class="cmd">/analiz KOD</span> ile isteyebilirsin.</span>
+      </div>
+      <a class="btn primary" href="https://t.me/grafikrota">Kanala katıl</a>
+    </div>
+
+    <section class="vp-rel"><h2>Diğer rehberler</h2><ul class="rh-list"><li><a href="halka-arz-nedir.html">Halka arz nedir, nasıl katılınır?</a></li><li><a href="halka-arz-kac-lot-duser.html">Halka arzda kaç lot düşer?</a></li><li><a href="ema-hareketli-ortalama.html">EMA nedir? EMA 20, 50 ve 200 ile trend okuma</a></li><li><a href="rsi-nedir.html">RSI nedir, nasıl yorumlanır?</a></li><li><a href="macd-nedir.html">MACD nedir, nasıl kullanılır?</a></li><li><a href="bollinger-bantlari.html">Bollinger bantları nedir, nasıl yorumlanır?</a></li><li><a href="destek-direnc.html">Destek ve direnç nasıl belirlenir?</a></li><li><a href="../halka-arz/">Halka arz takvimi ve getiriler</a></li></ul></section>
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:grafikrota.tr@gmail.com">grafikrota.tr@gmail.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="../gizlilik.html">Gizlilik</a>
+        <a href="../kullanim-sartlari.html">Kullanım şartları</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../halka.js?v=2" defer></script>
+  <script src="../ticker.js?v=3" defer></script>
+</body>
+</html>

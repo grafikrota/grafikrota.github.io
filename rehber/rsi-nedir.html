@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSI Nedir, Nasıl Yorumlanır? Aşırı Alım, Aşırı Satım ve Uyumsuzluk | GrafikRota</title>
+  <meta name="description" content="RSI (Göreceli Güç Endeksi) nedir, nasıl hesaplanır? RSI 70 ve 30 seviyeleri, aşırı alım ve aşırı satım, 50 çizgisi ve uyumsuzluk (divergence) nasıl yorumlanır, örneklerle.">
+  <meta property="og:title" content="RSI Nedir, Nasıl Yorumlanır? Aşırı Alım, Aşırı Satım ve Uyumsuzluk | GrafikRota">
+  <meta property="og:description" content="RSI (Göreceli Güç Endeksi) nedir, nasıl hesaplanır? RSI 70 ve 30 seviyeleri, aşırı alım ve aşırı satım, 50 çizgisi ve uyumsuzluk (divergence) nasıl yorumlanır, örneklerle.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/rehber/rsi-nedir.html">
+  <link rel="canonical" href="https://grafikrota.com/rehber/rsi-nedir.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=7">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrafikRota", "item": "https://grafikrota.com/"}, {"@type": "ListItem", "position": 2, "name": "Rehber", "item": "https://grafikrota.com/rehber/"}, {"@type": "ListItem", "position": 3, "name": "RSI nedir, nasıl yorumlanır?", "item": "https://grafikrota.com/rehber/rsi-nedir.html"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "RSI nedir, nasıl yorumlanır?", "description": "RSI (Göreceli Güç Endeksi) nedir, nasıl hesaplanır? RSI 70 ve 30 seviyeleri, aşırı alım ve aşırı satım, 50 çizgisi ve uyumsuzluk (divergence) nasıl yorumlanır, örneklerle.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "tr", "author": {"@type": "Organization", "name": "GrafikRota", "url": "https://grafikrota.com/"}, "publisher": {"@type": "Organization", "name": "GrafikRota", "logo": {"@type": "ImageObject", "url": "https://grafikrota.com/assets/logo-512.png"}}, "mainEntityOfPage": "https://grafikrota.com/rehber/rsi-nedir.html"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "RSI 70'in üzerindeyse satmalı mıyım?", "acceptedAnswer": {"@type": "Answer", "text": "RSI 70'in üzeri aşırı alım bölgesi olarak bilinir ama tek başına satış sinyali değildir. Güçlü yükseliş trendlerinde RSI uzun süre 70'in üzerinde kalabilir."}}, {"@type": "Question", "name": "RSI hangi ayarla hesaplanır?", "acceptedAnswer": {"@type": "Answer", "text": "En yaygın ayar 14 periyottur; GrafikRota grafikleri de RSI (14) kullanır. Günlük grafikte bu son 14 günün, 4 saatlik grafikte son 14 dört saatlik mumun fiyat değişimlerine bakar."}}, {"@type": "Question", "name": "RSI uyumsuzluğu nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Fiyat yeni bir tepe yaparken RSI'ın daha düşük bir tepe yapmasına negatif uyumsuzluk, fiyat yeni bir dip yaparken RSI'ın daha yüksek bir dip yapmasına pozitif uyumsuzluk denir. Momentumun fiyatla aynı yönde güçlenmediğini gösterir."}}]}]</script>
+</head>
+<body data-yorum="son">
+  <div class="ticker" id="ticker" aria-label="Piyasa fiyatları"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="../#ozet">Piyasalar</a>
+        <a href="../grafik.html">Grafik çiz</a>
+        <a href="../piyasa/">Varlıklar</a>
+        <a href="../halka-arz/">Halka arz</a>
+        <a href="../rehber/" aria-current="page">Rehber</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <nav class="crumb" aria-label="Konum"><a href="../">Ana sayfa</a> › <a href="./">Rehber</a> › <span>RSI nedir, nasıl yorumlanır?</span></nav>
+    <article class="doc rh">
+      <h1>RSI nedir, nasıl yorumlanır?</h1>
+      <p class="meta">GrafikRota · 30 Kasım 2026</p>
+<p class="lead">RSI, fiyatın son dönemde ne kadar hızlı ve ne kadar tek yönlü hareket ettiğini 0 ile 100 arasında bir sayıyla özetler. GrafikRota grafiklerinde fiyat panelinin hemen altındaki sarı çizgi RSI'dır. Bu rehberde RSI'ı doğru okumanın yollarını anlatıyoruz.</p>
+
+<h2>RSI nedir?</h2>
+<p><strong>RSI (Relative Strength Index, Göreceli Güç Endeksi)</strong>, J. Welles Wilder'ın geliştirdiği bir momentum göstergesidir. Son belirli sayıda mumda (grafiklerimizde <strong>14</strong>) yükselen mumların ortalama kazancını, düşen mumların ortalama kaybıyla karşılaştırır.</p>
+<ul>
+  <li>Son dönemde yükselişler düşüşlerden çok daha büyükse RSI 100'e yaklaşır.</li>
+  <li>Düşüşler baskınsa RSI 0'a yaklaşır.</li>
+  <li>Yükseliş ve düşüşler dengedeyse RSI 50 civarındadır.</li>
+</ul>
+
+<figure class="rh-fig">
+  <img src="../assets/rehber/ornek-thyao.webp" width="900" height="1125" loading="lazy" alt="THYAO günlük grafiğinin altındaki RSI (14) paneli; 30, 50 ve 70 seviyeleri">
+  <figcaption>RSI paneli: kesikli çizgiler 30, 50 ve 70 seviyeleri. Üstteki koyu bölge 70 üzeri, alttaki 30 altı.</figcaption>
+</figure>
+
+<h2>Önemli seviyeler</h2>
+<h3>70 ve üzeri: aşırı alım bölgesi</h3>
+<p>RSI 70'in üzerindeyse fiyat kısa sürede güçlü bir şekilde yükselmiştir. Bu bölgeye "aşırı alım" denir; yükselişin hız kesme ya da geri çekilme ihtimalinin arttığını düşündürür.</p>
+<h3>30 ve altı: aşırı satım bölgesi</h3>
+<p>RSI 30'un altındaysa fiyat kısa sürede sert düşmüştür. "Aşırı satım" bölgesi, satış baskısının yorulabileceğine ve tepki yükselişi ihtimaline işaret eder.</p>
+<h3>50 çizgisi: denge</h3>
+<p>50, alıcılar ile satıcılar arasındaki denge noktasıdır. RSI'ın 50'nin üzerinde kalması yükseliş eğiliminin, altında kalması düşüş eğiliminin sürdüğünü gösterir. Pek çok yatırımcı 50 çizgisinin geçilmesini aşırı alım ve satım seviyelerinden daha güvenilir bulur.</p>
+
+<h2>GrafikRota yorumundaki RSI satırı</h2>
+<p>Grafiklerin altındaki kısa yorumda RSI şöyle özetlenir:</p>
+<ul>
+  <li><strong>70 ve üzeri:</strong> "aşırı alım bölgesinde"</li>
+  <li><strong>55 – 70:</strong> "alıcılar baskın, nötrün üzerinde"</li>
+  <li><strong>45 – 55:</strong> "nötr bölgede"</li>
+  <li><strong>30 – 45:</strong> "satıcılar baskın, nötrün altında"</li>
+  <li><strong>30 ve altı:</strong> "aşırı satım bölgesinde"</li>
+</ul>
+
+<h2>Aşırı alım neden "sat" demek değildir?</h2>
+<p>RSI'la ilgili en yaygın hata, 70'i görünce satmak, 30'u görünce almaktır. Güçlü bir yükseliş trendinde RSI haftalarca 70'in üzerinde kalabilir ve fiyat yükselmeye devam edebilir; güçlü bir düşüşte de RSI uzun süre 30'un altında gezinebilir. Aşırı alım "fiyat pahalı" değil, "fiyat kısa sürede çok hızlı yükseldi" demektir.</p>
+<p>Bu yüzden RSI'ı trendle birlikte okumak gerekir:</p>
+<ul>
+  <li><strong>Yükseliş trendinde</strong> (fiyat <a href="ema-hareketli-ortalama.html">EMA'ların</a> üzerinde) RSI'ın 40–50 bölgesine geri çekilip tekrar yükselmesi, trendin sağlıklı devam ettiğine işaret edebilir.</li>
+  <li><strong>Düşüş trendinde</strong> RSI'ın 50–60 bölgesine kadar toparlanıp tekrar düşmesi, düşüşün sürdüğüne işaret edebilir.</li>
+</ul>
+
+<h2>Uyumsuzluk (divergence)</h2>
+<p>RSI'ın en değerli kullanımlarından biri fiyatla arasındaki uyumsuzluğu fark etmektir:</p>
+<ul>
+  <li><strong>Negatif uyumsuzluk:</strong> Fiyat önceki tepesinin üzerine çıkar ama RSI önceki tepesini geçemez. Yükseliş devam etse de arkasındaki güç azalıyor olabilir.</li>
+  <li><strong>Pozitif uyumsuzluk:</strong> Fiyat yeni bir dip yapar ama RSI önceki dibinin üzerinde kalır. Düşüşün gücü azalıyor olabilir.</li>
+</ul>
+<p>Uyumsuzluklar dönüş zamanını değil, momentumun zayıfladığını söyler; trend uyumsuzluğa rağmen bir süre daha devam edebilir. Bir <a href="destek-direnc.html">destek veya direnç</a> seviyesinde görülen uyumsuzluk daha fazla dikkat çeker.</p>
+
+<h2>Zaman dilimi farkı</h2>
+<p>RSI (14), 1 saatlik grafikte son 14 saati, günlük grafikte son 14 günü özetler. 1 saatlik RSI çok daha sık aşırı bölgelere girip çıkar; günlük RSI'ın aşırı bölgeye girmesi daha nadir ve daha anlamlıdır. Farklı zaman dilimlerinin aynı resmi göstermesi sinyali güçlendirir.</p>
+
+<h2>Dene</h2>
+<p>Telegram'da <span class="cmd">/analiz btc</span> yazıp önce 1 saatlik, sonra günlük grafiği iste ve iki RSI'ı karşılaştır. <a href="../piyasa/">Varlık sayfalarımızda</a> her varlığın günlük RSI değerini yorumuyla birlikte görebilirsin.</p>
+<p class="notice">Bu rehber eğitim amaçlıdır, <strong>yatırım tavsiyesi değildir</strong>.</p>
+
+      <h2>Sık sorulan sorular</h2>
+<details class="faq"><summary>RSI 70&#x27;in üzerindeyse satmalı mıyım?</summary><p>RSI 70&#x27;in üzeri aşırı alım bölgesi olarak bilinir ama tek başına satış sinyali değildir. Güçlü yükseliş trendlerinde RSI uzun süre 70&#x27;in üzerinde kalabilir.</p></details><details class="faq"><summary>RSI hangi ayarla hesaplanır?</summary><p>En yaygın ayar 14 periyottur; GrafikRota grafikleri de RSI (14) kullanır. Günlük grafikte bu son 14 günün, 4 saatlik grafikte son 14 dört saatlik mumun fiyat değişimlerine bakar.</p></details><details class="faq"><summary>RSI uyumsuzluğu nedir?</summary><p>Fiyat yeni bir tepe yaparken RSI&#x27;ın daha düşük bir tepe yapmasına negatif uyumsuzluk, fiyat yeni bir dip yaparken RSI&#x27;ın daha yüksek bir dip yapmasına pozitif uyumsuzluk denir. Momentumun fiyatla aynı yönde güçlenmediğini gösterir.</p></details>
+    </article>
+    <div class="gp-cta">
+      <div>
+        <strong>Yeni halka arzları ilk sen öğren</strong>
+        <span>SPK onayı çıktığında Telegram kanalımızda duyuruyoruz; halka arz hisselerinin grafiğini de <span class="cmd">/analiz KOD</span> ile isteyebilirsin.</span>
+      </div>
+      <a class="btn primary" href="https://t.me/grafikrota">Kanala katıl</a>
+    </div>
+
+    <section class="vp-rel"><h2>Diğer rehberler</h2><ul class="rh-list"><li><a href="grafik-nasil-okunur.html">Teknik analiz grafiği nasıl okunur?</a></li><li><a href="halka-arz-nedir.html">Halka arz nedir, nasıl katılınır?</a></li><li><a href="halka-arz-kac-lot-duser.html">Halka arzda kaç lot düşer?</a></li><li><a href="ema-hareketli-ortalama.html">EMA nedir? EMA 20, 50 ve 200 ile trend okuma</a></li><li><a href="macd-nedir.html">MACD nedir, nasıl kullanılır?</a></li><li><a href="bollinger-bantlari.html">Bollinger bantları nedir, nasıl yorumlanır?</a></li><li><a href="destek-direnc.html">Destek ve direnç nasıl belirlenir?</a></li><li><a href="../halka-arz/">Halka arz takvimi ve getiriler</a></li></ul></section>
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:grafikrota.tr@gmail.com">grafikrota.tr@gmail.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="../gizlilik.html">Gizlilik</a>
+        <a href="../kullanim-sartlari.html">Kullanım şartları</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../halka.js?v=2" defer></script>
+  <script src="../ticker.js?v=3" defer></script>
+</body>
+</html>

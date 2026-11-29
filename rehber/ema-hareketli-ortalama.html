@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMA Nedir? EMA 20, 50 ve 200 ile Trend Nasıl Okunur? | GrafikRota</title>
+  <meta name="description" content="Üssel hareketli ortalama (EMA) nedir, basit ortalamadan farkı ne? EMA 20, EMA 50 ve EMA 200 ile trendin yönü ve gücü nasıl okunur, golden cross ve death cross ne demek?">
+  <meta property="og:title" content="EMA Nedir? EMA 20, 50 ve 200 ile Trend Nasıl Okunur? | GrafikRota">
+  <meta property="og:description" content="Üssel hareketli ortalama (EMA) nedir, basit ortalamadan farkı ne? EMA 20, EMA 50 ve EMA 200 ile trendin yönü ve gücü nasıl okunur, golden cross ve death cross ne demek?">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/rehber/ema-hareketli-ortalama.html">
+  <link rel="canonical" href="https://grafikrota.com/rehber/ema-hareketli-ortalama.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=7">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrafikRota", "item": "https://grafikrota.com/"}, {"@type": "ListItem", "position": 2, "name": "Rehber", "item": "https://grafikrota.com/rehber/"}, {"@type": "ListItem", "position": 3, "name": "EMA nedir? EMA 20, 50 ve 200 ile trend okuma", "item": "https://grafikrota.com/rehber/ema-hareketli-ortalama.html"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "EMA nedir? EMA 20, 50 ve 200 ile trend okuma", "description": "Üssel hareketli ortalama (EMA) nedir, basit ortalamadan farkı ne? EMA 20, EMA 50 ve EMA 200 ile trendin yönü ve gücü nasıl okunur, golden cross ve death cross ne demek?", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "tr", "author": {"@type": "Organization", "name": "GrafikRota", "url": "https://grafikrota.com/"}, "publisher": {"@type": "Organization", "name": "GrafikRota", "logo": {"@type": "ImageObject", "url": "https://grafikrota.com/assets/logo-512.png"}}, "mainEntityOfPage": "https://grafikrota.com/rehber/ema-hareketli-ortalama.html"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "EMA ile SMA arasındaki fark nedir?", "acceptedAnswer": {"@type": "Answer", "text": "SMA (basit hareketli ortalama) son N mumun fiyatlarına eşit ağırlık verir. EMA ise son fiyatlara daha fazla ağırlık verdiği için fiyat değişimlerine daha hızlı tepki verir."}}, {"@type": "Question", "name": "EMA 200 neden bu kadar önemli?", "acceptedAnswer": {"@type": "Answer", "text": "EMA 200 uzun vadeli eğilimi gösterir ve çok sayıda yatırımcı tarafından izlenir. Fiyatın EMA 200'ün üzerinde ya da altında olması genellikle uzun vadeli yükseliş veya düşüş eğiliminin ayrımı olarak kullanılır."}}, {"@type": "Question", "name": "Golden cross her zaman yükseliş getirir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Golden cross geçmiş fiyatlardan hesaplanan, gecikmeli bir sinyaldir. Yatay piyasalarda ortalamalar sık sık kesişebilir ve yanıltıcı sinyaller üretebilir."}}]}]</script>
+</head>
+<body data-yorum="son">
+  <div class="ticker" id="ticker" aria-label="Piyasa fiyatları"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="../#ozet">Piyasalar</a>
+        <a href="../grafik.html">Grafik çiz</a>
+        <a href="../piyasa/">Varlıklar</a>
+        <a href="../halka-arz/">Halka arz</a>
+        <a href="../rehber/" aria-current="page">Rehber</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <nav class="crumb" aria-label="Konum"><a href="../">Ana sayfa</a> › <a href="./">Rehber</a> › <span>EMA nedir? EMA 20, 50 ve 200 ile trend okuma</span></nav>
+    <article class="doc rh">
+      <h1>EMA nedir? EMA 20, 50 ve 200 ile trend okuma</h1>
+      <p class="meta">GrafikRota · 30 Kasım 2026</p>
+<p class="lead">Hareketli ortalamalar, fiyatın "gürültüsünü" süzüp asıl yönü gösteren çizgilerdir. GrafikRota grafiklerinde üç tane üssel hareketli ortalama (EMA) görürsün: EMA 20, EMA 50 ve EMA 200. Bu rehberde ne olduklarını ve trendi nasıl okuduklarını anlatıyoruz.</p>
+
+<h2>Hareketli ortalama nedir?</h2>
+<p>Hareketli ortalama, son belirli sayıda mumun kapanış fiyatlarının ortalamasıdır ve her yeni mumla birlikte "hareket eder". Örneğin günlük grafikte 20 günlük ortalama, son 20 günün kapanışlarının ortalamasıdır; yarın yeni bir gün eklendiğinde en eski gün hesaptan çıkar.</p>
+<p>Ortalamanın amacı, günlük iniş çıkışları yumuşatıp fiyatın genel olarak hangi yöne gittiğini göstermektir.</p>
+
+<h2>EMA'yı farklı kılan ne?</h2>
+<p><strong>EMA (Exponential Moving Average, üssel hareketli ortalama)</strong>, son fiyatlara daha fazla ağırlık verir. Bu yüzden basit ortalamaya (SMA) göre fiyattaki yeni hareketlere daha çabuk tepki verir. Trend dönerken EMA bunu SMA'dan daha erken gösterir; buna karşılık kısa süreli dalgalanmalardan da biraz daha fazla etkilenir.</p>
+
+<h2>Grafikteki üç EMA ne anlatır?</h2>
+<figure class="rh-fig">
+  <img src="../assets/rehber/ornek-thyao.webp" width="900" height="1125" loading="lazy" alt="THYAO günlük grafiğinde sarı EMA 20, mavi EMA 50 ve mor EMA 200 çizgileri">
+  <figcaption>Sarı: EMA 20 · Mavi: EMA 50 · Mor: EMA 200</figcaption>
+</figure>
+<ul>
+  <li><strong>EMA 20 (sarı) — kısa vade:</strong> Fiyata en yakın, en hızlı tepki veren çizgidir. Kısa vadeli yönü gösterir; güçlü trendlerde fiyat geri çekildiğinde çoğu zaman bu çizgi civarında tepki görür.</li>
+  <li><strong>EMA 50 (mavi) — orta vade:</strong> Birkaç haftalık (günlük grafikte) eğilimi gösterir. Kısa vadeli dalgalanmalardan daha az etkilenir.</li>
+  <li><strong>EMA 200 (mor) — uzun vade:</strong> En yavaş çizgidir ve uzun vadeli eğilimi temsil eder. Çok sayıda yatırımcı tarafından izlendiği için önemli bir referans seviyesidir.</li>
+</ul>
+
+<h2>Trend nasıl okunur?</h2>
+<h3>Fiyat ortalamaların neresinde?</h3>
+<p>En basit okuma, fiyatın ortalamalara göre konumudur. Fiyat üç ortalamanın da <strong>üzerindeyse</strong> alıcılar her vadede baskındır; üçünün de <strong>altındaysa</strong> satıcılar baskındır. Fiyat EMA 200'ün üzerinde ama EMA 20'nin altındaysa, uzun vadeli yükseliş sürerken kısa vadede bir geri çekilme yaşanıyor olabilir.</p>
+<h3>Ortalamaların sıralaması</h3>
+<p>Ortalamaların birbirine göre dizilişi trendin gücünü gösterir:</p>
+<ul>
+  <li><strong>Yükseliş dizilimi:</strong> EMA 20 > EMA 50 > EMA 200. Kısa vadeli ortalama uzun vadelinin üzerinde; trend yukarı ve düzenli.</li>
+  <li><strong>Düşüş dizilimi:</strong> EMA 20 < EMA 50 < EMA 200. Trend aşağı ve düzenli.</li>
+  <li><strong>Karışık dizilim:</strong> Ortalamalar iç içe ya da sıra karışık. Piyasa yön arıyor ya da trend dönüyor olabilir.</li>
+</ul>
+<p>GrafikRota'nın grafik yorumundaki "Trend" satırı tam olarak bu iki soruya bakar: Fiyat üç ortalamanın neresinde ve ortalamalar hangi sırada?</p>
+<h3>Ortalamaların eğimi</h3>
+<p>Yukarı eğimli ortalama yükselen, aşağı eğimli ortalama düşen, yatay ortalama yönsüz bir piyasayı gösterir. Fiyat yatay bir EMA'nın etrafında sürekli bir üstüne bir altına geçiyorsa, ortalama o dönemde güvenilir bir yön göstermiyordur.</p>
+
+<h2>Golden cross ve death cross</h2>
+<p>Kısa vadeli bir ortalamanın uzun vadeli bir ortalamayı kesmesi trend değişiminin işareti olarak izlenir. En bilinenleri 50 ve 200 periyotluk ortalamalar arasındaki kesişimlerdir:</p>
+<ul>
+  <li><strong>Golden cross:</strong> EMA 50, EMA 200'ü aşağıdan yukarı keser. Uzun vadeli eğilimin yukarı dönmekte olduğuna işaret edebilir.</li>
+  <li><strong>Death cross:</strong> EMA 50, EMA 200'ü yukarıdan aşağı keser. Uzun vadeli eğilimin aşağı döndüğüne işaret edebilir.</li>
+</ul>
+<p>Bu kesişimler ortalamalardan hesaplandığı için <strong>gecikmelidir</strong>: Kesişim olduğunda fiyat çoğu zaman hareketin bir kısmını çoktan yapmıştır. Yatay piyasalarda da sık sık yanlış sinyal üretirler.</p>
+
+<h2>EMA'lar destek ve direnç gibi çalışabilir</h2>
+<p>Güçlü yükseliş trendlerinde fiyat geri çekildiğinde EMA 20 ya da EMA 50 civarında alıcı bulabilir; düşüş trendlerinde yükselişler bu ortalamalara takılabilir. EMA 200 ise uzun vadede en çok izlenen seviyelerden biridir. Bunlar kesin kurallar değil, sık görülen davranışlardır. Sabit fiyat seviyeleri için <a href="destek-direnc.html">destek ve direnç rehberimize</a> bakabilirsin.</p>
+
+<h2>Sık yapılan hatalar</h2>
+<ul>
+  <li><strong>Her kesişimi sinyal saymak:</strong> Yatay piyasada ortalamalar sürekli kesişir.</li>
+  <li><strong>Zaman dilimini karıştırmak:</strong> 1 saatlik grafikteki EMA 200 yaklaşık 8 günlük, günlük grafikteki EMA 200 ise yaklaşık 10 aylık bir dönemi kapsar; anlamları farklıdır.</li>
+  <li><strong>Tek başına kullanmak:</strong> EMA'ları momentum için <a href="rsi-nedir.html">RSI</a> ve <a href="macd-nedir.html">MACD</a> ile birlikte okumak daha sağlıklı bir resim verir.</li>
+</ul>
+
+<h2>Dene</h2>
+<p>Telegram'da <span class="cmd">/analiz btc</span> yazıp grafikteki üç EMA'nın diziliminin yorumdaki "Trend" satırıyla nasıl eşleştiğine bak. <a href="../piyasa/">Varlık sayfalarımızda</a> her varlığın EMA 20/50/200 değerlerini de görebilirsin.</p>
+<p class="notice">Bu rehber eğitim amaçlıdır, <strong>yatırım tavsiyesi değildir</strong>.</p>
+
+      <h2>Sık sorulan sorular</h2>
+<details class="faq"><summary>EMA ile SMA arasındaki fark nedir?</summary><p>SMA (basit hareketli ortalama) son N mumun fiyatlarına eşit ağırlık verir. EMA ise son fiyatlara daha fazla ağırlık verdiği için fiyat değişimlerine daha hızlı tepki verir.</p></details><details class="faq"><summary>EMA 200 neden bu kadar önemli?</summary><p>EMA 200 uzun vadeli eğilimi gösterir ve çok sayıda yatırımcı tarafından izlenir. Fiyatın EMA 200&#x27;ün üzerinde ya da altında olması genellikle uzun vadeli yükseliş veya düşüş eğiliminin ayrımı olarak kullanılır.</p></details><details class="faq"><summary>Golden cross her zaman yükseliş getirir mi?</summary><p>Hayır. Golden cross geçmiş fiyatlardan hesaplanan, gecikmeli bir sinyaldir. Yatay piyasalarda ortalamalar sık sık kesişebilir ve yanıltıcı sinyaller üretebilir.</p></details>
+    </article>
+    <div class="gp-cta">
+      <div>
+        <strong>Yeni halka arzları ilk sen öğren</strong>
+        <span>SPK onayı çıktığında Telegram kanalımızda duyuruyoruz; halka arz hisselerinin grafiğini de <span class="cmd">/analiz KOD</span> ile isteyebilirsin.</span>
+      </div>
+      <a class="btn primary" href="https://t.me/grafikrota">Kanala katıl</a>
+    </div>
+
+    <section class="vp-rel"><h2>Diğer rehberler</h2><ul class="rh-list"><li><a href="grafik-nasil-okunur.html">Teknik analiz grafiği nasıl okunur?</a></li><li><a href="halka-arz-nedir.html">Halka arz nedir, nasıl katılınır?</a></li><li><a href="halka-arz-kac-lot-duser.html">Halka arzda kaç lot düşer?</a></li><li><a href="rsi-nedir.html">RSI nedir, nasıl yorumlanır?</a></li><li><a href="macd-nedir.html">MACD nedir, nasıl kullanılır?</a></li><li><a href="bollinger-bantlari.html">Bollinger bantları nedir, nasıl yorumlanır?</a></li><li><a href="destek-direnc.html">Destek ve direnç nasıl belirlenir?</a></li><li><a href="../halka-arz/">Halka arz takvimi ve getiriler</a></li></ul></section>
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:grafikrota.tr@gmail.com">grafikrota.tr@gmail.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="../gizlilik.html">Gizlilik</a>
+        <a href="../kullanim-sartlari.html">Kullanım şartları</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../halka.js?v=2" defer></script>
+  <script src="../ticker.js?v=3" defer></script>
+</body>
+</html>

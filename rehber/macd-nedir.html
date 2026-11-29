@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MACD Nedir, Nasıl Kullanılır? Kesişim, Histogram ve Sıfır Çizgisi | GrafikRota</title>
+  <meta name="description" content="MACD indikatörü nedir, nasıl hesaplanır? MACD (12, 26, 9) çizgisi, sinyal çizgisi, histogram, kesişimler ve sıfır çizgisi nasıl yorumlanır, örneklerle anlatım.">
+  <meta property="og:title" content="MACD Nedir, Nasıl Kullanılır? Kesişim, Histogram ve Sıfır Çizgisi | GrafikRota">
+  <meta property="og:description" content="MACD indikatörü nedir, nasıl hesaplanır? MACD (12, 26, 9) çizgisi, sinyal çizgisi, histogram, kesişimler ve sıfır çizgisi nasıl yorumlanır, örneklerle anlatım.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/rehber/macd-nedir.html">
+  <link rel="canonical" href="https://grafikrota.com/rehber/macd-nedir.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=7">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrafikRota", "item": "https://grafikrota.com/"}, {"@type": "ListItem", "position": 2, "name": "Rehber", "item": "https://grafikrota.com/rehber/"}, {"@type": "ListItem", "position": 3, "name": "MACD nedir, nasıl kullanılır?", "item": "https://grafikrota.com/rehber/macd-nedir.html"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "MACD nedir, nasıl kullanılır?", "description": "MACD indikatörü nedir, nasıl hesaplanır? MACD (12, 26, 9) çizgisi, sinyal çizgisi, histogram, kesişimler ve sıfır çizgisi nasıl yorumlanır, örneklerle anlatım.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "tr", "author": {"@type": "Organization", "name": "GrafikRota", "url": "https://grafikrota.com/"}, "publisher": {"@type": "Organization", "name": "GrafikRota", "logo": {"@type": "ImageObject", "url": "https://grafikrota.com/assets/logo-512.png"}}, "mainEntityOfPage": "https://grafikrota.com/rehber/macd-nedir.html"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "MACD (12, 26, 9) ne demek?", "acceptedAnswer": {"@type": "Answer", "text": "MACD çizgisi 12 ve 26 periyotluk üssel ortalamaların farkıdır; sinyal çizgisi ise MACD çizgisinin 9 periyotluk üssel ortalamasıdır. GrafikRota grafikleri bu standart ayarı kullanır."}}, {"@type": "Question", "name": "MACD kesişimi alım sinyali mi?", "acceptedAnswer": {"@type": "Answer", "text": "MACD çizgisinin sinyal çizgisini yukarı kesmesi momentumun yukarı döndüğünü gösterir; tek başına alım sinyali değildir. Yatay piyasalarda sık sık yanlış kesişimler oluşur."}}, {"@type": "Question", "name": "MACD histogramı neyi gösterir?", "acceptedAnswer": {"@type": "Answer", "text": "Histogram, MACD çizgisi ile sinyal çizgisi arasındaki farktır. Çubukların büyümesi momentumun güçlendiğini, küçülmesi zayıfladığını gösterir."}}]}]</script>
+</head>
+<body data-yorum="son">
+  <div class="ticker" id="ticker" aria-label="Piyasa fiyatları"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="../#ozet">Piyasalar</a>
+        <a href="../grafik.html">Grafik çiz</a>
+        <a href="../piyasa/">Varlıklar</a>
+        <a href="../halka-arz/">Halka arz</a>
+        <a href="../rehber/" aria-current="page">Rehber</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <nav class="crumb" aria-label="Konum"><a href="../">Ana sayfa</a> › <a href="./">Rehber</a> › <span>MACD nedir, nasıl kullanılır?</span></nav>
+    <article class="doc rh">
+      <h1>MACD nedir, nasıl kullanılır?</h1>
+      <p class="meta">GrafikRota · 30 Kasım 2026</p>
+<p class="lead">MACD, fiyatın ivmesini, yani hareketin hızlanıp yavaşladığını gösteren bir göstergedir. GrafikRota grafiklerinin en alt panelinde mavi ve sarı iki çizgi ile yeşil-kırmızı çubuklar olarak görünür. Bu rehberde üç parçayı ve birlikte nasıl okunduklarını anlatıyoruz.</p>
+
+<h2>MACD nasıl hesaplanır?</h2>
+<p><strong>MACD (Moving Average Convergence Divergence)</strong>, iki üssel hareketli ortalamanın birbirine yaklaşıp uzaklaşmasını ölçer. Grafiklerimizde standart <strong>(12, 26, 9)</strong> ayarı kullanılır:</p>
+<ul>
+  <li><strong>MACD çizgisi (mavi):</strong> 12 periyotluk EMA − 26 periyotluk EMA.</li>
+  <li><strong>Sinyal çizgisi (sarı):</strong> MACD çizgisinin 9 periyotluk EMA'sı.</li>
+  <li><strong>Histogram (çubuklar):</strong> MACD çizgisi − sinyal çizgisi. Pozitifse yeşil, negatifse kırmızı.</li>
+</ul>
+<p>Kısa vadeli ortalama uzun vadeliden hızla uzaklaşıyorsa fiyat ivme kazanıyordur; birbirlerine yaklaşıyorlarsa hareket yavaşlıyordur.</p>
+
+<figure class="rh-fig">
+  <img src="../assets/rehber/ornek-thyao.webp" width="900" height="1125" loading="lazy" alt="THYAO günlük grafiğinin en altındaki MACD (12, 26, 9) paneli; mavi MACD, sarı sinyal çizgisi ve histogram">
+  <figcaption>En alttaki panel: mavi MACD, sarı sinyal çizgisi, yeşil/kırmızı histogram ve ortadaki sıfır çizgisi.</figcaption>
+</figure>
+
+<h2>1. Kesişimler</h2>
+<p>MACD'nin en çok izlenen sinyali, mavi çizginin sarı çizgiyi kesmesidir:</p>
+<ul>
+  <li><strong>Yukarı kesişim:</strong> MACD çizgisi sinyal çizgisinin üzerine çıkar. Kısa vadeli momentum yukarı dönmüştür.</li>
+  <li><strong>Aşağı kesişim:</strong> MACD çizgisi sinyal çizgisinin altına iner. Momentum aşağı dönmüştür.</li>
+</ul>
+<p>GrafikRota yorumundaki MACD satırı önce bu konumu söyler ("sinyal çizgisinin üzerinde/altında"); son mumda kesişim olduysa "yeni kesişim oluştu" yazar.</p>
+
+<h2>2. Histogram: momentum güçleniyor mu?</h2>
+<p>Histogram, iki çizgi arasındaki mesafedir. Kesişimden önce çoğu zaman histogram küçülmeye başlar; bu yüzden histogram, kesişimi önceden haber veren bir erken uyarı gibi okunabilir.</p>
+<ul>
+  <li><strong>Çubuklar büyüyor:</strong> Mevcut yöndeki momentum güçleniyor.</li>
+  <li><strong>Çubuklar küçülüyor:</strong> Momentum zayıflıyor; kesişim yaklaşıyor olabilir.</li>
+</ul>
+<p>Yorumdaki "momentum güçleniyor / zayıflıyor" ifadesi, son çubuğun bir öncekinden büyük ya da küçük olmasına bakar.</p>
+
+<h2>3. Sıfır çizgisi: genel yön</h2>
+<p>MACD çizgisinin sıfırın üzerinde olması, 12 periyotluk ortalamanın 26 periyotluğun üzerinde, yani kısa vadeli eğilimin yukarı olduğunu gösterir. Sıfırın altı ise kısa vadeli eğilimin aşağı olduğunu gösterir. Sıfırın üzerinde gerçekleşen yukarı kesişimler, yükseliş trendi içinde daha anlamlı kabul edilir; sıfırın altındaki aşağı kesişimler de düşüş trendi içinde.</p>
+
+<h2>Örnekle okuma</h2>
+<p>Yukarıdaki THYAO grafiğinde Kasım başında MACD çizgisi sıfırın altında sinyal çizgisini yukarı kesmiş, histogram yeşile dönüp büyümüş ve fiyat sert yükselmiştir. Ay sonuna doğru histogram küçülmüş ve MACD çizgisi sinyal çizgisinin altına inmiştir: Yükseliş hızını kaybetmiştir. Bu bir düşüş tahmini değil, ivmenin azaldığının tespitidir.</p>
+
+<h2>MACD'nin zayıf yanları</h2>
+<ul>
+  <li><strong>Gecikme:</strong> Ortalamalardan hesaplandığı için sinyaller hareketin başından biraz sonra gelir.</li>
+  <li><strong>Yatay piyasa:</strong> Fiyat yönsüzken çizgiler sık sık kesişir ve yanlış sinyaller üretir.</li>
+  <li><strong>Ölçek:</strong> MACD değeri fiyatın büyüklüğüne bağlıdır; farklı hisselerin MACD değerlerini sayı olarak karşılaştırmak anlamlı değildir.</li>
+</ul>
+<p>Bu yüzden MACD'yi trend için <a href="ema-hareketli-ortalama.html">EMA'larla</a>, aşırılıklar için <a href="rsi-nedir.html">RSI ile</a> ve önemli fiyat seviyeleri için <a href="destek-direnc.html">destek-dirençle</a> birlikte okumak daha sağlıklıdır.</p>
+
+<h2>Dene</h2>
+<p>Telegram'da <span class="cmd">/analiz aapl</span> ya da <span class="cmd">/analiz garan</span> yaz; en alttaki panelde son kesişimin nerede olduğunu ve histogramın büyüyüp küçüldüğünü yorumdaki MACD satırıyla karşılaştır.</p>
+<p class="notice">Bu rehber eğitim amaçlıdır, <strong>yatırım tavsiyesi değildir</strong>.</p>
+
+      <h2>Sık sorulan sorular</h2>
+<details class="faq"><summary>MACD (12, 26, 9) ne demek?</summary><p>MACD çizgisi 12 ve 26 periyotluk üssel ortalamaların farkıdır; sinyal çizgisi ise MACD çizgisinin 9 periyotluk üssel ortalamasıdır. GrafikRota grafikleri bu standart ayarı kullanır.</p></details><details class="faq"><summary>MACD kesişimi alım sinyali mi?</summary><p>MACD çizgisinin sinyal çizgisini yukarı kesmesi momentumun yukarı döndüğünü gösterir; tek başına alım sinyali değildir. Yatay piyasalarda sık sık yanlış kesişimler oluşur.</p></details><details class="faq"><summary>MACD histogramı neyi gösterir?</summary><p>Histogram, MACD çizgisi ile sinyal çizgisi arasındaki farktır. Çubukların büyümesi momentumun güçlendiğini, küçülmesi zayıfladığını gösterir.</p></details>
+    </article>
+    <div class="gp-cta">
+      <div>
+        <strong>Yeni halka arzları ilk sen öğren</strong>
+        <span>SPK onayı çıktığında Telegram kanalımızda duyuruyoruz; halka arz hisselerinin grafiğini de <span class="cmd">/analiz KOD</span> ile isteyebilirsin.</span>
+      </div>
+      <a class="btn primary" href="https://t.me/grafikrota">Kanala katıl</a>
+    </div>
+
+    <section class="vp-rel"><h2>Diğer rehberler</h2><ul class="rh-list"><li><a href="grafik-nasil-okunur.html">Teknik analiz grafiği nasıl okunur?</a></li><li><a href="halka-arz-nedir.html">Halka arz nedir, nasıl katılınır?</a></li><li><a href="halka-arz-kac-lot-duser.html">Halka arzda kaç lot düşer?</a></li><li><a href="ema-hareketli-ortalama.html">EMA nedir? EMA 20, 50 ve 200 ile trend okuma</a></li><li><a href="rsi-nedir.html">RSI nedir, nasıl yorumlanır?</a></li><li><a href="bollinger-bantlari.html">Bollinger bantları nedir, nasıl yorumlanır?</a></li><li><a href="destek-direnc.html">Destek ve direnç nasıl belirlenir?</a></li><li><a href="../halka-arz/">Halka arz takvimi ve getiriler</a></li></ul></section>
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:grafikrota.tr@gmail.com">grafikrota.tr@gmail.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="../gizlilik.html">Gizlilik</a>
+        <a href="../kullanim-sartlari.html">Kullanım şartları</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../halka.js?v=2" defer></script>
+  <script src="../ticker.js?v=3" defer></script>
+</body>
+</html>
