@@ -3,118 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GrafikRota — Canlı piyasalar, teknik analiz ve ekonomi gündemi</title>
-  <meta name="description" content="Canlı BIST 100, dolar, euro, gram altın, Bitcoin fiyatları; günün ekonomi haberleri, haftalık ekonomik takvim ve ücretsiz teknik analiz grafikleri.">
-  <meta property="og:title" content="GrafikRota — Piyasada yönünü bul">
-  <meta property="og:description" content="Ücretsiz teknik analiz grafikleri: EMA, Bollinger, RSI, MACD, destek/direnç.">
+  <title>Hisse, Kripto, Altın ve Döviz Teknik Analiz Sayfaları | GrafikRota</title>
+  <meta name="description" content="BIST 30 hisseleri, Bitcoin ve kripto paralar, ABD hisseleri, gram altın, dolar ve euro için günlük teknik analiz, grafik, destek ve direnç seviyeleri.">
+  <meta property="og:title" content="Hisse, Kripto, Altın ve Döviz Teknik Analiz Sayfaları | GrafikRota">
+  <meta property="og:description" content="BIST 30 hisseleri, Bitcoin ve kripto paralar, ABD hisseleri, gram altın, dolar ve euro için günlük teknik analiz, grafik, destek ve direnç seviyeleri.">
   <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
-  <meta property="og:url" content="https://grafikrota.com/">
-  <link rel="canonical" href="https://grafikrota.com/">
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=4">
+  <meta property="og:url" content="https://grafikrota.com/piyasa/">
+  <link rel="canonical" href="https://grafikrota.com/piyasa/">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=5">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrafikRota", "item": "https://grafikrota.com/"}, {"@type": "ListItem", "position": 2, "name": "Varlıklar", "item": "https://grafikrota.com/piyasa/"}]}</script>
 </head>
-<body>
+<body data-hub="1">
   <div class="ticker" id="ticker" aria-label="Piyasa fiyatları"><div class="ticker-track" id="tickerTrack"></div></div>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="./"><img src="assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
       <nav class="links">
-        <a href="#ozet">Piyasalar</a>
-        <a href="grafik.html">Grafik çiz</a>
-        <a href="#videolar">Videolar</a>
-        <a href="#gundem">Gündem</a>
-        <a href="#takvim">Takvim</a>
-        <a href="#nasil">Nasıl çalışır</a>
+        <a href="../#ozet">Piyasalar</a>
+        <a href="../grafik.html">Grafik çiz</a>
+        <a href="./" aria-current="page">Varlıklar</a>
+        <a href="../#gundem">Gündem</a>
         <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="mkt" id="ozet" aria-labelledby="ozetBaslik">
-      <div class="wrap">
-        <div class="sec-head"><h2 id="ozetBaslik">Piyasa özeti</h2><span class="sec-note" id="cardsTime"></span></div>
-        <div class="mcards" id="marketCards"></div>
-        <p class="fine">BIST ve döviz verileri gecikmeli olabilir · Kripto canlı · Yatırım tavsiyesi değildir</p>
-      </div>
-    </section>
-
-    <div class="wrap">
-      <section class="hero">
-        <div>
-          <div class="eyebrow">Ücretsiz teknik analiz</div>
-          <h1>Piyasada <span class="r">yönünü</span> bul.</h1>
-          <p class="lead">Grafik çizmeyi bilmene gerek yok. Telegram'da <span class="cmd">/analiz btc</span> yaz, zaman dilimini seç; 5 indikatörlü grafiğin ve kısa yorumu saniyeler içinde hazır.</p>
-          <div class="cta">
-            <a class="btn primary" href="https://t.me/grafikrota">Telegram kanalına katıl</a>
-            <a class="btn ghost" href="grafik.html">📈 Grafik çiz</a>
-            <a class="btn ghost" href="https://www.youtube.com/@grafikrota">YouTube</a>
-            <a class="btn ghost" href="https://www.instagram.com/grafikrota">Instagram</a>
-            <a class="btn ghost" href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
-            <a class="btn ghost" href="https://x.com/grafikrotatr">X</a>
-          </div>
-        </div>
-        <img class="shot" src="assets/ornek-grafik.jpg" width="1080" height="1350" alt="GrafikRota örnek BTC grafiği: mumlar, EMA çizgileri, Bollinger bandı, RSI ve MACD panelleri">
-      </section>
-    </div>
-
-    <section class="block" id="videolar" hidden>
-      <div class="wrap">
-        <div class="sec-head"><h2>Günün videoları</h2><a class="sec-link" href="https://www.youtube.com/@grafikrota">Tümü YouTube'da →</a></div>
-        <p class="sub">BIST açılışı, ABD açılışı ve akşam kripto görünümü; her gün kısa ve sesli.</p>
-        <div class="vgrid" id="videoGrid"></div>
-      </div>
-    </section>
-
-    <section class="block">
-      <div class="wrap news-cal">
-        <div id="gundem">
-          <div class="sec-head"><h2>Ekonomi gündemi</h2></div>
-          <ul class="nw" id="newsList"><li class="nw-empty">Manşetler yükleniyor…</li></ul>
-          <p class="fine">Başlıklar AA, TRT Haber ve NTV'den derlenir; haberin tamamı kaynağında açılır.</p>
-        </div>
-        <div id="takvim">
-          <div class="sec-head"><h2>Ekonomik takvim</h2></div>
-          <ul class="cal" id="calList"><li class="nw-empty">Takvim yükleniyor…</li></ul>
-          <p class="fine">Saatler Türkiye saatidir · Bu haftanın önemli verileri ve merkez bankası konuşmaları.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="nasil">
-      <div class="wrap">
-        <h2>Nasıl çalışır?</h2>
-        <p class="sub">Üç adımda grafiğin kanalda.</p>
-        <div class="grid3">
-          <div class="card"><div class="num">01</div><h3>Komutu yaz</h3><p>Kanalın yorumlarına ya da bota özelden <span class="cmd">/analiz thyao</span> gibi bir komut yaz.</p></div>
-          <div class="card"><div class="num">02</div><h3>Zaman dilimini seç</h3><p>1 saat, 4 saat, 1 gün ya da hacim. Altın ve gümüşte ons veya gram (₺) seçebilirsin.</p></div>
-          <div class="card"><div class="num">03</div><h3>Grafiğin hazır</h3><p>EMA 20/50/200, Bollinger, RSI, MACD ve otomatik destek/direnç çizgili grafik, kısa yorumla birlikte paylaşılır.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="piyasalar">
-      <div class="wrap">
-        <h2>Hangi piyasalar?</h2>
-        <p class="sub">Sembolü ya da Türkçe adını yazman yeterli.</p>
-        <div class="grid3">
-          <div class="card"><h3>Kripto</h3><p>Binance ve MEXC'te işlem gören tüm coinler.</p><div class="chips"><span class="chip">btc</span><span class="chip">eth</span><span class="chip">sol</span></div></div>
-          <div class="card"><h3>Borsa</h3><p>BIST hisseleri ve endeksleri, ABD hisseleri ve endeksleri.</p><div class="chips"><span class="chip">thyao</span><span class="chip">bist100</span><span class="chip">aapl</span><span class="chip">nasdaq</span></div></div>
-          <div class="card"><h3>Emtia ve döviz</h3><p>Altın, gümüş, petrol, doğalgaz ve dahası; dolar, euro.</p><div class="chips"><span class="chip">altın</span><span class="chip">petrol</span><span class="chip">dolar</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block">
-      <div class="wrap">
-        <h2>Her gün kısa videolar</h2>
-        <p class="sub">Hafta içi 10:30'da BIST açılışının, ABD açılışında da Amerikan borsasının en güçlü hisseleri; her akşam 21:00'de kripto görünümü. Telegram ve YouTube'da.</p>
-        <p class="notice">Tüm içerikler eğitim ve bilgilendirme amaçlıdır, <strong>yatırım tavsiyesi değildir</strong>. Yatırım kararlarını kendi araştırmana ve gerekirse yetkili bir kuruluşun danışmanlığına dayandır.</p>
-      </div>
-    </section>
+  <main class="wrap vp">
+    <nav class="crumb" aria-label="Konum"><a href="../">Ana sayfa</a> › <span>Varlıklar</span></nav>
+    <h1>Teknik analiz sayfaları</h1>
+    <p class="sub">Her varlık için günlük grafik, trend, RSI, MACD, destek ve direnç. 30 dakikada bir güncellenir.</p>
+<section class="hub-g"><h2>Endeksler</h2><div class="hub-list"><a class="hub-i" href="bist-100.html" data-slug="bist-100"><span class="hub-s">BIST 100</span><span class="hub-n"></span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="sp500.html" data-slug="sp500"><span class="hub-s">S&amp;P 500</span><span class="hub-n"></span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="nasdaq.html" data-slug="nasdaq"><span class="hub-s">Nasdaq</span><span class="hub-n"></span><span class="hub-p"></span><span class="hub-c"></span></a></div></section>
+<section class="hub-g"><h2>BIST 30 hisseleri</h2><div class="hub-list"><a class="hub-i" href="akbnk.html" data-slug="akbnk"><span class="hub-s">AKBNK</span><span class="hub-n">Akbank</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="alark.html" data-slug="alark"><span class="hub-s">ALARK</span><span class="hub-n">Alarko Holding</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="asels.html" data-slug="asels"><span class="hub-s">ASELS</span><span class="hub-n">Aselsan</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="astor.html" data-slug="astor"><span class="hub-s">ASTOR</span><span class="hub-n">Astor Enerji</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="bimas.html" data-slug="bimas"><span class="hub-s">BIMAS</span><span class="hub-n">BİM Birleşik Mağazalar</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="ccola.html" data-slug="ccola"><span class="hub-s">CCOLA</span><span class="hub-n">Coca-Cola İçecek</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="ekgyo.html" data-slug="ekgyo"><span class="hub-s">EKGYO</span><span class="hub-n">Emlak Konut GYO</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="enkai.html" data-slug="enkai"><span class="hub-s">ENKAI</span><span class="hub-n">Enka İnşaat</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="eregl.html" data-slug="eregl"><span class="hub-s">EREGL</span><span class="hub-n">Ereğli Demir Çelik</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="froto.html" data-slug="froto"><span class="hub-s">FROTO</span><span class="hub-n">Ford Otosan</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="garan.html" data-slug="garan"><span class="hub-s">GARAN</span><span class="hub-n">Garanti BBVA</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="gubrf.html" data-slug="gubrf"><span class="hub-s">GUBRF</span><span class="hub-n">Gübre Fabrikaları</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="hekts.html" data-slug="hekts"><span class="hub-s">HEKTS</span><span class="hub-n">Hektaş</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="isctr.html" data-slug="isctr"><span class="hub-s">ISCTR</span><span class="hub-n">İş Bankası (C)</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="kchol.html" data-slug="kchol"><span class="hub-s">KCHOL</span><span class="hub-n">Koç Holding</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="kontr.html" data-slug="kontr"><span class="hub-s">KONTR</span><span class="hub-n">Kontrolmatik Teknoloji</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="tralt.html" data-slug="tralt"><span class="hub-s">TRALT</span><span class="hub-n">Türk Altın İşletmeleri</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="krdmd.html" data-slug="krdmd"><span class="hub-s">KRDMD</span><span class="hub-n">Kardemir (D)</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="mgros.html" data-slug="mgros"><span class="hub-s">MGROS</span><span class="hub-n">Migros</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="oyakc.html" data-slug="oyakc"><span class="hub-s">OYAKC</span><span class="hub-n">Oyak Çimento</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="petkm.html" data-slug="petkm"><span class="hub-s">PETKM</span><span class="hub-n">Petkim</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="pgsus.html" data-slug="pgsus"><span class="hub-s">PGSUS</span><span class="hub-n">Pegasus</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="sahol.html" data-slug="sahol"><span class="hub-s">SAHOL</span><span class="hub-n">Sabancı Holding</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="sasa.html" data-slug="sasa"><span class="hub-s">SASA</span><span class="hub-n">SASA Polyester</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="sise.html" data-slug="sise"><span class="hub-s">SISE</span><span class="hub-n">Şişecam</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="tcell.html" data-slug="tcell"><span class="hub-s">TCELL</span><span class="hub-n">Turkcell</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="thyao.html" data-slug="thyao"><span class="hub-s">THYAO</span><span class="hub-n">Türk Hava Yolları</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="toaso.html" data-slug="toaso"><span class="hub-s">TOASO</span><span class="hub-n">Tofaş</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="tuprs.html" data-slug="tuprs"><span class="hub-s">TUPRS</span><span class="hub-n">Tüpraş</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="ykbnk.html" data-slug="ykbnk"><span class="hub-s">YKBNK</span><span class="hub-n">Yapı Kredi</span><span class="hub-p"></span><span class="hub-c"></span></a></div></section>
+<section class="hub-g"><h2>Kripto paralar</h2><div class="hub-list"><a class="hub-i" href="btc.html" data-slug="btc"><span class="hub-s">BTC</span><span class="hub-n">Bitcoin</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="eth.html" data-slug="eth"><span class="hub-s">ETH</span><span class="hub-n">Ethereum</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="sol.html" data-slug="sol"><span class="hub-s">SOL</span><span class="hub-n">Solana</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="xrp.html" data-slug="xrp"><span class="hub-s">XRP</span><span class="hub-n">XRP</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="bnb.html" data-slug="bnb"><span class="hub-s">BNB</span><span class="hub-n">BNB</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="doge.html" data-slug="doge"><span class="hub-s">DOGE</span><span class="hub-n">Dogecoin</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="ada.html" data-slug="ada"><span class="hub-s">ADA</span><span class="hub-n">Cardano</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="avax.html" data-slug="avax"><span class="hub-s">AVAX</span><span class="hub-n">Avalanche</span><span class="hub-p"></span><span class="hub-c"></span></a></div></section>
+<section class="hub-g"><h2>ABD hisseleri</h2><div class="hub-list"><a class="hub-i" href="aapl.html" data-slug="aapl"><span class="hub-s">AAPL</span><span class="hub-n">Apple</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="nvda.html" data-slug="nvda"><span class="hub-s">NVDA</span><span class="hub-n">Nvidia</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="tsla.html" data-slug="tsla"><span class="hub-s">TSLA</span><span class="hub-n">Tesla</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="msft.html" data-slug="msft"><span class="hub-s">MSFT</span><span class="hub-n">Microsoft</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="amzn.html" data-slug="amzn"><span class="hub-s">AMZN</span><span class="hub-n">Amazon</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="meta.html" data-slug="meta"><span class="hub-s">META</span><span class="hub-n">Meta Platforms</span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="googl.html" data-slug="googl"><span class="hub-s">GOOGL</span><span class="hub-n">Alphabet (Google)</span><span class="hub-p"></span><span class="hub-c"></span></a></div></section>
+<section class="hub-g"><h2>Emtia</h2><div class="hub-list"><a class="hub-i" href="gram-altin.html" data-slug="gram-altin"><span class="hub-s">Gram Altın</span><span class="hub-n"></span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="altin.html" data-slug="altin"><span class="hub-s">Ons Altın</span><span class="hub-n"></span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="gumus.html" data-slug="gumus"><span class="hub-s">Gümüş</span><span class="hub-n"></span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="brent.html" data-slug="brent"><span class="hub-s">Brent Petrol</span><span class="hub-n"></span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="petrol.html" data-slug="petrol"><span class="hub-s">Ham Petrol (WTI)</span><span class="hub-n"></span><span class="hub-p"></span><span class="hub-c"></span></a></div></section>
+<section class="hub-g"><h2>Döviz</h2><div class="hub-list"><a class="hub-i" href="dolar.html" data-slug="dolar"><span class="hub-s">Dolar/TL</span><span class="hub-n"></span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="euro.html" data-slug="euro"><span class="hub-s">Euro/TL</span><span class="hub-n"></span><span class="hub-p"></span><span class="hub-c"></span></a><a class="hub-i" href="sterlin.html" data-slug="sterlin"><span class="hub-s">Sterlin/TL</span><span class="hub-n"></span><span class="hub-p"></span><span class="hub-c"></span></a></div></section>
+    <p class="notice">İçerikler otomatik hesaplanan teknik göstergelerdir; <strong>yatırım tavsiyesi değildir</strong>.</p>
   </main>
-
   <footer class="bottom">
     <div class="wrap">
       <span>© 2026 GrafikRota · <a href="mailto:grafikrota.tr@gmail.com">grafikrota.tr@gmail.com</a></span>
@@ -124,12 +51,12 @@
         <a href="https://www.instagram.com/grafikrota">Instagram</a>
         <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
         <a href="https://x.com/grafikrotatr">X</a>
-        <a href="gizlilik.html">Gizlilik</a>
-        <a href="kullanim-sartlari.html">Kullanım şartları</a>
+        <a href="../gizlilik.html">Gizlilik</a>
+        <a href="../kullanim-sartlari.html">Kullanım şartları</a>
       </nav>
     </div>
   </footer>
-  <script src="portal.js?v=2" defer></script>
-  <script src="ticker.js?v=3" defer></script>
+  <script src="../varlik.js?v=1" defer></script>
+  <script src="../ticker.js?v=3" defer></script>
 </body>
 </html>
