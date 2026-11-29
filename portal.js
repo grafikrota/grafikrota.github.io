@@ -6,6 +6,8 @@
   var API = "https://84-200-128-159.sslip.io/";
   var CARDS = [["endeks", "BIST 100"], ["doviz", "USD/TL"], ["doviz", "EUR/TL"], ["emtia", "GRAM ALTIN"],
                ["kripto", "BTC"], ["emtia", "BRENT"], ["endeks", "S&P 500"], ["endeks", "NASDAQ"]];
+  var LINK = { "BIST 100": "BIST 100", "USD/TL": "USD/TL", "EUR/TL": "EUR/TL", "GRAM ALTIN": "Altın (ons)", "BTC": "BTC",
+               "BRENT": "Brent", "S&P 500": "S&P 500", "NASDAQ": "Nasdaq 100" };
   var NAMES = { "BIST 100": "BIST 100", "USD/TL": "Dolar / TL", "EUR/TL": "Euro / TL", "GRAM ALTIN": "Gram altın",
                 "BTC": "Bitcoin", "BRENT": "Brent petrol", "S&P 500": "S&P 500", "NASDAQ": "Nasdaq" };
   var GUN = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
@@ -55,7 +57,7 @@
     var box = $("marketCards");
     if (!box) return;
     box.innerHTML = CARDS.map(function (c) {
-      return '<a class="mc skel" href="https://t.me/grafikrota" title="Grafiğini Telegram\'da iste" data-card="' +
+      return '<a class="mc skel" href="grafik.html?s=' + encodeURIComponent(LINK[c[1]]) + '" title="Grafiği aç ve çiz" data-card="' +
         c[0] + ":" + c[1] + '"><div class="mc-top"><span class="mc-n">' + esc(NAMES[c[1]]) + "</span></div></a>";
     }).join("");
     window.addEventListener("gr:data", function (e) {

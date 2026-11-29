@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canlı Grafik Çiz — BIST, Kripto, Altın, Dolar | GrafikRota</title>
+  <meta name="description" content="Ücretsiz canlı grafik: Bitcoin, BIST 100 ve BIST 30 hisseleri, altın, dolar, ABD hisseleri. Trend çizgisi çiz, indikatör ekle, analizini Telegram'da iste.">
+  <meta property="og:title" content="Canlı Grafik Çiz — GrafikRota">
+  <meta property="og:description" content="BIST, kripto, altın, döviz ve ABD hisseleri için ücretsiz çizim yapılabilen canlı grafik.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/grafik.html">
+  <link rel="canonical" href="https://grafikrota.com/grafik.html">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <div class="ticker" id="ticker" aria-label="Piyasa fiyatları"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="./#ozet">Piyasalar</a>
+        <a href="grafik.html" aria-current="page">Grafik çiz</a>
+        <a href="./#gundem">Gündem</a>
+        <a href="./#takvim">Takvim</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap gp">
+    <div class="gp-head">
+      <div>
+        <h1>Grafik çiz</h1>
+        <p class="sub">Piyasayı seç, çizgini çek, indikatörünü ekle. Kripto, ABD, emtia ve döviz canlı; BIST 15 dk gecikmeli.</p>
+      </div>
+      <form class="gp-search" id="gpSearch" role="search">
+        <input id="gpQ" type="search" placeholder="Sembol ara: thyao, btc, aapl…" autocomplete="off" aria-label="Sembol ara">
+        <button type="submit">Aç</button>
+      </form>
+    </div>
+
+    <div class="gp-tabs" role="tablist" id="gpTabs"></div>
+    <div class="gp-chips" id="gpChips"></div>
+
+    <div class="gp-bar" id="gpBar" hidden>
+      <div class="seg" id="gpTf">
+        <button data-tf="h">1 Saat</button><button data-tf="d" class="on">1 Gün</button>
+      </div>
+      <div class="seg" id="gpTools">
+        <button data-tool="h" title="Grafiğe dokun: o fiyata yatay çizgi">― Yatay çizgi</button>
+        <button data-tool="t" title="İki noktaya dokun: trend çizgisi">╱ Trend çizgisi</button>
+        <button data-tool="x" title="Çizimleri sil">Temizle</button>
+      </div>
+      <div class="seg" id="gpEma">
+        <button data-ema="20" class="on">EMA 20</button><button data-ema="50" class="on">EMA 50</button><button data-ema="200">EMA 200</button>
+      </div>
+      <span class="gp-tip" id="gpTip"></span>
+    </div>
+
+    <div class="gp-chart" id="gpChart"><div class="gp-load">Grafik yükleniyor…</div></div>
+    <p class="fine" id="gpNote"></p>
+
+    <div class="gp-cta">
+      <div>
+        <strong>Bu grafiğin hazır analizini ister misin?</strong>
+        <span>Telegram'da <span class="cmd" id="gpCmd">/analiz btc</span> yaz; EMA, Bollinger, RSI, MACD ve destek/direnç çizili grafiğin saniyeler içinde gelsin.</span>
+      </div>
+      <a class="btn primary" href="https://t.me/grafikrota">Telegram'da iste</a>
+    </div>
+    <p class="notice">Grafikler eğitim ve bilgilendirme amaçlıdır, <strong>yatırım tavsiyesi değildir</strong>.</p>
+  </main>
+
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:grafikrota.tr@gmail.com">grafikrota.tr@gmail.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="gizlilik.html">Gizlilik</a>
+        <a href="kullanim-sartlari.html">Kullanım şartları</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="lightweight-charts.js?v=420"></script>
+  <script src="grafik.js?v=1" defer></script>
+  <script src="ticker.js?v=3" defer></script>
+</body>
+</html>
