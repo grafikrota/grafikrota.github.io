@@ -6,6 +6,11 @@
 (function () {
   "use strict";
   var API = "https://84-200-128-159.sslip.io/bist/";
+  var EN = document.documentElement.lang === "en", LOC = EN ? "en-US" : "tr-TR";
+  function T(tr, en) { return EN ? en : tr; }
+  var LAB_EN = { "Kripto": "Crypto", "ABD": "US", "Emtia": "Commodities", "Döviz": "FX", "Altın (ons)": "Gold (oz)",
+    "Gümüş": "Silver", "WTI petrol": "WTI oil", "USD/TL": "USD/TRY", "EUR/TL": "EUR/TRY", "GBP/TL": "GBP/TRY" };
+  function lab(x) { return EN ? LAB_EN[x] || x : x; }
   var BIST30 = "AKBNK ALARK ASELS ASTOR BIMAS CCOLA EKGYO ENKAI EREGL FROTO GARAN GUBRF HEKTS ISCTR KCHOL KONTR TRALT KRDMD MGROS OYAKC PETKM PGSUS SAHOL SASA SISE TCELL THYAO TOASO TUPRS YKBNK".split(" ");
   // [etiket, TradingView sembolü veya bist:KOD, Telegram /analiz kelimesi]
   var MARKETS = [
@@ -47,11 +52,11 @@
   /* ---- sekmeler ve sembol düğmeleri ---- */
   function renderTabs() {
     $("gpTabs").innerHTML = MARKETS.map(function (m) {
-      return '<button role="tab" data-m="' + m[0] + '" aria-selected="' + (m[0] === cur.market) + '">' + m[1] + "</button>";
+      return '<button role="tab" data-m="' + m[0] + '" aria-selected="' + (m[0] === cur.market) + '">' + lab(m[1]) + "</button>";
     }).join("");
     var m = MARKETS.filter(function (x) { return x[0] === cur.market; })[0];
     $("gpChips").innerHTML = m[2].map(function (it) {
-      return '<button class="' + (it === cur.item ? "on" : "") + '" data-l="' + it[0] + '">' + it[0] + "</button>";
+      return '<button class="' + (it === cur.item ? "on" : "") + '" data-l="' + it[0] + '">' + lab(it[0]) + "</button>";
     }).join("");
     var on = $("gpChips").querySelector(".on");
     if (on) $("gpChips").scrollLeft = on.offsetLeft - $("gpChips").clientWidth / 2 + on.offsetWidth / 2;
@@ -104,16 +109,17 @@
   function tvChart(symbol) {
     destroyBist();
     $("gpBar").hidden = true;
-    $("gpNote").innerHTML = 'Grafik verisi ve araçlar: <a href="https://tr.tradingview.com/" rel="noopener nofollow" target="_blank">TradingView</a>. Soldaki araç çubuğundan çizim yapabilir, üstteki “Göstergeler”den indikatör ekleyebilirsin.';
+    $("gpNote").innerHTML = T('Grafik verisi ve araçlar: <a href="https://tr.tradingview.com/" rel="noopener nofollow" target="_blank">TradingView</a>. Soldaki araç çubuğundan çizim yapabilir, üstteki “Göstergeler”den indikatör ekleyebilirsin.',
+      'Chart data and tools: <a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">TradingView</a>. Draw with the toolbar on the left and add indicators from “Indicators” at the top.');
     chartBox.innerHTML = '<div id="tvBox" style="height:100%"></div>';
     loadTV().then(function () {
       new window.TradingView.widget({
         container_id: "tvBox", autosize: true, symbol: symbol, interval: "240", timezone: "Europe/Istanbul",
-        theme: "dark", style: "1", locale: "tr", hide_side_toolbar: false, allow_symbol_change: true,
+        theme: "dark", style: "1", locale: EN ? "en" : "tr", hide_side_toolbar: false, allow_symbol_change: true,
         backgroundColor: "rgba(11,19,36,1)", gridColor: "rgba(28,41,69,0.6)", withdateranges: true, save_image: false
       });
     }).catch(function () {
-      chartBox.innerHTML = '<div class="gp-load">Grafik aracı yüklenemedi. Sayfayı yenilemeyi dene.</div>';
+      chartBox.innerHTML = '<div class="gp-load">' + T("Grafik aracı yüklenemedi. Sayfayı yenilemeyi dene.", "The chart tool failed to load. Please refresh the page.") + "</div>";
     });
   }
 
@@ -139,14 +145,15 @@
 
   function bistChart(code, label) {
     $("gpBar").hidden = false;
-    $("gpNote").innerHTML = 'BIST verileri 15 dk gecikmelidir ve 15 dakikada bir güncellenir. Grafik: TradingView Lightweight Charts™. Çizimlerin yalnızca bu tarayıcıda saklanır.';
+    $("gpNote").innerHTML = T("BIST verileri 15 dk gecikmelidir ve 15 dakikada bir güncellenir. Grafik: TradingView Lightweight Charts™. Çizimlerin yalnızca bu tarayıcıda saklanır.",
+      "BIST data is delayed by 15 minutes and refreshed every 15 minutes. Chart: TradingView Lightweight Charts™. Your drawings are stored only in this browser.");
     setTool(null);
     destroyBist();
-    chartBox.innerHTML = '<div class="gp-load">Grafik yükleniyor…</div>';
+    chartBox.innerHTML = '<div class="gp-load">' + T("Grafik yükleniyor…", "Loading chart…") + "</div>";
     fetch(API + encodeURIComponent(code) + ".json", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (d) { if (cur.item[0] === label) drawBist(code, d); })
-      .catch(function () { chartBox.innerHTML = '<div class="gp-load">Bu sembolün verisi şu an alınamadı.</div>'; });
+      .catch(function () { chartBox.innerHTML = '<div class="gp-load">' + T("Bu sembolün verisi şu an alınamadı.", "Data for this symbol is unavailable right now.") + "</div>"; });
   }
 
   function drawBist(code, d) {
@@ -160,7 +167,7 @@
       rightPriceScale: { borderColor: "#1C2945" },
       timeScale: { borderColor: "#1C2945", timeVisible: tf === "h", secondsVisible: false, rightOffset: 6 },
       crosshair: { mode: 0 },
-      localization: { locale: "tr-TR" }
+      localization: { locale: LOC }
     });
     var candle = chart.addCandlestickSeries({ upColor: "#2FD08A", downColor: "#E5566B", borderVisible: false,
       wickUpColor: "#2FD08A", wickDownColor: "#E5566B" });
@@ -186,9 +193,9 @@
       var lastClose = d.d[d.d.length - 1][4], ch = prev ? (lastClose / prev[4] - 1) * 100 : 0;
       var lg = document.createElement("div");
       lg.className = "gp-legend";
-      lg.innerHTML = "<b>" + d.n + "</b> · " + (tf === "h" ? "1 Saat" : "1 Gün") + ' <span class="' + (ch >= 0 ? "up" : "down") + '">' +
-        lastClose.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " +
-        (ch >= 0 ? "+" : "−") + Math.abs(ch).toLocaleString("tr-TR", { maximumFractionDigits: 2, minimumFractionDigits: 2 }) + "%</span>";
+      lg.innerHTML = "<b>" + d.n + "</b> · " + (tf === "h" ? T("1 Saat", "1 Hour") : T("1 Gün", "1 Day")) + ' <span class="' + (ch >= 0 ? "up" : "down") + '">' +
+        lastClose.toLocaleString(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " +
+        (ch >= 0 ? "+" : "−") + Math.abs(ch).toLocaleString(LOC, { maximumFractionDigits: 2, minimumFractionDigits: 2 }) + "%</span>";
       chartBox.appendChild(lg);
     }
     bist = { chart: chart, candle: candle, vol: vol, emas: emas, sym: code, lines: [], trends: [], first: null };
@@ -236,8 +243,8 @@
       addHLine(price); saveDrawings(); setTool(null);
       return;
     }
-    if (!param.time) { tip("Mumların olduğu alana dokun."); return; }
-    if (!bist.first) { bist.first = [param.time, price]; tip("İkinci noktaya dokun."); return; }
+    if (!param.time) { tip(T("Mumların olduğu alana dokun.", "Tap inside the candle area.")); return; }
+    if (!bist.first) { bist.first = [param.time, price]; tip(T("İkinci noktaya dokun.", "Tap the second point.")); return; }
     addTrend([bist.first[0], bist.first[1], param.time, price]);
     saveDrawings(); setTool(null);
   }
@@ -247,7 +254,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("#gpTools [data-tool]"), function (b) {
       b.classList.toggle("on", b.getAttribute("data-tool") === t);
     });
-    tip(t === "h" ? "Çizginin geçeceği fiyata dokun." : t === "t" ? "Trend çizgisinin ilk noktasına dokun." : "");
+    tip(t === "h" ? T("Çizginin geçeceği fiyata dokun.", "Tap the price for the line.") : t === "t" ? T("Trend çizgisinin ilk noktasına dokun.", "Tap the first point of the trend line.") : "");
   }
   $("gpTools").addEventListener("click", function (e) {
     var b = e.target.closest("button");

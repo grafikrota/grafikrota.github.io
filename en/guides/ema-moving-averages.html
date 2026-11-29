@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is an EMA? Reading the Trend with EMA 20, 50 and 200 | GrafikRota</title>
+  <meta name="description" content="What is an exponential moving average (EMA) and how does it differ from a simple moving average? How to read trend direction and strength with EMA 20, EMA 50 and EMA 200, and what golden and death crosses mean.">
+  <meta property="og:title" content="What Is an EMA? Reading the Trend with EMA 20, 50 and 200 | GrafikRota">
+  <meta property="og:description" content="What is an exponential moving average (EMA) and how does it differ from a simple moving average? How to read trend direction and strength with EMA 20, EMA 50 and EMA 200, and what golden and death crosses mean.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/en/guides/ema-moving-averages.html">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://grafikrota.com/en/guides/ema-moving-averages.html">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css?v=8">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrafikRota", "item": "https://grafikrota.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://grafikrota.com/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "What is an EMA? Reading the trend with EMA 20, 50 and 200", "item": "https://grafikrota.com/en/guides/ema-moving-averages.html"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What is an EMA? Reading the trend with EMA 20, 50 and 200", "description": "What is an exponential moving average (EMA) and how does it differ from a simple moving average? How to read trend direction and strength with EMA 20, EMA 50 and EMA 200, and what golden and death crosses mean.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "en", "author": {"@type": "Organization", "name": "GrafikRota", "url": "https://grafikrota.com/en/"}, "publisher": {"@type": "Organization", "name": "GrafikRota", "logo": {"@type": "ImageObject", "url": "https://grafikrota.com/assets/logo-512.png"}}, "mainEntityOfPage": "https://grafikrota.com/en/guides/ema-moving-averages.html"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between an EMA and an SMA?", "acceptedAnswer": {"@type": "Answer", "text": "A simple moving average (SMA) gives equal weight to the last N prices. An EMA gives more weight to recent prices, so it reacts faster to price changes."}}, {"@type": "Question", "name": "Why is the EMA 200 so important?", "acceptedAnswer": {"@type": "Answer", "text": "The EMA 200 represents the long-term trend and is watched by a large number of market participants. Whether the price is above or below it is commonly used to separate long-term uptrends from downtrends."}}, {"@type": "Question", "name": "Does a golden cross always lead to a rally?", "acceptedAnswer": {"@type": "Answer", "text": "No. A golden cross is a lagging signal calculated from past prices. In sideways markets, averages can cross frequently and produce false signals."}}]}]</script>
+  <link rel="alternate" hreflang="tr" href="https://grafikrota.com/rehber/ema-hareketli-ortalama.html">
+  <link rel="alternate" hreflang="en" href="https://grafikrota.com/en/guides/ema-moving-averages.html">
+  <link rel="alternate" hreflang="x-default" href="https://grafikrota.com/rehber/ema-hareketli-ortalama.html">
+</head>
+<body data-yorum="son">
+  <div class="ticker" id="ticker" aria-label="Market prices"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/en/"><img src="/assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="/en/#ozet">Markets</a>
+        <a href="/en/chart.html">Chart</a>
+        <a href="/en/markets/">Assets</a>
+        <a href="/en/ipo/">IPOs</a>
+        <a href="/en/guides/" aria-current="page">Guides</a>
+        <a class="lang-sw" href="https://grafikrota.com/rehber/ema-hareketli-ortalama.html" hreflang="tr" lang="tr">TR</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/guides/">Guides</a> › <span>What is an EMA? Reading the trend with EMA 20, 50 and 200</span></nav>
+    <article class="doc rh">
+      <h1>What is an EMA? Reading the trend with EMA 20, 50 and 200</h1>
+      <p class="meta">GrafikRota · November 30, 2026</p>
+<p class="lead">Moving averages filter out the “noise” of price action and show the underlying direction. GrafikRota charts show three exponential moving averages (EMAs): EMA 20, EMA 50 and EMA 200. This guide explains what they are and how they reveal the trend.</p>
+
+<h2>What is a moving average?</h2>
+<p>A moving average is the average of the closing prices of a set number of recent candles, and it “moves” with every new candle. On a daily chart, the 20-day average is the average of the last 20 closes; tomorrow a new day is added and the oldest one drops out.</p>
+<p>The point is to smooth out day-to-day swings and show which way the price is generally heading.</p>
+
+<h2>What makes the EMA different?</h2>
+<p><strong>The EMA (exponential moving average)</strong> gives more weight to recent prices. As a result it responds to new moves faster than a simple moving average (SMA). When a trend turns, the EMA shows it earlier than the SMA; in exchange, it is a little more affected by short-lived swings.</p>
+
+<h2>What do the three EMAs on the chart tell you?</h2>
+<figure class="rh-fig">
+  <img src="/assets/rehber/ornek-thyao.webp" width="900" height="1125" loading="lazy" alt="THYAO daily chart with yellow EMA 20, blue EMA 50 and purple EMA 200 lines">
+  <figcaption>Yellow: EMA 20 · Blue: EMA 50 · Purple: EMA 200</figcaption>
+</figure>
+<ul>
+  <li><strong>EMA 20 (yellow) — short term:</strong> the closest and fastest line. It shows the short-term direction; in strong trends, pullbacks often find a reaction around it.</li>
+  <li><strong>EMA 50 (blue) — medium term:</strong> shows the trend over several weeks (on a daily chart) and is less affected by short-term swings.</li>
+  <li><strong>EMA 200 (purple) — long term:</strong> the slowest line, representing the long-term trend. Because so many people watch it, it is an important reference level.</li>
+</ul>
+
+<h2>How to read the trend</h2>
+<h3>Where is the price relative to the averages?</h3>
+<p>The simplest reading is the price's position. If the price is <strong>above</strong> all three averages, buyers dominate on every horizon; if it is <strong>below</strong> all three, sellers dominate. If the price is above the EMA 200 but below the EMA 20, the long-term uptrend may be intact while a short-term pullback is under way.</p>
+<h3>The order of the averages</h3>
+<p>How the averages are stacked shows the strength of the trend:</p>
+<ul>
+  <li><strong>Bullish order:</strong> EMA 20 > EMA 50 > EMA 200. The short-term average is above the long-term one; the trend is up and orderly.</li>
+  <li><strong>Bearish order:</strong> EMA 20 < EMA 50 < EMA 200. The trend is down and orderly.</li>
+  <li><strong>Mixed order:</strong> the averages are tangled or out of order. The market may be searching for direction or a trend may be turning.</li>
+</ul>
+<p>The “Trend” line in GrafikRota's chart summary looks at exactly these two questions: where is the price relative to the three averages, and in what order are the averages?</p>
+<h3>The slope of the averages</h3>
+<p>A rising average points to a rising market, a falling one to a falling market, and a flat one to a directionless market. If the price keeps crossing back and forth over a flat EMA, the average is not giving a reliable direction in that period.</p>
+
+<h2>Golden cross and death cross</h2>
+<p>A shorter average crossing a longer one is watched as a sign of a trend change. The best known are the crossovers of the 50- and 200-period averages:</p>
+<ul>
+  <li><strong>Golden cross:</strong> the EMA 50 crosses above the EMA 200. It can signal that the long-term trend is turning up.</li>
+  <li><strong>Death cross:</strong> the EMA 50 crosses below the EMA 200. It can signal that the long-term trend is turning down.</li>
+</ul>
+<p>Because they are calculated from averages, these crossovers <strong>lag</strong>: by the time they happen, the price has often already made part of the move. They also produce frequent false signals in sideways markets.</p>
+
+<h2>EMAs can act as support and resistance</h2>
+<p>In strong uptrends, pullbacks often find buyers around the EMA 20 or EMA 50; in downtrends, rallies can stall at these averages. The EMA 200 is one of the most-watched levels over the long run. These are common behaviours, not rules. For fixed price levels, see our <a href="/en/guides/support-and-resistance.html">support and resistance guide</a>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Treating every crossover as a signal:</strong> in a sideways market, averages cross all the time.</li>
+  <li><strong>Mixing up timeframes:</strong> an EMA 200 on a 1-hour chart covers about 8 days; on a daily chart it covers about 10 months. They mean different things.</li>
+  <li><strong>Using EMAs alone:</strong> combining them with <a href="/en/guides/rsi-indicator.html">RSI</a> and <a href="/en/guides/macd-indicator.html">MACD</a> for momentum gives a healthier picture.</li>
+</ul>
+
+<h2>Try it</h2>
+<p>On Telegram, type <span class="cmd">/analiz btc</span> and see how the order of the three EMAs matches the “Trend” line in the summary. Our <a href="/en/markets/">asset pages</a> also show the EMA 20/50/200 values for every asset.</p>
+<p class="notice">This guide is for educational purposes only and is <strong>not investment advice</strong>.</p>
+
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>What is the difference between an EMA and an SMA?</summary><p>A simple moving average (SMA) gives equal weight to the last N prices. An EMA gives more weight to recent prices, so it reacts faster to price changes.</p></details><details class="faq"><summary>Why is the EMA 200 so important?</summary><p>The EMA 200 represents the long-term trend and is watched by a large number of market participants. Whether the price is above or below it is commonly used to separate long-term uptrends from downtrends.</p></details><details class="faq"><summary>Does a golden cross always lead to a rally?</summary><p>No. A golden cross is a lagging signal calculated from past prices. In sideways markets, averages can cross frequently and produce false signals.</p></details>
+    </article>
+    <p class="fine">Our Telegram channel and bot are in Turkish; commands such as <span class="cmd">/analiz btc</span> work for everyone.</p>
+    <section class="vp-rel"><h2>More guides</h2><ul class="rh-list"><li><a href="anthropic-stock-ant-ipo.html">Anthropic stock (ANT): IPO, first trading day and buying from Türkiye</a></li><li><a href="us-stock-market-hours-turkey-time.html">US stock market hours in Turkey time</a></li><li><a href="how-to-read-a-chart.html">How to read a technical analysis chart</a></li><li><a href="turkish-ipo-guide.html">How Turkish IPOs work: the Borsa Istanbul IPO process</a></li><li><a href="ipo-allocation-calculator.html">How many shares will I get in an IPO?</a></li><li><a href="rsi-indicator.html">What is RSI and how to read it?</a></li><li><a href="macd-indicator.html">What is MACD and how to use it?</a></li><li><a href="bollinger-bands.html">What are Bollinger Bands and how to read them?</a></li><li><a href="support-and-resistance.html">How to find support and resistance</a></li><li><a href="/en/ipo/">Turkish IPO calendar and returns</a></li></ul></section>
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:grafikrota.tr@gmail.com">grafikrota.tr@gmail.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="/en/privacy.html">Privacy</a>
+        <a href="/en/terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/halka.js?v=3" defer></script>
+  <script src="/ticker.js?v=4" defer></script>
+</body>
+</html>

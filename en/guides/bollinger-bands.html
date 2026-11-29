@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Are Bollinger Bands and How to Read Them? (20, 2) | GrafikRota</title>
+  <meta name="description" content="How are Bollinger Bands calculated and what do the upper and lower bands mean? How to interpret band squeezes, band touches and closes outside the bands, with examples.">
+  <meta property="og:title" content="What Are Bollinger Bands and How to Read Them? (20, 2) | GrafikRota">
+  <meta property="og:description" content="How are Bollinger Bands calculated and what do the upper and lower bands mean? How to interpret band squeezes, band touches and closes outside the bands, with examples.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/en/guides/bollinger-bands.html">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://grafikrota.com/en/guides/bollinger-bands.html">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css?v=8">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrafikRota", "item": "https://grafikrota.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://grafikrota.com/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "What are Bollinger Bands and how to read them?", "item": "https://grafikrota.com/en/guides/bollinger-bands.html"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What are Bollinger Bands and how to read them?", "description": "How are Bollinger Bands calculated and what do the upper and lower bands mean? How to interpret band squeezes, band touches and closes outside the bands, with examples.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "en", "author": {"@type": "Organization", "name": "GrafikRota", "url": "https://grafikrota.com/en/"}, "publisher": {"@type": "Organization", "name": "GrafikRota", "logo": {"@type": "ImageObject", "url": "https://grafikrota.com/assets/logo-512.png"}}, "mainEntityOfPage": "https://grafikrota.com/en/guides/bollinger-bands.html"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will the price fall if it touches the upper band?", "acceptedAnswer": {"@type": "Answer", "text": "No, this is not a definite sell signal. In strong uptrends, the price can travel along the upper band for a long time. Being near the upper band means the price has moved away from its average in the short term."}}, {"@type": "Question", "name": "What is a Bollinger squeeze?", "acceptedAnswer": {"@type": "Answer", "text": "A clear narrowing of the bands. It shows price swings have become smaller and often appears before a larger move, but it does not tell you the direction."}}, {"@type": "Question", "name": "What does the Bollinger setting (20, 2) mean?", "acceptedAnswer": {"@type": "Answer", "text": "The middle band is the 20-period simple moving average; the upper and lower bands are drawn 2 standard deviations above and below it."}}]}]</script>
+  <link rel="alternate" hreflang="tr" href="https://grafikrota.com/rehber/bollinger-bantlari.html">
+  <link rel="alternate" hreflang="en" href="https://grafikrota.com/en/guides/bollinger-bands.html">
+  <link rel="alternate" hreflang="x-default" href="https://grafikrota.com/rehber/bollinger-bantlari.html">
+</head>
+<body data-yorum="son">
+  <div class="ticker" id="ticker" aria-label="Market prices"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/en/"><img src="/assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="/en/#ozet">Markets</a>
+        <a href="/en/chart.html">Chart</a>
+        <a href="/en/markets/">Assets</a>
+        <a href="/en/ipo/">IPOs</a>
+        <a href="/en/guides/" aria-current="page">Guides</a>
+        <a class="lang-sw" href="https://grafikrota.com/rehber/bollinger-bantlari.html" hreflang="tr" lang="tr">TR</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/guides/">Guides</a> › <span>What are Bollinger Bands and how to read them?</span></nav>
+    <article class="doc rh">
+      <h1>What are Bollinger Bands and how to read them?</h1>
+      <p class="meta">GrafikRota · November 30, 2026</p>
+<p class="lead">On GrafikRota charts, the grey shaded area around the price is the Bollinger Band. It answers two questions: how volatile is the price right now, and how far has it moved from its recent average?</p>
+
+<h2>How are Bollinger Bands calculated?</h2>
+<p>Bollinger Bands consist of three lines. Our charts use the standard <strong>(20, 2)</strong> setting:</p>
+<ul>
+  <li><strong>Middle band:</strong> the simple moving average of the last 20 candles.</li>
+  <li><strong>Upper band:</strong> middle band + 2 × standard deviation.</li>
+  <li><strong>Lower band:</strong> middle band − 2 × standard deviation.</li>
+</ul>
+<p>Standard deviation measures how widely prices are spread around their average. When prices swing a lot, the standard deviation grows and the bands widen; when the price calms down, the bands narrow. In other words, the bands breathe with market volatility.</p>
+
+<figure class="rh-fig">
+  <img src="/assets/rehber/ornek-btc.webp" width="900" height="1125" loading="lazy" alt="Bitcoin daily chart with the grey Bollinger Band around the price">
+  <figcaption>The grey shaded area: Bollinger Bands (20, 2). Notice where the bands widen and narrow.</figcaption>
+</figure>
+
+<h2>Band width: volatility</h2>
+<h3>Wide bands</h3>
+<p>When the bands open up, the price is making large moves; this usually happens during a strong rally or sell-off.</p>
+<h3>Narrow bands (squeeze)</h3>
+<p>Periods when the bands narrow noticeably are called a <strong>squeeze</strong>. The market has calmed down, and this calm often comes before a bigger move. But a squeeze does not tell you the direction: the breakout can go up or down. For direction, look at the <a href="/en/guides/ema-moving-averages.html">trend</a> and <a href="/en/guides/support-and-resistance.html">support and resistance</a>.</p>
+
+<h2>The price's position within the bands</h2>
+<p>The “Bollinger” line in GrafikRota's summary says where the price is within the bands:</p>
+<ul>
+  <li><strong>“Price is near the upper band”:</strong> the price is well above its short-term average. The rally may be strong, but the chance of a pullback towards the average has also increased.</li>
+  <li><strong>“Price is near the lower band”:</strong> the price is well below its average. The decline may be strong, but a short-term rebound is also possible.</li>
+  <li><strong>“Price is mid-band”:</strong> the price is close to the middle band; no clear short-term extreme.</li>
+  <li><strong>“Price is outside the upper/lower band”:</strong> the price has gone beyond two standard deviations, which points to an unusually strong move.</li>
+</ul>
+
+<h2>Is touching a band a signal?</h2>
+<p>A common mistake is to “sell” when the price touches the upper band and “buy” at the lower band. In strong trends the price can rise along the upper band for weeks — this is called <strong>walking the band</strong>. In a downtrend, the price can keep falling along the lower band.</p>
+<p>A more useful approach is to read band touches together with the trend:</p>
+<ul>
+  <li>In an uptrend (price above the EMAs), pullbacks to the middle band are common.</li>
+  <li>In a sideways market, the price may move between the bands, which then act roughly as range boundaries.</li>
+  <li>When a close outside the band is followed by the price returning inside, the move may be losing speed.</li>
+</ul>
+
+<h2>Combine Bollinger with other indicators</h2>
+<p>Bollinger Bands show volatility and relative position, not momentum. If the price is near the upper band while <a href="/en/guides/rsi-indicator.html">RSI</a> is overbought and the <a href="/en/guides/macd-indicator.html">MACD</a> histogram is shrinking, the signs of a tiring rally support each other. Even then, they offer probabilities, not certainty.</p>
+
+<h2>Try it</h2>
+<p>On Telegram, type <span class="cmd">/analiz eth</span> or <span class="cmd">/analiz gold</span>; look at the width of the grey band and the Bollinger line in the summary. Comparing how the bands change across timeframes (1 hour, 4 hours, 1 day) is a good exercise.</p>
+<p class="notice">This guide is for educational purposes only and is <strong>not investment advice</strong>.</p>
+
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>Will the price fall if it touches the upper band?</summary><p>No, this is not a definite sell signal. In strong uptrends, the price can travel along the upper band for a long time. Being near the upper band means the price has moved away from its average in the short term.</p></details><details class="faq"><summary>What is a Bollinger squeeze?</summary><p>A clear narrowing of the bands. It shows price swings have become smaller and often appears before a larger move, but it does not tell you the direction.</p></details><details class="faq"><summary>What does the Bollinger setting (20, 2) mean?</summary><p>The middle band is the 20-period simple moving average; the upper and lower bands are drawn 2 standard deviations above and below it.</p></details>
+    </article>
+    <p class="fine">Our Telegram channel and bot are in Turkish; commands such as <span class="cmd">/analiz btc</span> work for everyone.</p>
+    <section class="vp-rel"><h2>More guides</h2><ul class="rh-list"><li><a href="anthropic-stock-ant-ipo.html">Anthropic stock (ANT): IPO, first trading day and buying from Türkiye</a></li><li><a href="us-stock-market-hours-turkey-time.html">US stock market hours in Turkey time</a></li><li><a href="how-to-read-a-chart.html">How to read a technical analysis chart</a></li><li><a href="turkish-ipo-guide.html">How Turkish IPOs work: the Borsa Istanbul IPO process</a></li><li><a href="ipo-allocation-calculator.html">How many shares will I get in an IPO?</a></li><li><a href="ema-moving-averages.html">What is an EMA? Reading the trend with EMA 20, 50 and 200</a></li><li><a href="rsi-indicator.html">What is RSI and how to read it?</a></li><li><a href="macd-indicator.html">What is MACD and how to use it?</a></li><li><a href="support-and-resistance.html">How to find support and resistance</a></li><li><a href="/en/ipo/">Turkish IPO calendar and returns</a></li></ul></section>
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:grafikrota.tr@gmail.com">grafikrota.tr@gmail.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="/en/privacy.html">Privacy</a>
+        <a href="/en/terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/halka.js?v=3" defer></script>
+  <script src="/ticker.js?v=4" defer></script>
+</body>
+</html>

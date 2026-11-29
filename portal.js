@@ -4,14 +4,15 @@
 (function () {
   "use strict";
   var API = "https://84-200-128-159.sslip.io/";
+  var EN = document.documentElement.lang === "en", LOC = EN ? "en-US" : "tr-TR";
   var CARDS = [["endeks", "BIST 100"], ["doviz", "USD/TL"], ["doviz", "EUR/TL"], ["emtia", "GRAM ALTIN"],
                ["kripto", "BTC"], ["emtia", "BRENT"], ["endeks", "S&P 500"], ["endeks", "NASDAQ"]];
   var LINK = { "BIST 100": "BIST 100", "USD/TL": "USD/TL", "EUR/TL": "EUR/TL", "GRAM ALTIN": "Altın (ons)", "BTC": "BTC",
                "BRENT": "Brent", "S&P 500": "S&P 500", "NASDAQ": "Nasdaq 100" };
-  var NAMES = { "BIST 100": "BIST 100", "USD/TL": "Dolar / TL", "EUR/TL": "Euro / TL", "GRAM ALTIN": "Gram altın",
-                "BTC": "Bitcoin", "BRENT": "Brent petrol", "S&P 500": "S&P 500", "NASDAQ": "Nasdaq" };
-  var GUN = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
-  var AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  var NAMES = EN ? { "BIST 100": "BIST 100", "USD/TL": "USD / TRY", "EUR/TL": "EUR / TRY", "GRAM ALTIN": "Gold (gram, TRY)",
+                     "BTC": "Bitcoin", "BRENT": "Brent oil", "S&P 500": "S&P 500", "NASDAQ": "Nasdaq" }
+                 : { "BIST 100": "BIST 100", "USD/TL": "Dolar / TL", "EUR/TL": "Euro / TL", "GRAM ALTIN": "Gram altın",
+                     "BTC": "Bitcoin", "BRENT": "Brent petrol", "S&P 500": "S&P 500", "NASDAQ": "Nasdaq" };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -19,7 +20,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function num(p, d) { return p.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function num(p, d) { return p.toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d }); }
   function price(it, fx) {
     var d = fx ? 4 : it.p >= 1 ? 2 : 4;
     return it.u === "$" ? "$" + num(it.p, d) : it.u ? num(it.p, d) + " " + it.u : num(it.p, d);
@@ -57,7 +58,7 @@
     var box = $("marketCards");
     if (!box) return;
     box.innerHTML = CARDS.map(function (c) {
-      return '<a class="mc skel" href="grafik.html?s=' + encodeURIComponent(LINK[c[1]]) + '" title="Grafiği aç ve çiz" data-card="' +
+      return '<a class="mc skel" href="' + (EN ? "/en/chart.html" : "grafik.html") + '?s=' + encodeURIComponent(LINK[c[1]]) + '" title="' + (EN ? "Open and draw the chart" : "Grafiği aç ve çiz") + '" data-card="' +
         c[0] + ":" + c[1] + '"><div class="mc-top"><span class="mc-n">' + esc(NAMES[c[1]]) + "</span></div></a>";
     }).join("");
     window.addEventListener("gr:data", function (e) {
@@ -74,7 +75,7 @@
       });
       if (d.t) {
         var t = new Date(d.t);
-        $("cardsTime").textContent = "Son güncelleme " + t.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+        $("cardsTime").textContent = (EN ? "Updated " : "Son güncelleme ") + t.toLocaleTimeString(LOC, { hour: "2-digit", minute: "2-digit" });
       }
     });
     window.addEventListener("gr:live", function (e) {
@@ -90,7 +91,8 @@
   }
 
   /* ---- videolar ---- */
-  var KIND = { kripto: "Kripto", bist: "BIST", abd: "ABD", haftalik: "Haftalık" };
+  var KIND = EN ? { kripto: "Crypto", bist: "BIST", abd: "US stocks", haftalik: "Weekly" }
+               : { kripto: "Kripto", bist: "BIST", abd: "ABD", haftalik: "Haftalık" };
   function initVideos() {
     var box = $("videoGrid");
     if (!box) return;
@@ -99,11 +101,11 @@
       if (!vids.length) return;
       box.innerHTML = vids.map(function (v) {
         var id = encodeURIComponent(v.id), d = new Date(v.d);
-        return '<figure class="vid"><button class="vid-play" data-id="' + id + '" aria-label="Videoyu oynat: ' + esc(v.t) + '">' +
+        return '<figure class="vid"><button class="vid-play" data-id="' + id + '" aria-label="' + (EN ? "Play video: " : "Videoyu oynat: ") + esc(v.t) + '">' +
           '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">' +
           '<span class="vid-btn" aria-hidden="true"></span></button>' +
           '<figcaption><span class="vid-k">' + esc(KIND[v.k] || "Video") + " · " +
-          d.toLocaleDateString("tr-TR", { day: "numeric", month: "long" }) + "</span>" + esc(v.t) + "</figcaption></figure>";
+          d.toLocaleDateString(LOC, { day: "numeric", month: "long" }) + "</span>" + esc(v.t) + "</figcaption></figure>";
       }).join("");
       box.closest("section").hidden = false;
     }).catch(function () {});
@@ -121,7 +123,7 @@
 
   /* ---- gündem + takvim ---- */
   function sameDay(a, b) { return a.toDateString() === b.toDateString(); }
-  function hm(d) { return d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }); }
+  function hm(d) { return d.toLocaleTimeString(LOC, { hour: "2-digit", minute: "2-digit" }); }
 
   function renderNews(list) {
     var box = $("newsList");
@@ -129,7 +131,7 @@
     var now = new Date();
     box.innerHTML = list.slice(0, 10).map(function (n) {
       var d = new Date(n.d);
-      var when = sameDay(d, now) ? hm(d) : d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" }) + " " + hm(d);
+      var when = sameDay(d, now) ? hm(d) : d.toLocaleDateString(LOC, { day: "numeric", month: "short" }) + " " + hm(d);
       return '<li><a href="' + esc(n.l) + '" target="_blank" rel="noopener nofollow">' + esc(n.t) + "</a>" +
         '<span class="nw-m">' + esc(n.s) + " · " + when + "</span></li>";
     }).join("");
@@ -146,15 +148,16 @@
       var key = d.toDateString();
       if (key !== day) {
         day = key;
-        html += '<li class="cal-day">' + (sameDay(d, now) ? "Bugün · " : "") + GUN[d.getDay()] + " " + d.getDate() + " " + AY[d.getMonth()] + "</li>";
+        html += '<li class="cal-day">' + (sameDay(d, now) ? (EN ? "Today · " : "Bugün · ") : "") +
+          d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" }) + "</li>";
       }
       var meta = [];
-      if (c.fc) meta.push("Beklenti " + esc(c.fc));
-      if (c.pr) meta.push("Önceki " + esc(c.pr));
+      if (c.fc) meta.push((EN ? "Forecast " : "Beklenti ") + esc(c.fc));
+      if (c.pr) meta.push((EN ? "Previous " : "Önceki ") + esc(c.pr));
       html += '<li class="cal-row' + (d < now ? " past" : "") + '"><span class="cal-t">' + hm(d) + "</span>" +
-        '<span class="cal-e"><span class="cal-f" aria-hidden="true">' + esc(c.f) + "</span> " + esc(c.e) +
-        '<span class="cal-m">' + esc(c.c) + (meta.length ? " · " + meta.join(" · ") : "") + "</span></span>" +
-        '<span class="cal-i i' + c.i + '" title="' + (c.i === 3 ? "Yüksek" : "Orta") + ' önem"><i></i><i></i><i></i></span></li>';
+        '<span class="cal-e"><span class="cal-f" aria-hidden="true">' + esc(c.f) + "</span> " + esc(EN ? c.e_en || c.e : c.e) +
+        '<span class="cal-m">' + esc(EN ? c.c_en || c.c : c.c) + (meta.length ? " · " + meta.join(" · ") : "") + "</span></span>" +
+        '<span class="cal-i i' + c.i + '" title="' + (EN ? (c.i === 3 ? "High" : "Medium") + " impact" : (c.i === 3 ? "Yüksek" : "Orta") + " önem") + '"><i></i><i></i><i></i></span></li>';
     });
     if (html) box.innerHTML = html;
   }
@@ -163,7 +166,7 @@
     if (!$("newsList") && !$("calList")) return;
     var load = function () {
       getJSON("portal.json").then(function (p) {
-        renderNews(p.news || []);
+        renderNews((EN ? p.news_en : p.news) || []);
         renderCal(p.cal || []);
       }).catch(function () {});
     };

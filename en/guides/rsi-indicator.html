@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is RSI and How to Read It? Overbought, Oversold and Divergence | GrafikRota</title>
+  <meta name="description" content="What is the RSI (Relative Strength Index) and how is it calculated? How to read RSI 70 and 30, overbought and oversold conditions, the 50 line and divergence, with examples.">
+  <meta property="og:title" content="What Is RSI and How to Read It? Overbought, Oversold and Divergence | GrafikRota">
+  <meta property="og:description" content="What is the RSI (Relative Strength Index) and how is it calculated? How to read RSI 70 and 30, overbought and oversold conditions, the 50 line and divergence, with examples.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/en/guides/rsi-indicator.html">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://grafikrota.com/en/guides/rsi-indicator.html">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css?v=8">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrafikRota", "item": "https://grafikrota.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://grafikrota.com/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "What is RSI and how to read it?", "item": "https://grafikrota.com/en/guides/rsi-indicator.html"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What is RSI and how to read it?", "description": "What is the RSI (Relative Strength Index) and how is it calculated? How to read RSI 70 and 30, overbought and oversold conditions, the 50 line and divergence, with examples.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "en", "author": {"@type": "Organization", "name": "GrafikRota", "url": "https://grafikrota.com/en/"}, "publisher": {"@type": "Organization", "name": "GrafikRota", "logo": {"@type": "ImageObject", "url": "https://grafikrota.com/assets/logo-512.png"}}, "mainEntityOfPage": "https://grafikrota.com/en/guides/rsi-indicator.html"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I sell when RSI is above 70?", "acceptedAnswer": {"@type": "Answer", "text": "Above 70 is known as overbought, but it is not a sell signal on its own. In strong uptrends, RSI can stay above 70 for a long time."}}, {"@type": "Question", "name": "Which setting is RSI calculated with?", "acceptedAnswer": {"@type": "Answer", "text": "The most common setting is 14 periods, and GrafikRota charts use RSI (14). On a daily chart it looks at the last 14 days' price changes; on a 4-hour chart, the last 14 four-hour candles."}}, {"@type": "Question", "name": "What is RSI divergence?", "acceptedAnswer": {"@type": "Answer", "text": "When the price makes a new high but RSI makes a lower high, it is negative (bearish) divergence; when the price makes a new low but RSI makes a higher low, it is positive (bullish) divergence. It shows momentum is not confirming the price move."}}]}]</script>
+  <link rel="alternate" hreflang="tr" href="https://grafikrota.com/rehber/rsi-nedir.html">
+  <link rel="alternate" hreflang="en" href="https://grafikrota.com/en/guides/rsi-indicator.html">
+  <link rel="alternate" hreflang="x-default" href="https://grafikrota.com/rehber/rsi-nedir.html">
+</head>
+<body data-yorum="son">
+  <div class="ticker" id="ticker" aria-label="Market prices"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/en/"><img src="/assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="/en/#ozet">Markets</a>
+        <a href="/en/chart.html">Chart</a>
+        <a href="/en/markets/">Assets</a>
+        <a href="/en/ipo/">IPOs</a>
+        <a href="/en/guides/" aria-current="page">Guides</a>
+        <a class="lang-sw" href="https://grafikrota.com/rehber/rsi-nedir.html" hreflang="tr" lang="tr">TR</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/guides/">Guides</a> › <span>What is RSI and how to read it?</span></nav>
+    <article class="doc rh">
+      <h1>What is RSI and how to read it?</h1>
+      <p class="meta">GrafikRota · November 30, 2026</p>
+<p class="lead">RSI sums up how fast and how one-sidedly the price has moved recently in a single number between 0 and 100. On GrafikRota charts, the yellow line just below the price panel is the RSI. This guide explains how to read it properly.</p>
+
+<h2>What is RSI?</h2>
+<p><strong>RSI (Relative Strength Index)</strong> is a momentum indicator developed by J. Welles Wilder. It compares the average gain of up candles with the average loss of down candles over a set number of periods (<strong>14</strong> on our charts).</p>
+<ul>
+  <li>If recent gains are much larger than losses, RSI approaches 100.</li>
+  <li>If losses dominate, RSI approaches 0.</li>
+  <li>If gains and losses are balanced, RSI sits around 50.</li>
+</ul>
+
+<figure class="rh-fig">
+  <img src="/assets/rehber/ornek-thyao.webp" width="900" height="1125" loading="lazy" alt="RSI (14) panel below the THYAO daily chart with the 30, 50 and 70 levels">
+  <figcaption>RSI panel: dashed lines mark 30, 50 and 70. The darker zone at the top is above 70, the one at the bottom below 30.</figcaption>
+</figure>
+
+<h2>Key levels</h2>
+<h3>70 and above: overbought</h3>
+<p>RSI above 70 means the price has risen strongly in a short time. This zone is called “overbought” and suggests a higher chance that the rally slows down or pulls back.</p>
+<h3>30 and below: oversold</h3>
+<p>RSI below 30 means the price has fallen sharply in a short time. The “oversold” zone suggests selling pressure may be exhausting and a relief bounce is possible.</p>
+<h3>The 50 line: balance</h3>
+<p>50 is the balance point between buyers and sellers. RSI staying above 50 suggests the uptrend continues; staying below 50 suggests the downtrend continues. Many traders find crossings of the 50 line more reliable than the overbought and oversold levels.</p>
+
+<h2>The RSI line in GrafikRota's summary</h2>
+<p>The short summary under each chart describes RSI like this:</p>
+<ul>
+  <li><strong>70 and above:</strong> “in overbought territory”</li>
+  <li><strong>55 – 70:</strong> “buyers in control, above neutral”</li>
+  <li><strong>45 – 55:</strong> “neutral zone”</li>
+  <li><strong>30 – 45:</strong> “sellers in control, below neutral”</li>
+  <li><strong>30 and below:</strong> “in oversold territory”</li>
+</ul>
+
+<h2>Why overbought does not mean “sell”</h2>
+<p>The most common RSI mistake is selling at 70 and buying at 30. In a strong uptrend RSI can stay above 70 for weeks while the price keeps rising; in a strong downtrend it can hover below 30 for a long time. Overbought does not mean “expensive”; it means “the price rose very fast”.</p>
+<p>That is why RSI should be read together with the trend:</p>
+<ul>
+  <li><strong>In an uptrend</strong> (price above the <a href="/en/guides/ema-moving-averages.html">EMAs</a>), RSI pulling back to the 40–50 area and turning up again can indicate the trend is continuing in a healthy way.</li>
+  <li><strong>In a downtrend</strong>, RSI recovering to the 50–60 area and falling again can indicate the decline is continuing.</li>
+</ul>
+
+<h2>Divergence</h2>
+<p>One of RSI's most valuable uses is spotting divergence from the price:</p>
+<ul>
+  <li><strong>Negative divergence:</strong> the price makes a higher high but RSI fails to exceed its previous high. The rally may continue, but the force behind it may be fading.</li>
+  <li><strong>Positive divergence:</strong> the price makes a new low but RSI holds above its previous low. The selling may be losing strength.</li>
+</ul>
+<p>Divergence tells you momentum is weakening, not when the reversal will happen; the trend can continue for a while despite it. Divergence at a <a href="/en/guides/support-and-resistance.html">support or resistance level</a> deserves more attention.</p>
+
+<h2>Timeframes matter</h2>
+<p>RSI (14) summarises the last 14 hours on a 1-hour chart and the last 14 days on a daily chart. The 1-hour RSI enters and leaves extreme zones far more often; a daily RSI reaching an extreme is rarer and more meaningful. When several timeframes show the same picture, the signal is stronger.</p>
+
+<h2>Try it</h2>
+<p>On Telegram, type <span class="cmd">/analiz btc</span>, request the 1-hour chart and then the daily chart, and compare the two RSIs. Our <a href="/en/markets/">asset pages</a> show the daily RSI of every asset with its interpretation.</p>
+<p class="notice">This guide is for educational purposes only and is <strong>not investment advice</strong>.</p>
+
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>Should I sell when RSI is above 70?</summary><p>Above 70 is known as overbought, but it is not a sell signal on its own. In strong uptrends, RSI can stay above 70 for a long time.</p></details><details class="faq"><summary>Which setting is RSI calculated with?</summary><p>The most common setting is 14 periods, and GrafikRota charts use RSI (14). On a daily chart it looks at the last 14 days&#x27; price changes; on a 4-hour chart, the last 14 four-hour candles.</p></details><details class="faq"><summary>What is RSI divergence?</summary><p>When the price makes a new high but RSI makes a lower high, it is negative (bearish) divergence; when the price makes a new low but RSI makes a higher low, it is positive (bullish) divergence. It shows momentum is not confirming the price move.</p></details>
+    </article>
+    <p class="fine">Our Telegram channel and bot are in Turkish; commands such as <span class="cmd">/analiz btc</span> work for everyone.</p>
+    <section class="vp-rel"><h2>More guides</h2><ul class="rh-list"><li><a href="anthropic-stock-ant-ipo.html">Anthropic stock (ANT): IPO, first trading day and buying from Türkiye</a></li><li><a href="us-stock-market-hours-turkey-time.html">US stock market hours in Turkey time</a></li><li><a href="how-to-read-a-chart.html">How to read a technical analysis chart</a></li><li><a href="turkish-ipo-guide.html">How Turkish IPOs work: the Borsa Istanbul IPO process</a></li><li><a href="ipo-allocation-calculator.html">How many shares will I get in an IPO?</a></li><li><a href="ema-moving-averages.html">What is an EMA? Reading the trend with EMA 20, 50 and 200</a></li><li><a href="macd-indicator.html">What is MACD and how to use it?</a></li><li><a href="bollinger-bands.html">What are Bollinger Bands and how to read them?</a></li><li><a href="support-and-resistance.html">How to find support and resistance</a></li><li><a href="/en/ipo/">Turkish IPO calendar and returns</a></li></ul></section>
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:grafikrota.tr@gmail.com">grafikrota.tr@gmail.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="/en/privacy.html">Privacy</a>
+        <a href="/en/terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/halka.js?v=3" defer></script>
+  <script src="/ticker.js?v=4" defer></script>
+</body>
+</html>

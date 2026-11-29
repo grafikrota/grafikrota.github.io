@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Live Chart — BIST Stocks, Crypto, Gold, USD/TRY | GrafikRota</title>
+  <meta name="description" content="Free live charts for Bitcoin, BIST 100 and BIST 30 stocks, gold, USD/TRY and US stocks. Draw trend lines, add indicators and get the analysis on Telegram.">
+  <meta property="og:title" content="Free Live Chart — GrafikRota">
+  <meta property="og:description" content="Live, drawable charts for Turkish stocks, crypto, gold, FX and US stocks.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/en/chart.html">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://grafikrota.com/en/chart.html">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css?v=8">
+  <link rel="alternate" hreflang="tr" href="https://grafikrota.com/grafik.html">
+  <link rel="alternate" hreflang="en" href="https://grafikrota.com/en/chart.html">
+  <link rel="alternate" hreflang="x-default" href="https://grafikrota.com/grafik.html">
+</head>
+<body>
+  <div class="ticker" id="ticker" aria-label="Market prices"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/en/"><img src="/assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="/en/#ozet">Markets</a>
+        <a href="/en/chart.html" aria-current="page">Chart</a>
+        <a href="/en/markets/">Assets</a>
+        <a href="/en/ipo/">IPOs</a>
+        <a href="/en/guides/">Guides</a>
+        <a class="lang-sw" href="https://grafikrota.com/grafik.html" hreflang="tr" lang="tr">TR</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap gp">
+    <div class="gp-head">
+      <div>
+        <h1>Draw a chart</h1>
+        <p class="sub">Pick a market, draw your lines, add indicators. Crypto, US, commodities and FX are live; BIST is delayed by 15 minutes.</p>
+      </div>
+      <form class="gp-search" id="gpSearch" role="search">
+        <input id="gpQ" type="search" placeholder="Search: thyao, btc, aapl…" autocomplete="off" aria-label="Search symbol">
+        <button type="submit">Open</button>
+      </form>
+    </div>
+
+    <div class="gp-tabs" role="tablist" id="gpTabs"></div>
+    <div class="gp-chips" id="gpChips"></div>
+
+    <div class="gp-bar" id="gpBar" hidden>
+      <div class="seg" id="gpTf">
+        <button data-tf="h">1 Hour</button><button data-tf="d" class="on">1 Day</button>
+      </div>
+      <div class="seg" id="gpTools">
+        <button data-tool="h" title="Tap the chart: horizontal line at that price">― Horizontal line</button>
+        <button data-tool="t" title="Tap two points: trend line">╱ Trend line</button>
+        <button data-tool="x" title="Clear drawings">Clear</button>
+      </div>
+      <div class="seg" id="gpEma">
+        <button data-ema="20" class="on">EMA 20</button><button data-ema="50" class="on">EMA 50</button><button data-ema="200">EMA 200</button>
+      </div>
+      <span class="gp-tip" id="gpTip"></span>
+    </div>
+
+    <div class="gp-chart" id="gpChart"><div class="gp-load">Loading chart…</div></div>
+    <p class="fine" id="gpNote"></p>
+
+    <div class="gp-cta">
+      <div>
+        <strong>Want a ready-made analysis of this chart?</strong>
+        <span>On Telegram, type <span class="cmd" id="gpCmd">/analiz btc</span> and get a chart with EMA, Bollinger Bands, RSI, MACD and support/resistance in seconds (the bot replies in Turkish).</span>
+      </div>
+      <a class="btn primary" href="https://t.me/grafikrota">Get it on Telegram</a>
+    </div>
+    <p class="notice">Charts are for educational and informational purposes only and are <strong>not investment advice</strong>.</p>
+  </main>
+
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:grafikrota.tr@gmail.com">grafikrota.tr@gmail.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="/en/privacy.html">Privacy</a>
+        <a href="/en/terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/lightweight-charts.js?v=420"></script>
+  <script src="/grafik.js?v=2" defer></script>
+  <script src="/ticker.js?v=4" defer></script>
+</body>
+</html>

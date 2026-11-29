@@ -5,7 +5,9 @@
 (function () {
   "use strict";
   var SRC = "https://84-200-128-159.sslip.io/ticker.json";
-  var GROUPS = [["endeks", "Endeks"], ["doviz", "Döviz"], ["emtia", "Emtia"], ["kripto", "Kripto"], ["bist", "BIST 30"], ["abd", "ABD"]];
+  var EN = document.documentElement.lang === "en", LOC = EN ? "en-US" : "tr-TR";
+  var GROUPS = EN ? [["endeks", "Indices"], ["doviz", "FX"], ["emtia", "Commodities"], ["kripto", "Crypto"], ["bist", "BIST 30"], ["abd", "US"]]
+                  : [["endeks", "Endeks"], ["doviz", "Döviz"], ["emtia", "Emtia"], ["kripto", "Kripto"], ["bist", "BIST 30"], ["abd", "ABD"]];
   var SPEED = 70; // piksel / saniye
   var track = document.getElementById("tickerTrack");
   if (!track) return;
@@ -14,12 +16,12 @@
 
   function fmt(p, unit, fx) {
     var d = fx ? 4 : p >= 1 ? 2 : p >= 0.01 ? 4 : 6;
-    var s = p.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
+    var s = p.toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d });
     return unit === "$" ? "$" + s : unit ? s + " " + unit : s;
   }
 
   function pct(c) {
-    return (c > 0 ? "▲ " : c < 0 ? "▼ " : "• ") + Math.abs(c).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+    return (c > 0 ? "▲ " : c < 0 ? "▼ " : "• ") + Math.abs(c).toLocaleString(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
   }
 
   function setItem(el, p, c, unit) {
@@ -43,12 +45,12 @@
       if (!list.length) return;
       html += '<span class="tg">' + g[1] + "</span>";
       list.forEach(function (it) {
-        html += '<a class="ti" href="https://t.me/grafikrota" title="' + it.n + ' · grafiğini Telegram\'da iste"' +
+        html += '<a class="ti" href="https://t.me/grafikrota" title="' + it.n + (EN ? ' · get the chart on Telegram' : ' · grafiğini Telegram\'da iste') + '"' +
           ' data-k="' + g[0] + ":" + it.s + '"' + (it.b ? ' data-b="' + it.b + '"' : "") + ' data-u="' + it.u + '">' +
           '<span class="ts">' + it.s + '</span><span class="tp"></span><span class="tc"></span></a>';
       });
     });
-    html += '<span class="tn">BIST verileri 15 dk gecikmelidir · Yatırım tavsiyesi değildir</span>';
+    html += '<span class="tn">' + (EN ? "BIST data is delayed by 15 minutes · Not investment advice" : "BIST verileri 15 dk gecikmelidir · Yatırım tavsiyesi değildir") + "</span>";
     // kesintisiz döngü için içerik iki kez
     track.innerHTML = '<div class="tr">' + html + '</div><div class="tr" aria-hidden="true">' + html + "</div>";
     var w = track.firstChild.scrollWidth;

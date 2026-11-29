@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is MACD and How to Use It? Crossovers, Histogram and the Zero Line | GrafikRota</title>
+  <meta name="description" content="What is the MACD indicator and how is it calculated? How to read the MACD (12, 26, 9) line, signal line, histogram, crossovers and the zero line, with examples.">
+  <meta property="og:title" content="What Is MACD and How to Use It? Crossovers, Histogram and the Zero Line | GrafikRota">
+  <meta property="og:description" content="What is the MACD indicator and how is it calculated? How to read the MACD (12, 26, 9) line, signal line, histogram, crossovers and the zero line, with examples.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/en/guides/macd-indicator.html">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://grafikrota.com/en/guides/macd-indicator.html">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css?v=8">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrafikRota", "item": "https://grafikrota.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://grafikrota.com/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "What is MACD and how to use it?", "item": "https://grafikrota.com/en/guides/macd-indicator.html"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "What is MACD and how to use it?", "description": "What is the MACD indicator and how is it calculated? How to read the MACD (12, 26, 9) line, signal line, histogram, crossovers and the zero line, with examples.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "en", "author": {"@type": "Organization", "name": "GrafikRota", "url": "https://grafikrota.com/en/"}, "publisher": {"@type": "Organization", "name": "GrafikRota", "logo": {"@type": "ImageObject", "url": "https://grafikrota.com/assets/logo-512.png"}}, "mainEntityOfPage": "https://grafikrota.com/en/guides/macd-indicator.html"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does MACD (12, 26, 9) mean?", "acceptedAnswer": {"@type": "Answer", "text": "The MACD line is the difference between the 12- and 26-period exponential moving averages; the signal line is the 9-period exponential moving average of the MACD line. GrafikRota charts use this standard setting."}}, {"@type": "Question", "name": "Is a MACD crossover a buy signal?", "acceptedAnswer": {"@type": "Answer", "text": "The MACD line crossing above the signal line shows momentum turning up; it is not a buy signal on its own. Sideways markets produce frequent false crossovers."}}, {"@type": "Question", "name": "What does the MACD histogram show?", "acceptedAnswer": {"@type": "Answer", "text": "The histogram is the difference between the MACD line and the signal line. Growing bars mean momentum is strengthening; shrinking bars mean it is weakening."}}]}]</script>
+  <link rel="alternate" hreflang="tr" href="https://grafikrota.com/rehber/macd-nedir.html">
+  <link rel="alternate" hreflang="en" href="https://grafikrota.com/en/guides/macd-indicator.html">
+  <link rel="alternate" hreflang="x-default" href="https://grafikrota.com/rehber/macd-nedir.html">
+</head>
+<body data-yorum="son">
+  <div class="ticker" id="ticker" aria-label="Market prices"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/en/"><img src="/assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="/en/#ozet">Markets</a>
+        <a href="/en/chart.html">Chart</a>
+        <a href="/en/markets/">Assets</a>
+        <a href="/en/ipo/">IPOs</a>
+        <a href="/en/guides/" aria-current="page">Guides</a>
+        <a class="lang-sw" href="https://grafikrota.com/rehber/macd-nedir.html" hreflang="tr" lang="tr">TR</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/guides/">Guides</a> › <span>What is MACD and how to use it?</span></nav>
+    <article class="doc rh">
+      <h1>What is MACD and how to use it?</h1>
+      <p class="meta">GrafikRota · November 30, 2026</p>
+<p class="lead">MACD shows the acceleration of price — whether a move is speeding up or slowing down. On GrafikRota charts it appears in the bottom panel as a blue and a yellow line plus green and red bars. This guide explains the three parts and how to read them together.</p>
+
+<h2>How is MACD calculated?</h2>
+<p><strong>MACD (Moving Average Convergence Divergence)</strong> measures how two exponential moving averages converge and diverge. Our charts use the standard <strong>(12, 26, 9)</strong> setting:</p>
+<ul>
+  <li><strong>MACD line (blue):</strong> 12-period EMA − 26-period EMA.</li>
+  <li><strong>Signal line (yellow):</strong> the 9-period EMA of the MACD line.</li>
+  <li><strong>Histogram (bars):</strong> MACD line − signal line. Green when positive, red when negative.</li>
+</ul>
+<p>If the short-term average is moving quickly away from the long-term one, the price is gaining momentum; if they are converging, the move is slowing down.</p>
+
+<figure class="rh-fig">
+  <img src="/assets/rehber/ornek-thyao.webp" width="900" height="1125" loading="lazy" alt="MACD (12, 26, 9) panel at the bottom of the THYAO daily chart: blue MACD, yellow signal line and histogram">
+  <figcaption>Bottom panel: blue MACD, yellow signal line, green/red histogram and the zero line in the middle.</figcaption>
+</figure>
+
+<h2>1. Crossovers</h2>
+<p>MACD's most watched signal is the blue line crossing the yellow one:</p>
+<ul>
+  <li><strong>Bullish crossover:</strong> the MACD line rises above the signal line. Short-term momentum has turned up.</li>
+  <li><strong>Bearish crossover:</strong> the MACD line drops below the signal line. Momentum has turned down.</li>
+</ul>
+<p>The MACD line in GrafikRota's summary first states this position (“above/below the signal line”); if a crossover happened on the last candle, it says “new crossover”.</p>
+
+<h2>2. The histogram: is momentum strengthening?</h2>
+<p>The histogram is the distance between the two lines. Before a crossover, the histogram usually starts to shrink, so it can be read as an early warning.</p>
+<ul>
+  <li><strong>Bars growing:</strong> momentum in the current direction is strengthening.</li>
+  <li><strong>Bars shrinking:</strong> momentum is fading; a crossover may be near.</li>
+</ul>
+<p>The “momentum strengthening / weakening” wording in the summary compares the last bar with the previous one.</p>
+
+<h2>3. The zero line: overall direction</h2>
+<p>A MACD line above zero means the 12-period average is above the 26-period one — the short-term trend is up. Below zero, the short-term trend is down. Bullish crossovers above zero are considered more meaningful within an uptrend, and bearish crossovers below zero within a downtrend.</p>
+
+<h2>Reading an example</h2>
+<p>In the THYAO chart above, in early November the MACD line crossed above the signal line below zero, the histogram turned green and grew, and the price rose sharply. Towards the end of the month the histogram shrank and the MACD line slipped below the signal line: the rally lost speed. This is not a forecast of a decline, just an observation that momentum has faded.</p>
+
+<h2>MACD's weaknesses</h2>
+<ul>
+  <li><strong>Lag:</strong> because it is built from averages, signals arrive a little after a move begins.</li>
+  <li><strong>Sideways markets:</strong> when the price has no direction, the lines cross often and produce false signals.</li>
+  <li><strong>Scale:</strong> MACD values depend on the price level, so comparing MACD numbers across different stocks is not meaningful.</li>
+</ul>
+<p>That is why MACD works best alongside <a href="/en/guides/ema-moving-averages.html">EMAs</a> for trend, <a href="/en/guides/rsi-indicator.html">RSI</a> for extremes and <a href="/en/guides/support-and-resistance.html">support and resistance</a> for key price levels.</p>
+
+<h2>Try it</h2>
+<p>On Telegram, type <span class="cmd">/analiz aapl</span> or <span class="cmd">/analiz garan</span>; in the bottom panel, find the latest crossover and compare whether the histogram is growing or shrinking with the MACD line in the summary.</p>
+<p class="notice">This guide is for educational purposes only and is <strong>not investment advice</strong>.</p>
+
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>What does MACD (12, 26, 9) mean?</summary><p>The MACD line is the difference between the 12- and 26-period exponential moving averages; the signal line is the 9-period exponential moving average of the MACD line. GrafikRota charts use this standard setting.</p></details><details class="faq"><summary>Is a MACD crossover a buy signal?</summary><p>The MACD line crossing above the signal line shows momentum turning up; it is not a buy signal on its own. Sideways markets produce frequent false crossovers.</p></details><details class="faq"><summary>What does the MACD histogram show?</summary><p>The histogram is the difference between the MACD line and the signal line. Growing bars mean momentum is strengthening; shrinking bars mean it is weakening.</p></details>
+    </article>
+    <p class="fine">Our Telegram channel and bot are in Turkish; commands such as <span class="cmd">/analiz btc</span> work for everyone.</p>
+    <section class="vp-rel"><h2>More guides</h2><ul class="rh-list"><li><a href="anthropic-stock-ant-ipo.html">Anthropic stock (ANT): IPO, first trading day and buying from Türkiye</a></li><li><a href="us-stock-market-hours-turkey-time.html">US stock market hours in Turkey time</a></li><li><a href="how-to-read-a-chart.html">How to read a technical analysis chart</a></li><li><a href="turkish-ipo-guide.html">How Turkish IPOs work: the Borsa Istanbul IPO process</a></li><li><a href="ipo-allocation-calculator.html">How many shares will I get in an IPO?</a></li><li><a href="ema-moving-averages.html">What is an EMA? Reading the trend with EMA 20, 50 and 200</a></li><li><a href="rsi-indicator.html">What is RSI and how to read it?</a></li><li><a href="bollinger-bands.html">What are Bollinger Bands and how to read them?</a></li><li><a href="support-and-resistance.html">How to find support and resistance</a></li><li><a href="/en/ipo/">Turkish IPO calendar and returns</a></li></ul></section>
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:grafikrota.tr@gmail.com">grafikrota.tr@gmail.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="/en/privacy.html">Privacy</a>
+        <a href="/en/terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/halka.js?v=3" defer></script>
+  <script src="/ticker.js?v=4" defer></script>
+</body>
+</html>

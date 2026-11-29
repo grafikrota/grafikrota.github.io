@@ -6,6 +6,14 @@
   "use strict";
   var API = "https://84-200-128-159.sslip.io/";
   var B = document.body.dataset;
+  var EN = document.documentElement.lang === "en", LOC = EN ? "en-US" : "tr-TR";
+  function T(tr, en) { return EN ? en : tr; }
+  function fix(str) {   // sunucudaki Türkçe biçimli sayıları ("1.234,56") İngilizce biçime çevir
+    if (!EN || !str) return str;
+    return String(str).replace(/\d{1,3}(?:\.\d{3})*(?:,\d+)?/g, function (m) {
+      return m.replace(/\./g, "\u0001").replace(",", ".").replace(/\u0001/g, ",");
+    });
+  }
   function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -15,7 +23,7 @@
   function getJSON(p) {
     return fetch(API + p, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); });
   }
-  function num(p, d) { return p.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function num(p, d) { return p.toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d }); }
   function pct(c) { return (c > 0 ? "+" : c < 0 ? "−" : "") + num(Math.abs(c), 2) + "%"; }
   function cls(c) { return c > 0 ? "up" : c < 0 ? "down" : ""; }
 
@@ -25,9 +33,9 @@
       Array.prototype.forEach.call(document.querySelectorAll(".hub-i"), function (a) {
         var x = o[a.getAttribute("data-slug")];
         if (!x) return;
-        a.querySelector(".hub-p").textContent = x.p;
+        a.querySelector(".hub-p").textContent = fix(x.p);
         var c = a.querySelector(".hub-c");
-        c.textContent = x.ct;
+        c.textContent = fix(x.ct);
         c.className = "hub-c " + cls(x.c);
       });
     }).catch(function () {});
@@ -38,7 +46,7 @@
   if (!slug) return;
   var live = false, usdtry = null;
   function tl(usd) {   // kripto ve ABD sayfalarında TL karşılığı
-    return usdtry && usd ? " · ≈ " + num(usd * usdtry, usd * usdtry >= 100 ? 0 : 2) + " ₺" : "";
+    return usdtry && usd ? " · ≈ " + num(usd * usdtry, usd * usdtry >= 100 ? 0 : 2) + (EN ? " TRY" : " ₺") : "";
   }
 
   function setPrice(text, c, when) {
@@ -51,22 +59,26 @@
 
   /* teknik görünüm */
   getJSON("analiz/" + encodeURIComponent(slug) + ".json").then(function (a) {
-    if (!live) setPrice(a.price_text, a.change, "Günlük kapanışa göre");
+    var en = (EN && a.en) || {};
+    if (!live) setPrice(fix(a.price_text), a.change, T("Günlük kapanışa göre", "Based on the daily close"));
     var rows = [
-      ["Trend", a.trend], ["RSI (14)", a.rsi], ["MACD", a.macd], ["Bollinger", a.bb],
-      ["EMA 20 / 50 / 200", [a.ema["20"], a.ema["50"], a.ema["200"]].join(" · ")],
-      ["Destek", (a.supports || []).join(" · ") || "—"], ["Direnç", (a.resistances || []).join(" · ") || "—"]
+      ["Trend", en.trend || a.trend], ["RSI (14)", en.rsi || a.rsi], ["MACD", en.macd || a.macd], ["Bollinger", en.bb || a.bb],
+      ["EMA 20 / 50 / 200", fix([a.ema["20"], a.ema["50"], a.ema["200"]].join(" · "))],
+      [T("Destek", "Support"), fix((a.supports || []).join(" · ")) || "—"],
+      [T("Direnç", "Resistance"), fix((a.resistances || []).join(" · ")) || "—"]
     ];
     $("vpList").innerHTML = rows.map(function (r) {
       return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
     }).join("");
     var t = new Date(a.t);
-    $("vpNote").textContent = "Günlük mumlardan otomatik hesaplanır · Son güncelleme " +
-      t.toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) +
-      " · Kaynak: " + a.source + (a.note ? " · " + a.note : "");
+    var src = en.source || a.source, note = EN ? en.note : a.note;
+    $("vpNote").textContent = T("Günlük mumlardan otomatik hesaplanır · Son güncelleme ", "Calculated automatically from daily candles · Updated ") +
+      t.toLocaleString(LOC, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) +
+      T(" · Kaynak: ", " · Source: ") + src + (note ? " · " + note : "");
     $("vpCmd").textContent = "/analiz " + a.cmd;
   }).catch(function () {
-    $("vpList").innerHTML = "<div><dt>Durum</dt><dd>Veri şu an alınamadı, biraz sonra tekrar dene.</dd></div>";
+    $("vpList").innerHTML = T("<div><dt>Durum</dt><dd>Veri şu an alınamadı, biraz sonra tekrar dene.</dd></div>",
+      "<div><dt>Status</dt><dd>Data is unavailable right now, please try again shortly.</dd></div>");
   });
 
   /* canlı fiyat (şerit verisi) */
@@ -79,15 +91,17 @@
       var d = g === "doviz" ? 4 : it.p >= 1 ? 2 : 4;
       var txt = it.u === "$" ? "$" + num(it.p, d) : it.u ? num(it.p, d) + " " + it.u : num(it.p, d);
       live = true;
-      setPrice(txt, it.c, g === "kripto" ? "Canlı · 24 saatlik değişim" + tl(it.p) : g === "abd" ? "Anlık · günlük değişim" + tl(it.p) : g === "bist" || g === "endeks" && s === "BIST 100" ?
-        "15 dk gecikmeli · günlük değişim" : "Anlık · günlük değişim");
+      setPrice(txt, it.c, g === "kripto" ? T("Canlı · 24 saatlik değişim", "Live · 24h change") + tl(it.p)
+        : g === "abd" ? T("Anlık · günlük değişim", "Latest · daily change") + tl(it.p)
+        : g === "bist" || g === "endeks" && s === "BIST 100" ? T("15 dk gecikmeli · günlük değişim", "15 min delayed · daily change")
+        : T("Anlık · günlük değişim", "Latest · daily change"));
     });
   });
   window.addEventListener("gr:live", function (ev) {
     if (!B.b || ev.detail.b !== B.b) return;
     var p = ev.detail.p;
     live = true;
-    setPrice("$" + num(p, p >= 1 ? 2 : 4), ev.detail.c, "Canlı · 24 saatlik değişim" + tl(p));
+    setPrice("$" + num(p, p >= 1 ? 2 : 4), ev.detail.c, T("Canlı · 24 saatlik değişim", "Live · 24h change") + tl(p));
   });
 
   /* yorumlar: Telegram tartışma aracı */

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GrafikRota — Live Turkish Markets, Technical Analysis and Economic Calendar</title>
+  <meta name="description" content="Live BIST 100, USD/TRY, EUR/TRY, gold and Bitcoin prices; economy headlines, this week's economic calendar, Turkish IPOs and free technical analysis charts.">
+  <meta property="og:title" content="GrafikRota — Find your direction in the markets">
+  <meta property="og:description" content="Free technical analysis charts with EMA, Bollinger Bands, RSI, MACD and support/resistance.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/en/">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://grafikrota.com/en/">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css?v=8">
+  <link rel="alternate" hreflang="tr" href="https://grafikrota.com/">
+  <link rel="alternate" hreflang="en" href="https://grafikrota.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://grafikrota.com/">
+</head>
+<body>
+  <div class="ticker" id="ticker" aria-label="Market prices"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/en/"><img src="/assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="#ozet">Markets</a>
+        <a href="/en/chart.html">Chart</a>
+        <a href="/en/markets/">Assets</a>
+        <a href="/en/ipo/">IPOs</a>
+        <a href="/en/guides/">Guides</a>
+        <a class="lang-sw" href="https://grafikrota.com/" hreflang="tr" lang="tr">TR</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="mkt" id="ozet" aria-labelledby="ozetBaslik">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="ozetBaslik">Market overview</h2><span class="sec-note" id="cardsTime"></span></div>
+        <div class="mcards" id="marketCards"></div>
+        <p class="fine">BIST and FX data may be delayed · Crypto is live · Not investment advice</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Free technical analysis</div>
+          <h1>Find your <span class="r">direction</span> in the markets.</h1>
+          <p class="lead">No charting skills needed. Type <span class="cmd">/analiz btc</span> on Telegram, pick a timeframe, and get a chart with five indicators and a short summary in seconds — for Turkish stocks, US stocks, crypto, gold and currencies.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://t.me/grafikrota">Join on Telegram</a>
+            <a class="btn ghost" href="/en/chart.html">📈 Draw a chart</a>
+            <a class="btn ghost" href="/en/ipo/">Turkish IPOs</a>
+            <a class="btn ghost" href="https://www.youtube.com/@grafikrota">YouTube</a>
+            <a class="btn ghost" href="https://x.com/grafikrotatr">X</a>
+          </div>
+        </div>
+        <img class="shot" src="/assets/ornek-grafik.jpg" width="1080" height="1350" alt="Sample GrafikRota BTC chart: candles, EMA lines, Bollinger Bands, RSI and MACD panels">
+      </section>
+    </div>
+
+    <section class="block" id="videolar" hidden>
+      <div class="wrap">
+        <div class="sec-head"><h2>Today's videos</h2><a class="sec-link" href="https://www.youtube.com/@grafikrota">All on YouTube →</a></div>
+        <p class="sub">Short daily market videos: the Borsa Istanbul open, the US open and the evening crypto outlook (narrated in Turkish).</p>
+        <div class="vgrid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap news-cal">
+        <div id="gundem">
+          <div class="sec-head"><h2>Economy headlines</h2></div>
+          <ul class="nw" id="newsList"><li class="nw-empty">Loading headlines…</li></ul>
+          <p class="fine">Headlines from Anadolu Agency (AA) English; the full story opens on the source site.</p>
+        </div>
+        <div id="takvim">
+          <div class="sec-head"><h2>Economic calendar</h2></div>
+          <ul class="cal" id="calList"><li class="nw-empty">Loading calendar…</li></ul>
+          <p class="fine">Times are shown in your local time zone · Key data releases and central bank events this week.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="nasil">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <p class="sub">Your chart in three steps.</p>
+        <div class="grid3">
+          <div class="card"><div class="num">01</div><h3>Type a command</h3><p>In our channel's comments or in a private chat with the bot, type a command such as <span class="cmd">/analiz thyao</span>.</p></div>
+          <div class="card"><div class="num">02</div><h3>Pick a timeframe</h3><p>1 hour, 4 hours, 1 day or volume. For gold and silver you can choose the ounce or the gram (TRY) price.</p></div>
+          <div class="card"><div class="num">03</div><h3>Your chart is ready</h3><p>A chart with EMA 20/50/200, Bollinger Bands, RSI, MACD and automatic support/resistance, posted with a short summary.</p></div>
+        </div>
+        <p class="fine">The bot and the channel are in Turkish, but commands work the same for everyone: <span class="cmd">/analiz aapl</span>, <span class="cmd">/analiz gold</span>, <span class="cmd">/halkaarz</span>.</p>
+      </div>
+    </section>
+
+    <section class="block" id="piyasalar">
+      <div class="wrap">
+        <h2>Which markets?</h2>
+        <p class="sub">Just type the ticker. See the daily technical view of every asset on our <a href="/en/markets/">asset pages</a>.</p>
+        <div class="grid3">
+          <div class="card"><h3>Crypto</h3><p>Every coin listed on Binance and MEXC.</p><div class="chips"><a class="chip" href="/en/markets/btc.html">btc</a><a class="chip" href="/en/markets/eth.html">eth</a><a class="chip" href="/en/markets/sol.html">sol</a></div></div>
+          <div class="card"><h3>Stocks</h3><p>Borsa Istanbul stocks and indices, US stocks and indices.</p><div class="chips"><a class="chip" href="/en/markets/thyao.html">thyao</a><a class="chip" href="/en/markets/bist-100.html">bist100</a><a class="chip" href="/en/markets/aapl.html">aapl</a><a class="chip" href="/en/markets/nasdaq.html">nasdaq</a></div></div>
+          <div class="card"><h3>Commodities and FX</h3><p>Gold, silver, oil, natural gas and more; USD/TRY, EUR/TRY.</p><div class="chips"><a class="chip" href="/en/markets/altin.html">gold</a><a class="chip" href="/en/markets/brent.html">brent</a><a class="chip" href="/en/markets/dolar.html">usd/try</a></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>Learn the basics</h2>
+        <p class="sub">Plain-English guides to the indicators on our charts and to investing in Türkiye.</p>
+        <div class="grid3">
+          <a class="card ha-card" href="/en/guides/how-to-read-a-chart.html"><h3>How to read a technical chart</h3><p>Candles, EMA, Bollinger Bands, RSI, MACD and support/resistance on one chart.</p></a>
+          <a class="card ha-card" href="/en/guides/turkish-ipo-guide.html"><h3>How Turkish IPOs work</h3><p>From SPK approval to the first trading day on Borsa Istanbul.</p></a>
+          <a class="card ha-card" href="/en/guides/us-stock-market-hours-turkey-time.html"><h3>US market hours in Turkey time</h3><p>Opening and closing times, daylight saving and holidays.</p></a>
+        </div>
+        <p class="notice" style="margin-top:20px">All content is for educational and informational purposes only and is <strong>not investment advice</strong>. Base your investment decisions on your own research and, if needed, on advice from a licensed professional.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:grafikrota.tr@gmail.com">grafikrota.tr@gmail.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="/en/privacy.html">Privacy</a>
+        <a href="/en/terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/portal.js?v=3" defer></script>
+  <script src="/ticker.js?v=4" defer></script>
+</body>
+</html>

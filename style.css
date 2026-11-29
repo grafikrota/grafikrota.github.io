@@ -322,3 +322,10 @@ details.faq p { margin: 8px 0 0; }
 .rh-fig figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
 .rh ol { padding-left: 22px; }
 .rh ol li { margin: 6px 0; color: #D5DBE7; }
+nav.links .lang-sw { border: 1px solid var(--line); border-radius: 8px; padding: 2px 9px; font-size: 13px; font-weight: 700; color: var(--text); }
+nav.links .lang-sw:hover { border-color: var(--gold); color: var(--gold); }
+@media (max-width: 860px) {
+  header.top nav.links { display: flex; gap: 0; }
+  header.top nav.links a:not(.lang-sw):not(.nav-cta) { display: none; }
+  header.top nav.links .lang-sw { margin-right: 8px; }
+}
