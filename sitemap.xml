@@ -34,6 +34,14 @@
   <url><loc>https://grafikrota.com/piyasa/toaso.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/tuprs.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/ykbnk.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://grafikrota.com/piyasa/ktlev.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://grafikrota.com/piyasa/hedef.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://grafikrota.com/piyasa/odine.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://grafikrota.com/piyasa/tera.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://grafikrota.com/piyasa/tehol.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://grafikrota.com/piyasa/karcl.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://grafikrota.com/piyasa/paseu.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://grafikrota.com/piyasa/doas.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/btc.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/eth.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/sol.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
@@ -42,6 +50,8 @@
   <url><loc>https://grafikrota.com/piyasa/doge.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/ada.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/avax.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://grafikrota.com/piyasa/ant.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://grafikrota.com/piyasa/spcx.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/aapl.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/nvda.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/tsla.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
@@ -54,6 +64,7 @@
   <url><loc>https://grafikrota.com/piyasa/gram-altin.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/altin.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/gumus.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://grafikrota.com/piyasa/gram-gumus.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/brent.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/petrol.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/piyasa/dolar.html</loc><lastmod>2026-11-30</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
@@ -111,6 +122,8 @@
   <url><loc>https://grafikrota.com/halka-arz/z-gayrimenkul-yatirim.html</loc><lastmod>2026-11-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/halka-arz/zeray-gayrimenkul-yatirim.html</loc><lastmod>2026-11-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://grafikrota.com/rehber/</loc><lastmod>2026-11-30</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://grafikrota.com/rehber/abd-borsasi-saat-kacta-acilir.html</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://grafikrota.com/rehber/anthropic-hisse-halka-arz.html</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://grafikrota.com/rehber/bollinger-bantlari.html</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://grafikrota.com/rehber/destek-direnc.html</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://grafikrota.com/rehber/ema-hareketli-ortalama.html</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>

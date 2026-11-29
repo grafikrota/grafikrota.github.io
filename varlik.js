@@ -36,7 +36,10 @@
 
   var slug = B.slug;
   if (!slug) return;
-  var live = false;
+  var live = false, usdtry = null;
+  function tl(usd) {   // kripto ve ABD sayfalarında TL karşılığı
+    return usdtry && usd ? " · ≈ " + num(usd * usdtry, usd * usdtry >= 100 ? 0 : 2) + " ₺" : "";
+  }
 
   function setPrice(text, c, when) {
     $("vpPrice").textContent = text;
@@ -68,6 +71,7 @@
 
   /* canlı fiyat (şerit verisi) */
   window.addEventListener("gr:data", function (ev) {
+    (ev.detail.doviz || []).forEach(function (it) { if (it.s === "USD/TL") usdtry = it.p; });
     if (!B.tk) return;
     var g = B.tk.split(":")[0], s = B.tk.slice(g.length + 1);
     (ev.detail[g] || []).forEach(function (it) {
@@ -75,7 +79,7 @@
       var d = g === "doviz" ? 4 : it.p >= 1 ? 2 : 4;
       var txt = it.u === "$" ? "$" + num(it.p, d) : it.u ? num(it.p, d) + " " + it.u : num(it.p, d);
       live = true;
-      setPrice(txt, it.c, g === "kripto" ? "Canlı · 24 saatlik değişim" : g === "bist" || g === "endeks" && s === "BIST 100" ?
+      setPrice(txt, it.c, g === "kripto" ? "Canlı · 24 saatlik değişim" + tl(it.p) : g === "abd" ? "Anlık · günlük değişim" + tl(it.p) : g === "bist" || g === "endeks" && s === "BIST 100" ?
         "15 dk gecikmeli · günlük değişim" : "Anlık · günlük değişim");
     });
   });
@@ -83,7 +87,7 @@
     if (!B.b || ev.detail.b !== B.b) return;
     var p = ev.detail.p;
     live = true;
-    setPrice("$" + num(p, p >= 1 ? 2 : 4), ev.detail.c, "Canlı · 24 saatlik değişim");
+    setPrice("$" + num(p, p >= 1 ? 2 : 4), ev.detail.c, "Canlı · 24 saatlik değişim" + tl(p));
   });
 
   /* yorumlar: Telegram tartışma aracı */
