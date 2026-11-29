@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halka Arzda Kaç Lot Düşer? Eşit ve Oransal Dağıtım Hesaplama | GrafikRota</title>
+  <meta name="description" content="Halka arzda kişi başı kaç lot düşeceği nasıl hesaplanır? Eşit dağıtım ve oransal dağıtım farkı, örnek hesaplamalar ve kendi tahminini yapabileceğin hesaplayıcı.">
+  <meta property="og:title" content="Halka Arzda Kaç Lot Düşer? Eşit ve Oransal Dağıtım Hesaplama | GrafikRota">
+  <meta property="og:description" content="Halka arzda kişi başı kaç lot düşeceği nasıl hesaplanır? Eşit dağıtım ve oransal dağıtım farkı, örnek hesaplamalar ve kendi tahminini yapabileceğin hesaplayıcı.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/rehber/halka-arz-kac-lot-duser.html">
+  <link rel="canonical" href="https://grafikrota.com/rehber/halka-arz-kac-lot-duser.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrafikRota", "item": "https://grafikrota.com/"}, {"@type": "ListItem", "position": 2, "name": "Rehber", "item": "https://grafikrota.com/rehber/"}, {"@type": "ListItem", "position": 3, "name": "Halka arzda kaç lot düşer?", "item": "https://grafikrota.com/rehber/halka-arz-kac-lot-duser.html"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "Halka arzda kaç lot düşer?", "description": "Halka arzda kişi başı kaç lot düşeceği nasıl hesaplanır? Eşit dağıtım ve oransal dağıtım farkı, örnek hesaplamalar ve kendi tahminini yapabileceğin hesaplayıcı.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "tr", "author": {"@type": "Organization", "name": "GrafikRota", "url": "https://grafikrota.com/"}, "publisher": {"@type": "Organization", "name": "GrafikRota", "logo": {"@type": "ImageObject", "url": "https://grafikrota.com/assets/logo-512.png"}}, "mainEntityOfPage": "https://grafikrota.com/rehber/halka-arz-kac-lot-duser.html"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Eşit dağıtımda çok para yatırırsam daha fazla lot düşer mi?", "acceptedAnswer": {"@type": "Answer", "text": "Eşit dağıtımda herkese önce aynı sayıda lot verilir; fazla talep etmek ancak dağıtımın sonraki turlarında, talebi karşılanmayan kişiler arasında pay kaldıysa işe yarar. Katılımcı çoksa genellikle tek turda dağıtım biter."}}, {"@type": "Question", "name": "Oransal dağıtımda kaç lot düşer?", "acceptedAnswer": {"@type": "Answer", "text": "Oransal dağıtımda sana düşen lot, talebinle orantılıdır: Bireysel yatırımcılara ayrılan lot ÷ toplam bireysel talep oranında, talebinin o kadarını alırsın."}}, {"@type": "Question", "name": "Bireysel yatırımcılara ne kadar pay ayrılır?", "acceptedAnswer": {"@type": "Answer", "text": "Payların yurt içi bireysel, yurt içi kurumsal ve yurt dışı kurumsal yatırımcılar arasında nasıl bölüneceği her halka arzın izahnamesinde ve talep toplama duyurusunda yazar."}}, {"@type": "Question", "name": "Katılımcı sayısını nereden öğrenirim?", "acceptedAnswer": {"@type": "Answer", "text": "Talep toplama bittikten sonra şirket ve konsorsiyum lideri dağıtım sonuçlarını KAP'ta açıklar; burada kaç kişinin katıldığı ve kişi başı dağıtım yer alır."}}]}]</script>
+</head>
+<body data-yorum="son">
+  <div class="ticker" id="ticker" aria-label="Piyasa fiyatları"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="../#ozet">Piyasalar</a>
+        <a href="../grafik.html">Grafik çiz</a>
+        <a href="../piyasa/">Varlıklar</a>
+        <a href="../halka-arz/">Halka arz</a>
+        <a href="../rehber/" aria-current="page">Rehber</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <nav class="crumb" aria-label="Konum"><a href="../">Ana sayfa</a> › <a href="./">Rehber</a> › <span>Halka arzda kaç lot düşer?</span></nav>
+    <article class="doc rh">
+      <h1>Halka arzda kaç lot düşer?</h1>
+      <p class="meta">GrafikRota · 30 Kasım 2026</p>
+<p class="lead">Halka arza katılan herkesin ilk sorusu aynıdır: "Bana kaç lot düşecek?" Cevap, halka arzın büyüklüğüne, bireysel yatırımcılara ayrılan paya, katılımcı sayısına ve dağıtım yöntemine bağlıdır. Bu rehberde iki dağıtım yöntemini örneklerle anlatıyor, kendi tahminini yapabileceğin bir hesaplayıcı sunuyoruz.</p>
+
+<h2>Önce temel kavramlar</h2>
+<ul>
+  <li><strong>Lot:</strong> 1 TL nominal değerli bir pay. Halka arz fiyatı 25 TL ise 1 lot = 25 TL.</li>
+  <li><strong>Halka arz edilen lot:</strong> Sermaye artırımıyla çıkarılan paylar + ortak satışıyla satılan paylar. Fazla talep gelirse "ek satış" da yapılabilir. Bu sayıları SPK bülteninden alıp <a href="../halka-arz/">halka arz sayfamızda</a> her şirket için gösteriyoruz.</li>
+  <li><strong>Bireysel yatırımcı payı:</strong> Halka arz edilen lotların bir kısmı yurt içi bireysel yatırımcılara, bir kısmı kurumsal yatırımcılara ayrılır. Oranlar izahnamede yazar.</li>
+</ul>
+
+<h2>Eşit dağıtım nasıl işler?</h2>
+<p>Eşit dağıtımda amaç, mümkün olduğunca çok kişiye pay vermektir. Bireysel yatırımcılara ayrılan lotlar, katılımcı sayısına bölünür ve herkese önce aynı sayıda lot verilir.</p>
+<p><strong>Örnek:</strong> Bireysel yatırımcılara 20.000.000 lot ayrılmış olsun ve talep toplamaya 1.000.000 kişi katılsın.</p>
+<p class="calc-ex">20.000.000 lot ÷ 1.000.000 kişi = <strong>kişi başı 20 lot</strong></p>
+<p>Eğer bir kişi 20 lottan az talep ettiyse sadece talep ettiği kadarını alır; kalan lotlar talebi karşılanmayanlar arasında yeniden eşit dağıtılır. Bu yüzden eşit dağıtımda çok yüksek tutarla talep girmek, katılımcı sayısı yüksek olduğunda genellikle sana daha fazla lot kazandırmaz.</p>
+<p>Katılımcı sayısı arttıkça kişi başı düşen lot azalır. Çok ilgi gören, küçük halka arzlarda kişi başı birkaç lot düşmesi sık görülür.</p>
+
+<h2>Oransal dağıtım nasıl işler?</h2>
+<p>Oransal dağıtımda herkes, talebiyle orantılı pay alır. Önce bireysel yatırımcılara ayrılan lot, toplam bireysel talebe bölünerek bir <strong>karşılanma oranı</strong> bulunur.</p>
+<p><strong>Örnek:</strong> Bireysel yatırımcılara 20.000.000 lot ayrılmış, toplam bireysel talep 100.000.000 lot olsun.</p>
+<p class="calc-ex">20.000.000 ÷ 100.000.000 = <strong>%20 karşılanma</strong> → 1.000 lot talep eden 200 lot alır.</p>
+<p>Oransal dağıtımda yüksek tutarla talep girmek daha fazla lot getirir; ama talep ettiğin tutarın tamamı dağıtım sonuçlanana kadar bloke kalır.</p>
+
+<h2>Kaç lot düşer? Hesaplayıcı</h2>
+<p>Aşağıya halka arzın bilgilerini gir; eşit dağıtımda kişi başı ve oransal dağıtımda talebine düşecek yaklaşık lotu görürsün. Halka arz edilen lot ve fiyatı <a href="../halka-arz/">halka arz sayfamızdan</a>, bireysel oranını izahnameden alabilirsin. Katılımcı sayısı ise ancak talep toplama sonunda belli olur; tahmin girmelisin.</p>
+<div class="calc" id="lotCalc">
+  <label>Halka arz edilen toplam lot<input type="text" inputmode="numeric" data-k="lot" placeholder="ör. 40.000.000"></label>
+  <label>Bireysel yatırımcıya ayrılan oran (%)<input type="text" inputmode="decimal" data-k="oran" placeholder="ör. 50"></label>
+  <label>Tahmini katılımcı sayısı<input type="text" inputmode="numeric" data-k="kisi" placeholder="ör. 1.000.000"></label>
+  <label>Halka arz fiyatı (TL)<input type="text" inputmode="decimal" data-k="fiyat" placeholder="ör. 25,00"></label>
+  <label>Oransal için: toplam bireysel talep (lot)<input type="text" inputmode="numeric" data-k="talep" placeholder="ör. 200.000.000"></label>
+  <label>Oransal için: senin talebin (lot)<input type="text" inputmode="numeric" data-k="benim" placeholder="ör. 1.000"></label>
+  <output class="calc-out" id="lotOut">Değerleri girince sonuç burada görünür.</output>
+</div>
+
+<h2>Kişi başı düşen lotu neler etkiler?</h2>
+<ul>
+  <li><strong>Halka arz büyüklüğü:</strong> Daha çok lot, daha fazla dağıtım demektir.</li>
+  <li><strong>Bireysel oran:</strong> Bireysel yatırımcılara ayrılan pay yükseldikçe kişi başı lot artar.</li>
+  <li><strong>Katılımcı sayısı:</strong> Popüler halka arzlarda katılımcı sayısı çok yükselebilir; bu kişi başı lotu düşürür.</li>
+  <li><strong>Ek satış:</strong> Fazla talep gelirse ek satış yapılabilir; bu da dağıtılacak lotu artırır.</li>
+</ul>
+
+<h2>Sonuçları nereden öğrenirim?</h2>
+<p>Talep toplama bittikten sonra dağıtım sonuçları KAP'ta açıklanır: katılımcı sayısı, her yatırımcı grubuna dağıtılan lot ve kişi başı düşen ortalama lot burada yer alır. Sana düşen lot ise bankanın ya da aracı kurumunun uygulamasında hesabına yansır.</p>
+<p class="notice">Hesaplayıcı yalnızca yaklaşık bir tahmin verir; kesin dağıtım izahnamedeki kurallara ve gerçek katılım verisine göre yapılır. Bu sayfa <strong>yatırım tavsiyesi değildir</strong>.</p>
+
+      <h2>Sık sorulan sorular</h2>
+<details class="faq"><summary>Eşit dağıtımda çok para yatırırsam daha fazla lot düşer mi?</summary><p>Eşit dağıtımda herkese önce aynı sayıda lot verilir; fazla talep etmek ancak dağıtımın sonraki turlarında, talebi karşılanmayan kişiler arasında pay kaldıysa işe yarar. Katılımcı çoksa genellikle tek turda dağıtım biter.</p></details><details class="faq"><summary>Oransal dağıtımda kaç lot düşer?</summary><p>Oransal dağıtımda sana düşen lot, talebinle orantılıdır: Bireysel yatırımcılara ayrılan lot ÷ toplam bireysel talep oranında, talebinin o kadarını alırsın.</p></details><details class="faq"><summary>Bireysel yatırımcılara ne kadar pay ayrılır?</summary><p>Payların yurt içi bireysel, yurt içi kurumsal ve yurt dışı kurumsal yatırımcılar arasında nasıl bölüneceği her halka arzın izahnamesinde ve talep toplama duyurusunda yazar.</p></details><details class="faq"><summary>Katılımcı sayısını nereden öğrenirim?</summary><p>Talep toplama bittikten sonra şirket ve konsorsiyum lideri dağıtım sonuçlarını KAP&#x27;ta açıklar; burada kaç kişinin katıldığı ve kişi başı dağıtım yer alır.</p></details>
+    </article>
+    <div class="gp-cta">
+      <div>
+        <strong>Yeni halka arzları ilk sen öğren</strong>
+        <span>SPK onayı çıktığında Telegram kanalımızda duyuruyoruz; halka arz hisselerinin grafiğini de <span class="cmd">/analiz KOD</span> ile isteyebilirsin.</span>
+      </div>
+      <a class="btn primary" href="https://t.me/grafikrota">Kanala katıl</a>
+    </div>
+
+    <section class="vp-rel"><h2>Diğer rehberler</h2><ul class="rh-list"><li><a href="halka-arz-nedir.html">Halka arz nedir, nasıl katılınır?</a></li><li><a href="../halka-arz/">Halka arz takvimi ve getiriler</a></li></ul></section>
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:grafikrota.tr@gmail.com">grafikrota.tr@gmail.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="../gizlilik.html">Gizlilik</a>
+        <a href="../kullanim-sartlari.html">Kullanım şartları</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../halka.js?v=1" defer></script>
+  <script src="../ticker.js?v=3" defer></script>
+</body>
+</html>
