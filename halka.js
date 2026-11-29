@@ -36,11 +36,13 @@
     getJSON("ipo_abd.json").then(function (d) {
       var list = (d && d.ipo) || [];
       if (!list.length) return;
-      $("haAbdT").innerHTML = "<thead><tr><th>Şirket</th><th>Kod</th><th>Tarih</th><th>Borsa</th><th class=\"n\">Fiyat</th><th class=\"n\">Pay</th></tr></thead><tbody>" +
+      $("haAbdT").innerHTML = "<thead><tr><th>Tarih</th><th>Şirket</th><th>Kod</th><th>Borsa</th><th>Durum</th><th class=\"n\">Fiyat</th><th class=\"n\">Pay adedi</th><th class=\"n\">Büyüklük</th></tr></thead><tbody>" +
         list.map(function (x) {
-          return "<tr><td>" + esc(x.name) + "</td><td><strong>" + esc(x.symbol || "—") + "</strong></td><td>" + esc(x.date) +
-            "</td><td>" + esc(x.exchange || "") + "</td><td class=\"n\">" + esc(x.price ? "$" + x.price : "—") + "</td><td class=\"n\">" +
-            esc(x.shares ? num(x.shares, 0) : "—") + "</td></tr>";
+          var d = x.date ? x.date.split("-").reverse().join(".") : "—";
+          var v = x.value ? "$" + num(x.value / 1e6, 1) + " mn" : "—";
+          return "<tr><td>" + esc(d) + "</td><td>" + esc(x.name) + "</td><td><strong>" + esc(x.symbol || "—") + "</strong></td><td>" +
+            esc(x.exchange || "") + "</td><td>" + esc(x.status || "") + "</td><td class=\"n\">" + esc(x.price ? "$" + x.price : "—") +
+            "</td><td class=\"n\">" + esc(x.shares ? num(x.shares, 0) : "—") + "</td><td class=\"n\">" + esc(v) + "</td></tr>";
         }).join("") + "</tbody>";
       $("haAbd").hidden = false;
     }).catch(function () {});
