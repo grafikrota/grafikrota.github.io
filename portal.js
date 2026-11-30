@@ -221,6 +221,31 @@
     if (html) box.innerHTML = html;
   }
 
+  /* ---- Resmî Gazete (yalnızca Türkçe ana sayfa) ---- */
+  function renderRG(rg) {
+    var box = $("rgBox"), list = $("rgList");
+    if (!box || !rg || !rg.gunler || !rg.gunler.length) return;
+    var now = new Date(), html = "", n = 0;
+    rg.gunler.forEach(function (g) {
+      if (!g.m.length || n >= 8) return;
+      var d = new Date(g.d + "T00:00:00");
+      html += '<li class="rg-day">' + (sameDay(d, now) ? "Bugün · " : "") +
+        d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" }) + "</li>";
+      g.m.slice(0, 8 - n).forEach(function (m) {
+        n++;
+        html += '<li><a href="' + esc(m.u) + '" target="_blank" rel="noopener">' + esc(m.t) + "</a>" +
+          (m.b ? '<span class="nw-m">' + esc(m.b) + "</span>" : "") + "</li>";
+      });
+    });
+    var today = rg.gunler[0];
+    if (!html) html = '<li class="nw-empty">Son 7 günde piyasaları ilgilendiren yeni bir düzenleme yok.</li>';
+    else if (today && today.d === rg.gunler[0].d && !today.m.length && sameDay(new Date(today.d + "T00:00:00"), now))
+      html = '<li class="rg-note">Bugünkü sayıda (' + today.sayi + ' madde) piyasaları ilgilendiren düzenleme yok.</li>' + html;
+    list.innerHTML = html;
+    if (today) $("rgToday").href = today.url;
+    box.hidden = false;
+  }
+
   function initPortal() {
     if (!$("newsList") && !$("calList")) return;
     initSlider();
@@ -232,6 +257,7 @@
     };
     load();
     setInterval(load, 300000);
+    if ($("rgBox")) getJSON("resmi_gazete.json").then(renderRG).catch(function () {});
   }
 
   initCards();

@@ -176,6 +176,17 @@ section.block .sec-head h2 { font-size: 30px; letter-spacing: -0.5px; }
 .sl-card .nw-m { padding: 6px 14px 12px; }
 @media (max-width: 980px) { .sl-card { flex-basis: calc((100% - 16px) / 2); } }
 @media (max-width: 600px) { .sl-card { flex-basis: 82%; } .nw-img { width: 80px; height: 45px; } }
+.rg { margin-top: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 6px; }
+.rg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.rg-head h3 { margin: 0; font-size: 19px; }
+.rg-head a { font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.rg-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.rg-list li { padding: 9px 0; border-top: 1px solid var(--line); }
+.rg-list li a { color: var(--text); font-weight: 600; font-size: 14.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.rg-list li a:hover { color: var(--gold); text-decoration: none; }
+.rg-list li.rg-day { color: var(--gold); font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; padding-top: 12px; }
+.rg-list li.rg-note { color: var(--muted); font-size: 13.5px; }
+.rg .fine { margin-top: 8px; }
 .nw-empty { color: var(--muted); padding: 16px 18px; font-size: 15px; }
 .cal li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 14.5px; }
 .cal li:first-child { border-top: 0; }
