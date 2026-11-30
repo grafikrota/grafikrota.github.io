@@ -53,9 +53,55 @@
     html += '<span class="tn">' + (EN ? "BIST data is delayed by 15 minutes · Not investment advice" : "BIST verileri 15 dk gecikmelidir · Yatırım tavsiyesi değildir") + "</span>";
     // kesintisiz döngü için içerik iki kez
     track.innerHTML = '<div class="tr">' + html + '</div><div class="tr" aria-hidden="true">' + html + "</div>";
-    var w = track.firstChild.scrollWidth;
-    track.style.animationDuration = Math.max(30, w / SPEED) + "s";
+    W = track.firstChild.scrollWidth;
+    if (!raf) raf = requestAnimationFrame(step);
   }
+
+  /* --- hareket: kendiliğinden kayar; fare üstündeyken durur, tutup sürüklenebilir --- */
+  var W = 0, x = 0, raf = 0, lastT = 0, hover = false, holdUntil = 0;
+  var drag = null, justDragged = false;
+  var STILL = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var box = document.getElementById("ticker");
+
+  function wrap() { if (W > 0) { while (x <= -W) x += W; while (x > 0) x -= W; } }
+  function step(t) {
+    var dt = lastT ? Math.min(0.1, (t - lastT) / 1000) : 0;
+    lastT = t;
+    if (!STILL && !hover && !drag && t > holdUntil) x -= SPEED * dt;
+    wrap();
+    track.style.transform = "translate3d(" + x + "px,0,0)";
+    raf = requestAnimationFrame(step);
+  }
+
+  box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });
+  box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hover = false; });
+  box.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;
+    drag = { id: e.pointerId, sx: e.clientX, x0: x, moved: false };
+  });
+  box.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.sx;
+    if (!drag.moved && Math.abs(dx) > 5) {
+      drag.moved = true;
+      box.classList.add("dragging");
+      try { box.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    if (drag.moved) { x = drag.x0 + dx; wrap(); }
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    justDragged = drag.moved;
+    drag = null;
+    box.classList.remove("dragging");
+    holdUntil = performance.now() + (e.pointerType === "mouse" ? 400 : 2500); // dokunmatikte okumaya zaman tanı
+    setTimeout(function () { justDragged = false; }, 50);
+  }
+  box.addEventListener("pointerup", end);
+  box.addEventListener("pointercancel", end);
+  // sürükleme bittiğinde altındaki bağlantı açılmasın
+  box.addEventListener("click", function (e) { if (justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+  box.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
   function apply(data) {
     var k = GROUPS.map(function (g) { return (data[g[0]] || []).map(function (i) { return i.s; }).join(","); }).join("|");

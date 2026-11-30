@@ -93,8 +93,9 @@ footer.bottom a:hover { color: var(--text); }
 /* kayan fiyat şeridi (assets/ticker.js) */
 .ticker { height: 0; overflow: hidden; background: #08101F; border-bottom: 1px solid var(--line); transition: height .3s; }
 .ticker.ready { height: 40px; }
-.ticker-track { display: flex; width: max-content; animation: tick 120s linear infinite; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-track { display: flex; width: max-content; will-change: transform; }
+.ticker { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.ticker.dragging, .ticker.dragging .ti { cursor: grabbing; }
 .ticker .tr { display: flex; align-items: center; height: 40px; flex-shrink: 0; }
 .ticker .tg { color: var(--navy); background: var(--gold); font-size: 11.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; border-radius: 6px; padding: 2px 8px; margin: 0 10px 0 18px; white-space: nowrap; }
 .ticker .ti { display: inline-flex; align-items: baseline; gap: 7px; padding: 0 14px; font-size: 14px; white-space: nowrap; color: var(--text); border-radius: 6px; transition: background .6s; }
@@ -108,13 +109,8 @@ footer.bottom a:hover { color: var(--text); }
 .ticker .ti.flash-up { animation: fu 1.2s; }
 .ticker .ti.flash-down { animation: fd 1.2s; }
 .ticker .tn { color: var(--muted); font-size: 12px; padding: 0 28px; white-space: nowrap; }
-@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes fu { from { background: rgba(47,208,138,.28); } to { background: transparent; } }
 @keyframes fd { from { background: rgba(229,86,107,.28); } to { background: transparent; } }
-@media (prefers-reduced-motion: reduce) {
-  .ticker { overflow-x: auto; }
-  .ticker-track { animation: none; }
-}
 
 /* ---- portal: piyasa kartları, videolar, gündem, takvim (portal.js) ---- */
 nav.links .nav-cta { color: var(--navy); background: var(--gold); font-weight: 700; border-radius: 9px; padding: 4px 12px; }
@@ -159,6 +155,27 @@ section.block .sec-head h2 { font-size: 30px; letter-spacing: -0.5px; }
 .nw a { color: var(--text); font-weight: 600; font-size: 15.5px; line-height: 1.45; display: block; }
 .nw a:hover { color: var(--gold); text-decoration: none; }
 .nw-m { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+.nw li.has-img a { display: flex; gap: 14px; align-items: flex-start; }
+.nw-img { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; flex-shrink: 0; background: var(--line); }
+.nw-tx { display: block; min-width: 0; }
+/* manşet şeridi (portal.js) */
+.slb { padding-bottom: 0; }
+.sl-nav { display: flex; gap: 8px; }
+.sl-nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
+.sl-nav button:hover { border-color: var(--gold); color: var(--gold); }
+.slider { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; cursor: grab; }
+.slider::-webkit-scrollbar { display: none; }
+.slider.drag { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.slider.drag .sl-card { pointer-events: none; }
+.sl-card { flex: 0 0 calc((100% - 48px) / 4); scroll-snap-align: start; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--text); display: flex; flex-direction: column; }
+.sl-card:hover { text-decoration: none; border-color: var(--gold); }
+.sl-img { display: block; aspect-ratio: 16 / 9; background: var(--line); overflow: hidden; }
+.sl-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.sl-card:hover .sl-img img { transform: scale(1.04); }
+.sl-t { display: block; font-weight: 700; font-size: 15.5px; line-height: 1.4; padding: 12px 14px 0; flex: 1; }
+.sl-card .nw-m { padding: 6px 14px 12px; }
+@media (max-width: 980px) { .sl-card { flex-basis: calc((100% - 16px) / 2); } }
+@media (max-width: 600px) { .sl-card { flex-basis: 82%; } .nw-img { width: 80px; height: 45px; } }
 .nw-empty { color: var(--muted); padding: 16px 18px; font-size: 15px; }
 .cal li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 14.5px; }
 .cal li:first-child { border-top: 0; }

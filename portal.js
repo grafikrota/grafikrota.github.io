@@ -125,16 +125,75 @@
   function sameDay(a, b) { return a.toDateString() === b.toDateString(); }
   function hm(d) { return d.toLocaleTimeString(LOC, { hour: "2-digit", minute: "2-digit" }); }
 
+  function when(n, now) {
+    var d = new Date(n.d);
+    return sameDay(d, now) ? hm(d) : d.toLocaleDateString(LOC, { day: "numeric", month: "short" }) + " " + hm(d);
+  }
+  function img(n, cls) {
+    return n.i ? '<img class="' + cls + '" src="' + esc(n.i) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : "";
+  }
+
+  var SL = 8; // manşet şeridindeki haber sayısı
   function renderNews(list) {
     var box = $("newsList");
     if (!box || !list.length) return;
-    var now = new Date();
-    box.innerHTML = list.slice(0, 10).map(function (n) {
-      var d = new Date(n.d);
-      var when = sameDay(d, now) ? hm(d) : d.toLocaleDateString(LOC, { day: "numeric", month: "short" }) + " " + hm(d);
-      return '<li><a href="' + esc(n.l) + '" target="_blank" rel="noopener nofollow">' + esc(n.t) + "</a>" +
-        '<span class="nw-m">' + esc(n.s) + " · " + when + "</span></li>";
+    var now = new Date(), slider = $("newsSlider");
+    var top = slider ? list.filter(function (n) { return n.i; }).slice(0, SL) : [];
+    if (top.length >= 3) {
+      slider.innerHTML = top.map(function (n) {
+        return '<a class="sl-card" href="' + esc(n.l) + '" target="_blank" rel="noopener nofollow">' +
+          '<span class="sl-img">' + img(n, "") + "</span>" +
+          '<span class="sl-t">' + esc(n.t) + "</span>" +
+          '<span class="nw-m">' + esc(n.s) + " · " + when(n, now) + "</span></a>";
+      }).join("");
+      $("manset").hidden = false;
+    } else top = [];
+    var rest = list.filter(function (n) { return top.indexOf(n) < 0; });
+    box.innerHTML = rest.slice(0, 10).map(function (n) {
+      return '<li class="' + (n.i ? "has-img" : "") + '"><a href="' + esc(n.l) + '" target="_blank" rel="noopener nofollow">' +
+        img(n, "nw-img") + '<span class="nw-tx">' + esc(n.t) +
+        '<span class="nw-m">' + esc(n.s) + " · " + when(n, now) + "</span></span></a></li>";
     }).join("");
+  }
+
+  /* manşet şeridi: oklar, sürükleme (dokunmatikte kendiliğinden), 6 sn'de bir otomatik ilerleme */
+  function initSlider() {
+    var s = $("newsSlider");
+    if (!s) return;
+    function stepW() { var c = s.querySelector(".sl-card"); return c ? c.getBoundingClientRect().width + 16 : 300; }
+    function go(dir) {
+      var max = s.scrollWidth - s.clientWidth - 2;
+      if (dir > 0 && s.scrollLeft >= max) s.scrollTo({ left: 0, behavior: "smooth" });
+      else s.scrollBy({ left: dir * stepW(), behavior: "smooth" });
+    }
+    $("slPrev").addEventListener("click", function () { go(-1); });
+    $("slNext").addEventListener("click", function () { go(1); });
+    var hold = false;
+    s.addEventListener("mouseenter", function () { hold = true; });
+    s.addEventListener("mouseleave", function () { hold = false; });
+    s.addEventListener("touchstart", function () { hold = true; }, { passive: true });
+    s.addEventListener("focusin", function () { hold = true; });
+    // fareyle tutup sürükleme
+    var dr = null, moved = false;
+    s.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      dr = { x: e.clientX, l: s.scrollLeft }; moved = false;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!dr) return;
+      var dx = e.clientX - dr.x;
+      if (Math.abs(dx) > 5) { moved = true; s.classList.add("drag"); }
+      if (moved) s.scrollLeft = dr.l - dx;
+    });
+    window.addEventListener("pointerup", function () {
+      if (!dr) return;
+      dr = null; s.classList.remove("drag");
+      setTimeout(function () { moved = false; }, 50);
+    });
+    s.addEventListener("click", function (e) { if (moved) e.preventDefault(); }, true);
+    s.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) setInterval(function () { if (!hold && !document.hidden && !$("manset").hidden) go(1); }, 6000);
   }
 
   function renderCal(list) {
@@ -164,6 +223,7 @@
 
   function initPortal() {
     if (!$("newsList") && !$("calList")) return;
+    initSlider();
     var load = function () {
       getJSON("portal.json").then(function (p) {
         renderNews((EN ? p.news_en : p.news) || []);
