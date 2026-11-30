@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GrafikRota'ya katıl — Ücretsiz hisse grafiği Telegram'da</title>
+  <meta name="description" content="Telegram'da hisse kodunu yaz, EMA, RSI, MACD ve destek/direnç çizgili teknik analiz grafiğin saniyeler içinde gelsin. BIST, ABD, kripto, altın ve döviz. Ücretsiz.">
+  <!-- reklam açılış sayfası: arama motorlarında listelenmez, katılım ölçümü karışmasın -->
+  <meta name="robots" content="noindex, follow">
+  <meta property="og:title" content="GrafikRota — Ücretsiz hisse grafiği Telegram'da">
+  <meta property="og:description" content="Hisse kodunu yaz, teknik analiz grafiğin saniyeler içinde gelsin.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=12">
+  <style>
+    .kt { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; padding: 64px 0 48px; }
+    .kt h1 { margin-top: 12px; }
+    .kt .btn.big { font-size: 18px; padding: 17px 28px; }
+    .kt-note { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+    .kt-vid { width: 100%; max-width: 340px; aspect-ratio: 9 / 16; justify-self: center; border-radius: 22px;
+              border: 1px solid var(--line); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.45); display: block; }
+    .kt-feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 8px 0 48px; padding: 0; list-style: none; }
+    .kt-feat li { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .kt-feat b { display: block; font-size: 17px; margin-bottom: 6px; }
+    .kt-feat span { color: var(--muted); font-size: 15px; }
+    .kt-steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 40px; padding: 0; list-style: none; }
+    .kt-steps li { counter-increment: s; padding-left: 48px; position: relative; color: var(--muted); font-size: 15.5px; }
+    .kt-steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 34px; height: 34px; border-radius: 50%;
+                           background: var(--gold); color: var(--navy); font-weight: 800; display: grid; place-items: center; }
+    .kt-steps b { color: var(--text); display: block; margin-bottom: 2px; }
+    .kt-end { text-align: center; padding: 8px 0 40px; }
+    .kt-end h2 { margin: 0 0 18px; }
+    @media (max-width: 860px) {
+      .kt { grid-template-columns: 1fr; gap: 32px; padding: 36px 0 32px; }
+      .kt .btn.big { width: 100%; justify-content: center; font-size: 16px; padding: 16px 14px; white-space: nowrap; }
+      .kt-vid { max-width: 300px; }
+      .kt-feat, .kt-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ticker" id="ticker" aria-label="Piyasa fiyatları"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="./">Ana sayfa</a>
+        <a href="grafik.html">Grafik çiz</a>
+        <a href="halka-arz/">Halka arz</a>
+        <a class="nav-cta" href="https://t.me/+QYIJ8rmJNPRmOTU0">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kt">
+      <div>
+        <div class="eyebrow">Ücretsiz · Telegram</div>
+        <h1>Hisse kodunu yaz, <span class="r">grafiğin gelsin.</span></h1>
+        <p class="lead">GrafikRota kanalında herhangi bir gönderinin yorumuna <span class="cmd">/analiz thyao</span> yaz. EMA, Bollinger, RSI, MACD ve destek/direnç çizgili grafiğin saniyeler içinde hazır olsun.</p>
+        <a class="btn primary big" href="https://t.me/+QYIJ8rmJNPRmOTU0">Telegram kanalına ücretsiz katıl →</a>
+        <p class="kt-note">Üyelik ücretsiz. İstediğin zaman tek dokunuşla ayrılabilirsin.</p>
+      </div>
+      <video class="kt-vid" src="assets/tanitim.mp4#t=0.5" controls playsinline preload="metadata"
+             aria-label="GrafikRota tanıtım videosu"></video>
+    </section>
+
+    <ul class="kt-feat">
+      <li><b>📈 Saniyeler içinde grafik</b><span>5 indikatör ve otomatik destek/direnç seviyeleri tek görselde.</span></li>
+      <li><b>🇹🇷 🇺🇸 Tüm piyasalar</b><span>BIST ve ABD hisseleri, kripto, altın, gümüş, petrol ve döviz.</span></li>
+      <li><b>🗞 Her gün özet</b><span>BIST ve ABD açılışı, akşam kripto görünümü, halka arz takibi.</span></li>
+    </ul>
+
+    <ol class="kt-steps">
+      <li><b>Kanala katıl</b>Aşağıdaki butona bas, Telegram açılınca "Katıl" de.</li>
+      <li><b>Kodu yaz</b>Bir gönderinin yorumuna <span class="cmd">/analiz</span> ve hisse kodunu yaz.</li>
+      <li><b>Grafiğini al</b>Zaman dilimini seç, grafiğin kısa yorumuyla gelsin.</li>
+    </ol>
+
+    <div class="kt-end">
+      <h2>Ücretsiz teknik analiz grafiğin bir tık uzağında.</h2>
+      <a class="btn primary big" href="https://t.me/+QYIJ8rmJNPRmOTU0">Telegram kanalına katıl →</a>
+    </div>
+
+    <p class="notice">GrafikRota'daki grafikler ve yorumlar <strong>eğitim ve bilgilendirme amaçlıdır, yatırım tavsiyesi değildir</strong>. Yatırım kararların sana aittir.</p>
+  </main>
+
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:info@grafikrota.com">info@grafikrota.com</a></span>
+      <nav><a href="gizlilik.html">Gizlilik</a><a href="kullanim-sartlari.html">Kullanım şartları</a></nav>
+    </div>
+  </footer>
+  <script src="ticker.js?v=5" defer></script>
+</body>
+</html>
