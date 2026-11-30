@@ -352,8 +352,27 @@ details.faq p { margin: 8px 0 0; }
 .rh ol li { margin: 6px 0; color: #D5DBE7; }
 nav.links .lang-sw { border: 1px solid var(--line); border-radius: 8px; padding: 2px 9px; font-size: 13px; font-weight: 700; color: var(--text); }
 nav.links .lang-sw:hover { border-color: var(--gold); color: var(--gold); }
+/* mobil üst menü: logo + EN + Telegram üst satırda, sayfa bağlantıları altta tek sıra sekme şeridi */
 @media (max-width: 860px) {
-  header.top nav.links { display: flex; gap: 0; }
-  header.top nav.links a:not(.lang-sw):not(.nav-cta) { display: none; }
-  header.top nav.links .lang-sw { margin-right: 8px; }
+  header.top .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; gap: 0; }
+  .brand { font-size: 20px; gap: 10px; }
+  .brand img { width: 34px; height: 34px; }
+  header.top nav.links { display: contents; }
+  header.top nav.links .lang-sw { order: 1; margin-left: auto; margin-right: 8px; }
+  header.top nav.links .nav-cta { order: 2; }
+  header.top nav.links a:not(.lang-sw):not(.nav-cta) {
+    order: 3; flex: 1 1 auto; text-align: center; white-space: nowrap; font-size: 14px;
+    padding: 12px 2px 10px; margin-top: 8px; border-bottom: 2px solid transparent;
+  }
+  header.top nav.links a:not(.lang-sw):not(.nav-cta)[aria-current="page"] { border-bottom-color: var(--gold); color: var(--text); }
+  /* sekmeleri yeni satıra zorla */
+  header.top .wrap::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+}
+@media (max-width: 360px) {
+  .wrap { padding: 0 14px; }
+  .brand { font-size: 18px; gap: 8px; }
+  .brand img { width: 30px; height: 30px; }
+  header.top nav.links .lang-sw { margin-right: 6px; }
+  header.top nav.links .nav-cta { padding: 4px 10px; font-size: 14px; }
+  header.top nav.links a:not(.lang-sw):not(.nav-cta) { font-size: 13px; }
 }
