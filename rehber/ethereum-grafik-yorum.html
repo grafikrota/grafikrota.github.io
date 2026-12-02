@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ethereum Grafiği Nasıl Yorumlanır? ETH Fiyatını Etkileyenler ve Teknik Analiz | GrafikRota</title>
+  <meta name="description" content="Ethereum (ETH) grafiği ve teknik analiz rehberi: Ethereum&#x27;un ne olduğu, ETH fiyatını etkileyen etkenler, Bitcoin ile ilişkisi, 7/24 piyasada zaman dilimi seçimi ve ETH grafiğinin EMA, RSI, MACD ile yorumlanması.">
+  <meta property="og:title" content="Ethereum Grafiği Nasıl Yorumlanır? ETH Fiyatını Etkileyenler ve Teknik Analiz | GrafikRota">
+  <meta property="og:description" content="Ethereum (ETH) grafiği ve teknik analiz rehberi: Ethereum&#x27;un ne olduğu, ETH fiyatını etkileyen etkenler, Bitcoin ile ilişkisi, 7/24 piyasada zaman dilimi seçimi ve ETH grafiğinin EMA, RSI, MACD ile yorumlanması.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/rehber/ethereum-grafik-yorum.html">
+  <link rel="canonical" href="https://grafikrota.com/rehber/ethereum-grafik-yorum.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=12">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrafikRota", "item": "https://grafikrota.com/"}, {"@type": "ListItem", "position": 2, "name": "Rehber", "item": "https://grafikrota.com/rehber/"}, {"@type": "ListItem", "position": 3, "name": "Ethereum grafiği nasıl yorumlanır?", "item": "https://grafikrota.com/rehber/ethereum-grafik-yorum.html"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "Ethereum grafiği nasıl yorumlanır?", "description": "Ethereum (ETH) grafiği ve teknik analiz rehberi: Ethereum'un ne olduğu, ETH fiyatını etkileyen etkenler, Bitcoin ile ilişkisi, 7/24 piyasada zaman dilimi seçimi ve ETH grafiğinin EMA, RSI, MACD ile yorumlanması.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "inLanguage": "tr", "author": {"@type": "Organization", "name": "GrafikRota", "url": "https://grafikrota.com/"}, "publisher": {"@type": "Organization", "name": "GrafikRota", "logo": {"@type": "ImageObject", "url": "https://grafikrota.com/assets/logo-512.png"}}, "mainEntityOfPage": "https://grafikrota.com/rehber/ethereum-grafik-yorum.html"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ethereum ile Bitcoin arasındaki fark nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Bitcoin daha çok dijital bir değer saklama aracı olarak görülür. Ethereum ise üzerinde akıllı sözleşmeler, merkeziyetsiz uygulamalar ve stablecoin'lerin çalıştığı bir platformdur; ETH bu ağda işlem ücretlerini ödemek için kullanılır."}}, {"@type": "Question", "name": "Ethereum grafiğinde hangi zaman dilimi kullanılmalı?", "acceptedAnswer": {"@type": "Answer", "text": "Kripto piyasası 7/24 açık olduğu için 1 saatlik grafik çok fazla gürültü içerebilir. Genel yön için günlük, kısa vadeli hareketler için 4 saatlik grafik daha sık kullanılır."}}, {"@type": "Question", "name": "ETH fiyatı neden Bitcoin'le birlikte hareket ediyor?", "acceptedAnswer": {"@type": "Answer", "text": "Kripto piyasasındaki genel risk iştahı büyük ölçüde Bitcoin'e bağlıdır. Bitcoin sert düştüğünde ya da yükseldiğinde ETH dahil altcoin'lerin çoğu aynı yönde, genellikle daha sert hareket eder."}}, {"@type": "Question", "name": "Ethereum grafiğini nereden görebilirim?", "acceptedAnswer": {"@type": "Answer", "text": "GrafikRota'nın ETH sayfasında canlı fiyatı, günlük grafiği ve teknik yorumu ücretsiz görebilir, Telegram'da /analiz eth yazarak istediğin zaman diliminde grafik alabilirsin."}}]}]</script>
+</head>
+<body data-yorum="son">
+  <div class="ticker" id="ticker" aria-label="Piyasa fiyatları"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="../#ozet">Piyasalar</a>
+        <a href="../grafik.html">Grafik çiz</a>
+        <a href="../piyasa/">Varlıklar</a>
+        <a href="../halka-arz/">Halka arz</a>
+        <a href="../rehber/" aria-current="page">Rehber</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <nav class="crumb" aria-label="Konum"><a href="../">Ana sayfa</a> › <a href="./">Rehber</a> › <span>Ethereum grafiği nasıl yorumlanır?</span></nav>
+    <article class="doc rh">
+      <h1>Ethereum grafiği nasıl yorumlanır?</h1>
+      <p class="meta">GrafikRota · 2 Aralık 2026</p>
+<p class="lead">Ethereum, Bitcoin'den sonra piyasa değeri en büyük kripto para. "Ethereum grafik", "eth grafik" ve "ethereum yorum" aramalarına cevap olarak bu rehberde ETH fiyatını nelerin etkilediğini ve <a href="../piyasa/eth.html">Ethereum grafiğini</a> nasıl okuyabileceğini anlatıyoruz.</p>
+
+<h2>Ethereum nedir?</h2>
+<p><strong>Ethereum</strong>, 2015'te Vitalik Buterin ve ekibinin hayata geçirdiği bir blokzincir platformudur. Bitcoin esas olarak para transferi ve değer saklama için tasarlanmışken, Ethereum üzerinde <strong>akıllı sözleşmeler</strong> çalıştırılabilir. Bu sayede merkeziyetsiz finans (DeFi) uygulamaları, NFT'ler ve USDT, USDC gibi stablecoin'lerin önemli bir kısmı Ethereum ağında yer alır.</p>
+<p>Ağın yerel para birimi <strong>ether (ETH)</strong>'dir. Ağda yapılan her işlem için ETH cinsinden ücret ödenir. Ethereum Eylül 2022'deki "Merge" güncellemesiyle madencilikten <strong>hisse kanıtı (proof of stake)</strong> sistemine geçti; artık ağın güvenliğini ETH kilitleyen (stake eden) doğrulayıcılar sağlıyor.</p>
+
+<h2>ETH fiyatını neler etkiler?</h2>
+<h3>Bitcoin'in yönü</h3>
+<p>Kripto piyasasının genel havasını büyük ölçüde <a href="../piyasa/btc.html">Bitcoin</a> belirler. BTC sert hareket ettiğinde ETH de genellikle aynı yöne, çoğu zaman daha sert gider. ETH grafiğine bakmadan önce Bitcoin grafiğine göz atmak iyi bir alışkanlıktır.</p>
+<h3>ETH/BTC oranı</h3>
+<p>Ethereum'un Bitcoin'e göre güçlenip zayıfladığını görmek için ETH/BTC paritesi izlenir. Bu oranın yükselmesi, piyasanın Ethereum'a Bitcoin'den daha fazla ilgi gösterdiği anlamına gelir.</p>
+<h3>ABD'deki spot Ethereum ETF'leri</h3>
+<p>ABD'de 2024'ten bu yana spot Ethereum ETF'leri işlem görüyor. Bu fonlara giren ya da çıkan para, kurumsal talebin bir göstergesi olarak takip edilir.</p>
+<h3>Ağ kullanımı ve güncellemeler</h3>
+<p>DeFi uygulamalarındaki hareketlilik, stablecoin hacmi, katman 2 ağlarının (Arbitrum, Optimism, Base gibi) kullanımı ve büyük ağ güncellemeleri, ETH'ye olan talebi etkileyen temel etkenler arasındadır.</p>
+<h3>Faiz ve risk iştahı</h3>
+<p>Kripto paralar riskli varlık olarak görüldüğü için Fed'in faiz kararları, dolar endeksi ve borsalardaki genel risk iştahı ETH'yi de etkiler.</p>
+
+<h2>Ethereum grafiği nasıl okunur?</h2>
+<p><a href="../piyasa/eth.html">ETH sayfasındaki</a> grafik ve otomatik yorumu okurken şu sırayı izleyebilirsin:</p>
+<ol>
+  <li><strong>Zaman dilimini seç:</strong> Kripto piyasası hafta sonu dahil 7/24 açıktır. 1 saatlik grafik çok fazla gürültü içerir; genel yön için <strong>günlük</strong>, kısa vadeli hareketler için <strong>4 saatlik</strong> grafik daha anlamlıdır.</li>
+  <li><strong>Trendi belirle:</strong> Fiyat <a href="ema-hareketli-ortalama.html">EMA 20, 50 ve 200</a>'ün üzerindeyse yükseliş, altındaysa düşüş eğilimi baskındır. Günlük EMA 200, kripto yatırımcılarının en çok takip ettiği uzun vadeli çizgidir.</li>
+  <li><strong>Momentumu kontrol et:</strong> <a href="rsi-nedir.html">RSI</a> ve <a href="macd-nedir.html">MACD</a>, hareketin gücünü gösterir. ETH'de RSI'ın aşırı bölgelere girip çıkması hisse senetlerine göre daha sık görülür.</li>
+  <li><strong>Seviyeleri işaretle:</strong> <a href="destek-direnc.html">Destek ve direnç</a> seviyelerinde, özellikle yuvarlak sayılarda (ör. 2.000, 3.000, 4.000 dolar), yoğun alım-satım emirleri birikir.</li>
+  <li><strong>Oynaklığı ölç:</strong> <a href="bollinger-bantlari.html">Bollinger bantlarının</a> daralması, kriptoda sık görülen sert kırılımların habercisi olabilir.</li>
+</ol>
+<p><strong>Dikkat:</strong> Kripto piyasasında gece yarısı ya da hafta sonu yüzde 10'u aşan hareketler görülebilir. Kaldıraçlı işlemlerde bu hareketler pozisyonların zorla kapatılmasına (likidasyon) yol açabilir.</p>
+
+<h2>ETH grafiğini ücretsiz takip et</h2>
+<ul>
+  <li><a href="../piyasa/eth.html">Ethereum fiyatı, yorum ve grafik sayfası</a>: canlı fiyat (dolar ve TL), günlük grafik ve teknik yorum.</li>
+  <li><a href="../grafik.html">Grafik çiz</a>: istediğin zaman diliminde canlı ETH grafiği.</li>
+  <li>Telegram'da <span class="cmd">/analiz eth</span> yaz, 1 saatlik, 4 saatlik ya da günlük grafiği seç. Kanalımızda her akşam kripto görünümü de paylaşılıyor.</li>
+</ul>
+<p>Diğer kripto paralar: <a href="../piyasa/btc.html">Bitcoin (BTC)</a>, <a href="../piyasa/sol.html">Solana (SOL)</a>, <a href="../piyasa/xrp.html">XRP</a>, <a href="../piyasa/bnb.html">BNB</a>, <a href="../piyasa/ada.html">Cardano (ADA)</a> ve <a href="../piyasa/avax.html">Avalanche (AVAX)</a>.</p>
+<p class="notice">Bu rehber eğitim ve bilgilendirme amaçlıdır, <strong>yatırım tavsiyesi değildir</strong>. Kripto paralar çok yüksek fiyat oynaklığı taşır.</p>
+
+      <h2>Sık sorulan sorular</h2>
+<details class="faq"><summary>Ethereum ile Bitcoin arasındaki fark nedir?</summary><p>Bitcoin daha çok dijital bir değer saklama aracı olarak görülür. Ethereum ise üzerinde akıllı sözleşmeler, merkeziyetsiz uygulamalar ve stablecoin&#x27;lerin çalıştığı bir platformdur; ETH bu ağda işlem ücretlerini ödemek için kullanılır.</p></details><details class="faq"><summary>Ethereum grafiğinde hangi zaman dilimi kullanılmalı?</summary><p>Kripto piyasası 7/24 açık olduğu için 1 saatlik grafik çok fazla gürültü içerebilir. Genel yön için günlük, kısa vadeli hareketler için 4 saatlik grafik daha sık kullanılır.</p></details><details class="faq"><summary>ETH fiyatı neden Bitcoin&#x27;le birlikte hareket ediyor?</summary><p>Kripto piyasasındaki genel risk iştahı büyük ölçüde Bitcoin&#x27;e bağlıdır. Bitcoin sert düştüğünde ya da yükseldiğinde ETH dahil altcoin&#x27;lerin çoğu aynı yönde, genellikle daha sert hareket eder.</p></details><details class="faq"><summary>Ethereum grafiğini nereden görebilirim?</summary><p>GrafikRota&#x27;nın ETH sayfasında canlı fiyatı, günlük grafiği ve teknik yorumu ücretsiz görebilir, Telegram&#x27;da /analiz eth yazarak istediğin zaman diliminde grafik alabilirsin.</p></details>
+    </article>
+    <div class="gp-cta">
+      <div>
+        <strong>Yeni halka arzları ilk sen öğren</strong>
+        <span>Telegram'da <span class="cmd">/halkaarz</span> yaz: son halka arzları, getirilerini gör ve istediğinin grafiğini tek dokunuşla iste. Tek bir hisse için <span class="cmd">/analiz citas</span> gibi borsa kodunu yazman yeterli.</span>
+      </div>
+      <a class="btn primary" href="https://t.me/grafikrota">Kanala katıl</a>
+    </div>
+
+    <section class="vp-rel"><h2>Diğer rehberler</h2><ul class="rh-list"><li><a href="nvidia-hisse.html">Nvidia hisse (NVDA): ne yapar, fiyatı ne etkiler, grafiği nasıl okunur?</a></li><li><a href="tesla-hisse.html">Tesla hisse (TSLA): fiyatı ne etkiler, grafiği nasıl yorumlanır?</a></li><li><a href="thy-hisse-thyao.html">THY hisse (THYAO) grafiği nasıl okunur?</a></li><li><a href="banka-hisseleri.html">Banka hisseleri: GARAN, AKBNK, YKBNK ve ISCTR nasıl takip edilir?</a></li><li><a href="ons-altin-gram-altin.html">Ons altın nedir? Gram altınla ilişkisi ve grafik yorumu</a></li><li><a href="anthropic-hisse-halka-arz.html">Anthropic hisse (ANT): halka arz, ilk işlem günü ve Türkiye&#x27;den alım</a></li><li><a href="abd-borsasi-saat-kacta-acilir.html">ABD borsası saat kaçta açılır? (Türkiye saatiyle)</a></li><li><a href="grafik-nasil-okunur.html">Teknik analiz grafiği nasıl okunur?</a></li><li><a href="halka-arz-nedir.html">Halka arz nedir, nasıl katılınır?</a></li><li><a href="halka-arz-kac-lot-duser.html">Halka arzda kaç lot düşer?</a></li><li><a href="ema-hareketli-ortalama.html">EMA nedir? EMA 20, 50 ve 200 ile trend okuma</a></li><li><a href="rsi-nedir.html">RSI nedir, nasıl yorumlanır?</a></li><li><a href="macd-nedir.html">MACD nedir, nasıl kullanılır?</a></li><li><a href="bollinger-bantlari.html">Bollinger bantları nedir, nasıl yorumlanır?</a></li><li><a href="destek-direnc.html">Destek ve direnç nasıl belirlenir?</a></li><li><a href="../halka-arz/">Halka arz takvimi ve getiriler</a></li></ul></section>
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:info@grafikrota.com">info@grafikrota.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="../gizlilik.html">Gizlilik</a>
+        <a href="../kullanim-sartlari.html">Kullanım şartları</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../halka.js?v=3" defer></script>
+  <script src="../ticker.js?v=5" defer></script>
+</body>
+</html>
