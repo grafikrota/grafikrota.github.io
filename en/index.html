@@ -14,6 +14,7 @@
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css?v=12">
+  <link rel="stylesheet" href="/hero.css?v=1">
   <link rel="alternate" hreflang="tr" href="https://grafikrota.com/">
   <link rel="alternate" hreflang="en" href="https://grafikrota.com/en/">
   <link rel="alternate" hreflang="x-default" href="https://grafikrota.com/">
@@ -58,7 +59,24 @@
             <a class="btn ghost" href="https://x.com/grafikrotatr">X</a>
           </div>
         </div>
-        <img class="shot" src="/assets/ornek-grafik.jpg" width="1080" height="1350" alt="Sample GrafikRota BTC chart: candles, EMA lines, Bollinger Bands, RSI and MACD panels">
+        <div class="hl" id="heroLive" aria-label="Live BTC/USDT chart">
+          <img class="shot" src="/assets/ornek-grafik.jpg" width="1080" height="1350" alt="Sample GrafikRota BTC chart: candles, EMA lines, Bollinger Bands, RSI and MACD panels">
+          <div class="hl-card">
+            <div class="hl-head">
+              <div><div class="hl-sym">BTC/USDT <span class="hl-live">LIVE</span></div><div class="hl-tf">4 Hour · Crypto</div></div>
+              <div><div class="hl-price">—</div><span class="hl-chg"></span></div>
+            </div>
+            <div class="hl-leg"><span><i style="background:#E8B04A"></i>EMA 20</span><span><i style="background:#5B8DEF"></i>EMA 50</span><span><i style="background:#C46BE0"></i>EMA 200</span><span><i style="background:rgba(140,154,184,.6)"></i>Bollinger (20,2)</span></div>
+            <div class="hl-main"></div>
+            <div class="hl-rsil">RSI (14) <b class="hl-rsiv"></b></div>
+            <div class="hl-rsi"></div>
+            <div class="hl-foot">
+              <div class="hl-tfs"><button type="button" data-tf="1h">1H</button><button type="button" data-tf="4h" class="on">4H</button><button type="button" data-tf="1d">1D</button></div>
+              <span>Live · Binance data · Not investment advice</span>
+              <a href="/en/chart.html?s=BTC">Open chart →</a>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
 
@@ -147,5 +165,7 @@
   </footer>
   <script src="/portal.js?v=5" defer></script>
   <script src="/ticker.js?v=5" defer></script>
+  <script src="/lightweight-charts.js?v=420" defer></script>
+  <script src="/hero-chart.js?v=2" defer></script>
 </body>
 </html>
