@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css?v=12">
-  <link rel="stylesheet" href="hero.css?v=2">
+  <link rel="stylesheet" href="hero.css?v=3">
   <link rel="alternate" hreflang="tr" href="https://grafikrota.com/">
   <link rel="alternate" hreflang="en" href="https://grafikrota.com/en/">
   <link rel="alternate" hreflang="x-default" href="https://grafikrota.com/">
@@ -147,6 +147,41 @@
           <a class="btn primary" href="https://t.me/grafikrota">Telegram kanalına katıl</a>
         </div>
       </div>
+    </section>
+
+    <section class="block" id="youtube">
+      <div class="wrap yt">
+        <div class="yt-txt">
+          <h2>3 dakikada GrafikRota rehberi</h2>
+          <p class="sub">Kanalda her gün neler var, <span class="cmd">/analiz</span> ile grafiğini nasıl alırsın ve grafikte EMA, RSI, MACD, Bollinger, destek-direnç nasıl okunur? Hepsini tek videoda anlattık.</p>
+          <ol class="yt-ch">
+            <li><span>0:13</span> GrafikRota nedir?</li>
+            <li><span>0:35</span> Her gün kanalda</li>
+            <li><span>1:03</span> Kendi grafiğini al</li>
+            <li><span>1:23</span> Grafik nasıl okunur?</li>
+            <li><span>2:18</span> Hangi piyasalar?</li>
+          </ol>
+          <a class="btn" href="https://www.youtube.com/watch?v=KqSgJt9z8Zg" rel="noopener">YouTube'da izle</a>
+        </div>
+        <button class="yt-vid" type="button" data-id="KqSgJt9z8Zg" aria-label="Videoyu oynat: GrafikRota tanıtım">
+          <img src="assets/youtube-tanitim.jpg" alt="GrafikRota tanıtım videosu kapağı" width="1280" height="720" loading="lazy">
+          <span class="yt-play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <script>
+        document.querySelectorAll('.yt-vid').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var f = document.createElement('iframe');
+            f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
+            f.title = 'GrafikRota tanıtım videosu';
+            f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            f.allowFullscreen = true;
+            b.replaceWith(f);
+            f.className = 'yt-vid';
+          });
+        });
+      </script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"GrafikRota Nedir? Telegram'da Ücretsiz Hisse Grafiği ve Grafik Okuma Rehberi","description":"GrafikRota Telegram kanalı, /analiz komutu ile 5 saniyede grafik ve grafik okuma (EMA, RSI, MACD, Bollinger, destek-direnç) rehberi.","thumbnailUrl":"https://grafikrota.com/assets/youtube-tanitim.jpg","uploadDate":"2026-12-03","duration":"PT3M11S","embedUrl":"https://www.youtube.com/embed/KqSgJt9z8Zg","contentUrl":"https://www.youtube.com/watch?v=KqSgJt9z8Zg","inLanguage":"tr"}</script>
     </section>
 
     <section class="block" id="piyasalar">
