@@ -27,3 +27,12 @@
 .hl-tfs button.on { background: var(--panel); color: var(--text); border-color: #2A3B60; }
 .hl-foot a { color: var(--gold); font-weight: 600; }
 @media (max-width: 760px) { .hl-main { height: 260px; } .hl-sym, .hl-price { font-size: 17px; } }
+
+/* ana sayfa: kanal tanıtım videosu */
+.tn{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:36px;align-items:center}
+.tn-vid{width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;border:1px solid var(--line,#1c2945);background:#0b1220;display:block}
+.tn-txt h2{margin-top:0}
+.tn-list{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:8px}
+.tn-list li{padding:10px 14px;border-radius:12px;background:rgba(28,41,69,.35)}
+.tn-list strong{color:var(--gold,#E8B04A);margin-right:8px}
+@media (max-width:720px){.tn{grid-template-columns:1fr;gap:20px}.tn-vid{max-width:300px;margin:0 auto}}
