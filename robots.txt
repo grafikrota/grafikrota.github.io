@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://grafikrota.com/sitemap.xml
+Sitemap: https://grafikrota.com/sitemap-gunluk.xml
