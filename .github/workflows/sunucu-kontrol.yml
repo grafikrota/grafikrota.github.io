@@ -1,0 +1,94 @@
+# GrafikRota sunucu kontrolü: her 5 dakikada bir sunucuyu dışarıdan yoklar.
+# Sunucu cevap vermezse ya da fiyat verisi 10 dakikadır güncellenmiyorsa GrafikRota botu
+# ADMIN_CHAT_ID'ye özelden yazar; düzelince "tekrar çalışıyor" der. Sorun sürerse saatte bir hatırlatır.
+# Gerekli depo sırları (Settings › Secrets and variables › Actions): TELEGRAM_BOT_TOKEN, ADMIN_CHAT_ID
+name: Sunucu kontrolü
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Deneme mesajı gönder"
+        type: boolean
+        default: true
+permissions: {}
+concurrency: sunucu-kontrol
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          path: durum.json
+          key: durum-${{ github.run_id }}
+          restore-keys: durum-
+      - name: Yokla ve gerekirse bildir
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.ADMIN_CHAT_ID }}
+          TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, datetime as dt
+          URL = "https://84-200-128-159.sslip.io/ticker.json"
+          now = time.time()
+
+          def send(text):
+              if not os.environ.get("TOKEN") or not os.environ.get("CHAT"):
+                  raise SystemExit("TELEGRAM_BOT_TOKEN / ADMIN_CHAT_ID sırları eksik")
+              data = json.dumps({"chat_id": os.environ["CHAT"], "text": text, "disable_web_page_preview": True}).encode()
+              req = urllib.request.Request(f"https://api.telegram.org/bot{os.environ['TOKEN']}/sendMessage",
+                                           data=data, headers={"Content-Type": "application/json"})
+              urllib.request.urlopen(req, timeout=20).read()
+
+          def check():
+              """(sorun, açıklama). 3 deneme, aralarında 20 sn: kısa ağ hıçkırıklarında alarm vermesin."""
+              why = ""
+              for i in range(3):
+                  try:
+                      with urllib.request.urlopen(URL, timeout=20) as r:
+                          t = json.load(r)["t"]
+                      age = (now - dt.datetime.fromisoformat(t).timestamp()) / 60
+                      if age <= 10:
+                          return None, ""
+                      why = f"Sunucu açık ama fiyat verisi {age:.0f} dakikadır güncellenmiyor (grafikrota-ticker servisi durmuş olabilir)."
+                  except Exception as e:
+                      why = f"Sunucuya ulaşılamıyor ({type(e).__name__})."
+                  if i < 2:
+                      time.sleep(20)
+              return "kapali" if "ulaşılamıyor" in why else "veri", why
+
+          if os.environ.get("TEST") == "true":
+              send("🔔 Deneme: GrafikRota sunucu kontrolü çalışıyor. Sunucu kapanırsa bu bot sana buradan haber verecek.")
+
+          try:
+              st = json.load(open("durum.json"))
+          except Exception:
+              st = {}
+          problem, why = check()
+          tr = dt.datetime.fromtimestamp(now, dt.timezone(dt.timedelta(hours=3))).strftime("%H:%M")
+          if problem:
+              first = not st.get("since")
+              if first or now - st.get("last", 0) >= 3600:
+                  if first:
+                      st["since"] = now
+                  dk = int((now - st["since"]) / 60)
+                  head = "⚠️ GrafikRota sunucusunda sorun" if first else f"⚠️ Sorun sürüyor ({dk} dakikadır)"
+                  todo = ("UltaHost › My Services › Manage › Start'a bas. Bot ve servisler açılışta kendiliğinden başlar."
+                          if problem == "kapali" else "Sunucu açık; servisleri kontrol etmek gerekiyor.")
+                  send(f"{head} ({tr})\n\n{why}\n\nNe yapmalı: {todo}\n\nEtkilenen: Telegram botu, otomatik videolar, sitedeki fiyat kartları.")
+                  st["last"] = now
+          elif st.get("since"):
+              dk = int((now - st["since"]) / 60)
+              send(f"✅ GrafikRota sunucusu tekrar çalışıyor ({tr}). Sorun yaklaşık {dk} dakika sürdü.")
+              st = {}
+          print("durum:", problem or "normal", why)
+          json.dump(st, open("durum.json", "w"))
+          PY
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: durum.json
+          key: durum-${{ github.run_id }}
