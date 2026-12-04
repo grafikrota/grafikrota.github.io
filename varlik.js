@@ -77,6 +77,7 @@
       T(" · Kaynak: ", " · Source: ") + src + (note ? " · " + note : "");
     $("vpCmd").textContent = "/analiz " + a.cmd;
   }).catch(function () {
+    if ($("vpList").textContent.indexOf("Yükleniyor") < 0 && $("vpList").textContent.indexOf("Loading") < 0) return;  // sayfada hazır yazılı veri varsa onu bırak
     $("vpList").innerHTML = T("<div><dt>Durum</dt><dd>Veri şu an alınamadı, biraz sonra tekrar dene.</dd></div>",
       "<div><dt>Status</dt><dd>Data is unavailable right now, please try again shortly.</dd></div>");
   });
