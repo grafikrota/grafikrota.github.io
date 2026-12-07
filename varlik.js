@@ -57,6 +57,42 @@
     if (when) $("vpTime").textContent = when;
   }
 
+  /* görünüm göstergesi: göstergelerin nötr özeti (al/sat dili bilerek yok) */
+  function gauge(g, name) {
+    var old = $("vpGauge");
+    if (!g) { if (old) old.remove(); return; }
+    var L = EN ? ["Strongly negative", "Negative", "Neutral", "Positive", "Strongly positive"]
+               : ["Güçlü negatif", "Negatif", "Nötr", "Pozitif", "Güçlü pozitif"];
+    var C = ["#E5566B", "#E08A6B", "#8C9AB8", "#7FCB9F", "#2FD08A"];
+    function pt(deg, r) { var a = deg * Math.PI / 180; return (100 + r * Math.cos(a)).toFixed(1) + " " + (100 - r * Math.sin(a)).toFixed(1); }
+    var arcs = "";
+    for (var i = 0; i < 5; i++) {
+      var a0 = 180 - i * 36 - 1, a1 = 180 - (i + 1) * 36 + 1;
+      arcs += '<path d="M' + pt(a0, 80) + " A80 80 0 0 1 " + pt(a1, 80) + '" stroke="' + C[i] +
+        '" stroke-width="16" fill="none" opacity="' + (i === g.seviye + 2 ? 1 : 0.35) + '"/>';
+    }
+    var ang = 180 - (Math.max(-5, Math.min(5, g.skor)) + 5) / 10 * 180;
+    var yon = function (v) { return v > 0 ? T("pozitif", "positive") : v < 0 ? T("negatif", "negative") : T("nötr", "neutral"); };
+    var cl = function (v) { return v > 0 ? "up" : v < 0 ? "down" : ""; };
+    var P = g.parca, parts = [
+      [T("EMA dizilimi", "EMA alignment"), P.ema], ["RSI " + g.rsi, P.rsi], ["MACD", P.macd], ["Bollinger", P.bb]];
+    var box = old || document.createElement("div");
+    box.id = "vpGauge";
+    box.className = "vp-gauge";
+    box.innerHTML = '<p class="vg-t">' + esc(T("Teknik göstergelere göre " + name + " görünümü", "Technical indicator summary for " + name)) +
+      ' <span>' + T("Günlük", "Daily") + '</span></p>' +
+      '<svg viewBox="0 0 200 118" role="img" aria-label="' + esc(L[g.seviye + 2]) + '">' + arcs +
+      '<line x1="100" y1="100" x2="' + pt(ang, 66).replace(" ", '" y2="') + '" stroke="#F2F4F8" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<circle cx="100" cy="100" r="6" fill="#F2F4F8"/></svg>' +
+      '<p class="vg-l" style="color:' + C[g.seviye + 2] + '">' + esc(L[g.seviye + 2]) + '</p>' +
+      '<ul class="vg-p">' + parts.map(function (x) {
+        return '<li>' + esc(x[0]) + ': <b class="' + cl(x[1]) + '">' + yon(x[1]) + "</b></li>";
+      }).join("") + "</ul>" +
+      '<p class="fine">' + T("Göstergelerin otomatik özetidir, yatırım tavsiyesi değildir.",
+        "An automatic summary of the indicators, not investment advice.") + "</p>";
+    if (!old) $("vpList").parentNode.insertBefore(box, $("vpList"));
+  }
+
   /* teknik görünüm */
   getJSON("analiz/" + encodeURIComponent(slug) + ".json").then(function (a) {
     var en = (EN && a.en) || {};
@@ -67,6 +103,7 @@
       [T("Destek", "Support"), fix((a.supports || []).join(" · ")) || "—"],
       [T("Direnç", "Resistance"), fix((a.resistances || []).join(" · ")) || "—"]
     ];
+    gauge(a.gorunum, a.display || "");
     $("vpList").innerHTML = rows.map(function (r) {
       return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
     }).join("");

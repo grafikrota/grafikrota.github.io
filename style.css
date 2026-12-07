@@ -376,3 +376,15 @@ nav.links .lang-sw:hover { border-color: var(--gold); color: var(--gold); }
   header.top nav.links .nav-cta { padding: 4px 10px; font-size: 14px; }
   header.top nav.links a:not(.lang-sw):not(.nav-cta) { font-size: 13px; }
 }
+
+/* görünüm göstergesi (varlık sayfaları) */
+.vp-gauge { text-align: center; margin: 4px 0 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.vp-gauge .vg-t { margin: 0 0 6px; font-weight: 700; font-size: 15.5px; }
+.vp-gauge .vg-t span { color: var(--muted); font-weight: 600; font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
+.vp-gauge svg { width: 100%; max-width: 260px; display: block; margin: 0 auto; }
+.vp-gauge .vg-l { margin: 2px 0 10px; font-weight: 800; font-size: 18px; }
+.vp-gauge .vg-p { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 14px; color: var(--muted); }
+.vp-gauge .vg-p b { font-weight: 700; color: var(--muted); }
+.vp-gauge .vg-p b.up { color: var(--green); }
+.vp-gauge .vg-p b.down { color: var(--red); }
+.vp-gauge .fine { margin: 0; }
