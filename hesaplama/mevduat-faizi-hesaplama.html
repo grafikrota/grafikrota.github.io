@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mevduat Faizi Hesaplama 2026: Stopaj Dahil Net Faiz | GrafikRota</title>
+  <meta name="description" content="Vadeli mevduat faizi hesaplama aracı: tutar, faiz oranı ve vade gir; brüt faiz, stopaj kesintisi ve net faiz gelirini anında gör. Güncel stopaj oranları ve örnek hesaplama.">
+  <meta property="og:title" content="Mevduat Faizi Hesaplama 2026: Stopaj Dahil Net Faiz | GrafikRota">
+  <meta property="og:description" content="Vadeli mevduat faizi hesaplama aracı: tutar, faiz oranı ve vade gir; brüt faiz, stopaj kesintisi ve net faiz gelirini anında gör. Güncel stopaj oranları ve örnek hesaplama.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/hesaplama/mevduat-faizi-hesaplama.html">
+  <link rel="canonical" href="https://grafikrota.com/hesaplama/mevduat-faizi-hesaplama.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=13">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrafikRota", "item": "https://grafikrota.com/"}, {"@type": "ListItem", "position": 2, "name": "Hesaplama", "item": "https://grafikrota.com/hesaplama/"}, {"@type": "ListItem", "position": 3, "name": "Mevduat faizi", "item": "https://grafikrota.com/hesaplama/mevduat-faizi-hesaplama.html"}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Mevduat Faizi Hesaplama", "url": "https://grafikrota.com/hesaplama/mevduat-faizi-hesaplama.html", "description": "Vadeli mevduat faizi hesaplama aracı: tutar, faiz oranı ve vade gir; brüt faiz, stopaj kesintisi ve net faiz gelirini anında gör. Güncel stopaj oranları ve örnek hesaplama.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "tr", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}, "publisher": {"@type": "Organization", "name": "GrafikRota", "url": "https://grafikrota.com/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mevduat faizi günlük mü hesaplanır?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Vadeli mevduatta faiz, yıllık oranın 365'e bölünüp vade gün sayısıyla çarpılmasıyla hesaplanır. Bu yüzden 32 günlük vade ile 31 günlük vadenin faizi farklıdır."}}, {"@type": "Question", "name": "Stopaj nedir, kim keser?", "acceptedAnswer": {"@type": "Answer", "text": "Stopaj, faiz gelirinden kaynakta kesilen gelir vergisidir. Banka, vade sonunda faizi hesaba yatırırken stopajı keserek devlete öder; ayrıca beyanname vermen gerekmez."}}, {"@type": "Question", "name": "Brüt faiz ile net faiz arasındaki fark nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Brüt faiz stopaj kesilmeden önceki faizdir. Net faiz, stopaj düşüldükten sonra hesabına geçen tutardır. Bankaları karşılaştırırken net tutara bakmak daha doğrudur."}}, {"@type": "Question", "name": "Vade sonunda para otomatik yenilenir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Çoğu bankada vadeli hesap, vade sonunda aynı vadeyle ve o günkü oranla otomatik yenilenir. Yenileme ayarını bankanın uygulamasından görebilir ve değiştirebilirsin."}}]}]</script>
+  <link rel="stylesheet" href="../hesap.css?v=1">
+</head>
+<body>
+  <div class="ticker" id="ticker" aria-label="Piyasa fiyatları"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="../#ozet">Piyasalar</a>
+        <a href="../grafik.html">Grafik çiz</a>
+        <a href="../piyasa/">Varlıklar</a>
+        <a href="../halka-arz/">Halka arz</a>
+        <a href="../hesaplama/" aria-current="page">Hesaplama</a>
+        <a href="../rehber/">Rehber</a>
+        <a href="../gunluk/">Günlük</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <nav class="crumb" aria-label="Konum"><a href="../">Ana sayfa</a> › <a href="./">Hesaplama</a> › <span>Mevduat faizi</span></nav>
+    <article class="doc rh hs">
+      <h1>Mevduat faizi hesaplama</h1>
+      <p class="meta">GrafikRota · Oranlar 10 Aralık 2026 itibarıyla</p>
+      <p class="lead">Vadeli mevduat hesabına yatırdığın paranın vade sonunda ne kadar faiz geliri getireceğini hesapla. Araç brüt faizi, kesilen stopaj vergisini ve elinize geçecek net tutarı gösterir.</p>
+      <form class="hs-form" id="mevduatForm" data-stopaj='[[182, 17.5], [365, 15.0], [99999, 10.0]]' onsubmit="return false">
+        <label>Yatırılacak tutar (TL)<input id="mTutar" type="number" inputmode="decimal" min="0" step="any" value="100000"></label>
+        <label>Yıllık faiz oranı (brüt, %)<input id="mFaiz" type="number" inputmode="decimal" min="0" step="any" value="40"></label>
+        <label>Vade (gün)<input id="mGun" type="number" inputmode="numeric" min="1" step="1" value="32"></label>
+        <label>Stopaj oranı (%)<input id="mStopaj" type="number" inputmode="decimal" min="0" max="100" step="any" value="17.5"><small>Vadeye göre kendiliğinden seçilir, istersen değiştir.</small></label>
+      </form>
+      <div class="hs-out" id="mevduatSonuc" aria-live="polite"></div>
+
+      <h2>Mevduat faizi nasıl hesaplanır?</h2>
+      <p>Bankalar vadeli mevduatta faizi gün esasına göre hesaplar. Formül şöyledir:</p>
+      <p class="hs-formul">Brüt faiz = Tutar × Yıllık faiz oranı × Gün ÷ 365</p>
+      <p>Bu tutardan devlet adına <strong>stopaj</strong> (gelir vergisi kesintisi) düşülür. Kalan tutar net faiz gelirindir:</p>
+      <p class="hs-formul">Net faiz = Brüt faiz × (1 − Stopaj oranı)</p>
+      <p><strong>Örnek:</strong> 100.000 TL, yıllık %40 faiz ve 32 gün vadede brüt faiz 100.000 × 0,40 × 32 ÷ 365 = 3.506,85 TL olur. %17,5 stopaj (613,70 TL) düşüldüğünde net faiz 2.893,15 TL, vade sonunda hesaptaki toplam 102.893,15 TL olur.</p>
+
+      <h2>Güncel TL mevduat stopaj oranları</h2>
+      <table class="hs-tablo"><thead><tr><th>Vade</th><th>Stopaj</th></tr></thead><tbody><tr><td>6 aya kadar (vadesiz dahil)</td><td>%17,5</td></tr><tr><td>1 yıla kadar</td><td>%15,0</td></tr><tr><td>1 yıldan uzun</td><td>%10,0</td></tr></tbody></table>
+      <p>Oranlar Cumhurbaşkanı Kararı ile belirlenir ve zaman zaman değişir. Hesabın açıldığı ya da vadenin yenilendiği tarihte geçerli oran uygulanır. Döviz mevduatında oranlar farklıdır.</p>
+
+      <h2>Hesaplarken nelere dikkat edilmeli?</h2>
+      <ul>
+        <li><strong>Brüt ve net oran:</strong> Bankaların ilan ettiği oran genelde brüttür. Karşılaştırırken net tutara bak.</li>
+        <li><strong>Vade yenilemesi:</strong> Vade sonunda faiz anaparaya eklenip yeniden yatırılırsa sonraki dönemde faiz, büyümüş tutar üzerinden işler.</li>
+        <li><strong>Hoş geldin faizi:</strong> Bazı bankalar yalnızca yeni para ve ilk vade için yüksek oran uygular; sonraki vadelerde oran düşebilir.</li>
+        <li><strong>Mevduat güvencesi:</strong> TMSF, kişi başına ve banka başına belirli bir tutara kadar mevduatı güvence altına alır. Güncel limiti TMSF'nin sitesinden kontrol et.</li>
+      </ul>
+      <h2>Sık sorulan sorular</h2><details class="faq"><summary>Mevduat faizi günlük mü hesaplanır?</summary><p>Evet. Vadeli mevduatta faiz, yıllık oranın 365&#x27;e bölünüp vade gün sayısıyla çarpılmasıyla hesaplanır. Bu yüzden 32 günlük vade ile 31 günlük vadenin faizi farklıdır.</p></details><details class="faq"><summary>Stopaj nedir, kim keser?</summary><p>Stopaj, faiz gelirinden kaynakta kesilen gelir vergisidir. Banka, vade sonunda faizi hesaba yatırırken stopajı keserek devlete öder; ayrıca beyanname vermen gerekmez.</p></details><details class="faq"><summary>Brüt faiz ile net faiz arasındaki fark nedir?</summary><p>Brüt faiz stopaj kesilmeden önceki faizdir. Net faiz, stopaj düşüldükten sonra hesabına geçen tutardır. Bankaları karşılaştırırken net tutara bakmak daha doğrudur.</p></details><details class="faq"><summary>Vade sonunda para otomatik yenilenir mi?</summary><p>Çoğu bankada vadeli hesap, vade sonunda aynı vadeyle ve o günkü oranla otomatik yenilenir. Yenileme ayarını bankanın uygulamasından görebilir ve değiştirebilirsin.</p></details>
+      <p class="notice">Hesaplama bilgilendirme amaçlıdır; bankaların uyguladığı faiz, vergi ve masraflar farklı olabilir. Kesin tutar için bankanın size sunduğu teklif ve ödeme planı esas alınır. Yatırım tavsiyesi değildir.</p>
+    </article>
+    <section class="vp-rel"><h2>Diğer araçlar ve rehberler</h2><ul class="rh-list"><li><a href="kredi-hesaplama.html">Kredi hesaplama (KKDF, BSMV dahil taksit ve ödeme planı)</a></li><li><a href="../rehber/banka-hisseleri.html">Banka hisseleri nasıl takip edilir?</a></li><li><a href="../grafik.html">Ücretsiz hisse ve kripto grafiği çiz</a></li></ul></section>
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:info@grafikrota.com">info@grafikrota.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="https://www.tiktok.com/@grafikrota">TikTok</a>
+        <a href="../gizlilik.html">Gizlilik</a>
+        <a href="../kullanim-sartlari.html">Kullanım şartları</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../hesap.js?v=1" defer></script>
+  <script src="../ticker.js?v=5" defer></script>
+</body>
+</html>

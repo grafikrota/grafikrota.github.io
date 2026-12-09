@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kredi Hesaplama 2026: KKDF ve BSMV Dahil Taksit, Ödeme Planı | GrafikRota</title>
+  <meta name="description" content="Kredi hesaplama aracı: ihtiyaç, taşıt ve konut kredisi için tutar, aylık faiz ve vade gir; KKDF ve BSMV dahil aylık taksiti, toplam geri ödemeyi ve ay ay ödeme planını gör.">
+  <meta property="og:title" content="Kredi Hesaplama 2026: KKDF ve BSMV Dahil Taksit, Ödeme Planı | GrafikRota">
+  <meta property="og:description" content="Kredi hesaplama aracı: ihtiyaç, taşıt ve konut kredisi için tutar, aylık faiz ve vade gir; KKDF ve BSMV dahil aylık taksiti, toplam geri ödemeyi ve ay ay ödeme planını gör.">
+  <meta property="og:image" content="https://grafikrota.com/assets/ornek-grafik.jpg">
+  <meta property="og:url" content="https://grafikrota.com/hesaplama/kredi-hesaplama.html">
+  <link rel="canonical" href="https://grafikrota.com/hesaplama/kredi-hesaplama.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=13">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrafikRota", "item": "https://grafikrota.com/"}, {"@type": "ListItem", "position": 2, "name": "Hesaplama", "item": "https://grafikrota.com/hesaplama/"}, {"@type": "ListItem", "position": 3, "name": "Kredi hesaplama", "item": "https://grafikrota.com/hesaplama/kredi-hesaplama.html"}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Kredi Hesaplama", "url": "https://grafikrota.com/hesaplama/kredi-hesaplama.html", "description": "Kredi hesaplama aracı: ihtiyaç, taşıt ve konut kredisi için tutar, aylık faiz ve vade gir; KKDF ve BSMV dahil aylık taksiti, toplam geri ödemeyi ve ay ay ödeme planını gör.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "tr", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}, "publisher": {"@type": "Organization", "name": "GrafikRota", "url": "https://grafikrota.com/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "KKDF ve BSMV taksite dahil mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Bankaların ödeme planındaki aylık taksit faiz, KKDF ve BSMV'yi birlikte içerir. Bu araç da taksiti vergiler dahil hesaplar ve ödeme planında her birini ayrı gösterir."}}, {"@type": "Question", "name": "Konut kredisinde vergi var mı?", "acceptedAnswer": {"@type": "Answer", "text": "İlk konut için kullanılan konut kredilerinde KKDF ve BSMV alınmaz. Kredi kullanılırken üzerinde kayıtlı başka konutu olanlar için faize BSMV eklenir."}}, {"@type": "Question", "name": "Dosya masrafı ne kadar olabilir?", "acceptedAnswer": {"@type": "Answer", "text": "Tüketici kredilerinde dosya masrafı yasal olarak kredi tutarının binde 5'ini geçemez. Bazı bankalar kampanyalarda dosya masrafı almaz."}}, {"@type": "Question", "name": "Aylık faiz ile yıllık faiz arasındaki ilişki nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Bankalar tüketici kredilerinde oranı genelde aylık olarak ilan eder. Kabaca yıllık oran aylık oranın 12 katıdır; ancak gerçek yıllık maliyet, bileşik faiz, vergi ve masraflarla daha yüksektir."}}]}]</script>
+  <link rel="stylesheet" href="../hesap.css?v=1">
+</head>
+<body>
+  <div class="ticker" id="ticker" aria-label="Piyasa fiyatları"><div class="ticker-track" id="tickerTrack"></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt=""> <span>Grafik<span class="r">Rota</span></span></a>
+      <nav class="links">
+        <a href="../#ozet">Piyasalar</a>
+        <a href="../grafik.html">Grafik çiz</a>
+        <a href="../piyasa/">Varlıklar</a>
+        <a href="../halka-arz/">Halka arz</a>
+        <a href="../hesaplama/" aria-current="page">Hesaplama</a>
+        <a href="../rehber/">Rehber</a>
+        <a href="../gunluk/">Günlük</a>
+        <a class="nav-cta" href="https://t.me/grafikrota">Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <nav class="crumb" aria-label="Konum"><a href="../">Ana sayfa</a> › <a href="./">Hesaplama</a> › <span>Kredi hesaplama</span></nav>
+    <article class="doc rh hs">
+      <h1>Kredi hesaplama</h1>
+      <p class="meta">GrafikRota · Oranlar 10 Aralık 2026 itibarıyla</p>
+      <p class="lead">Kredi tutarını, aylık faiz oranını ve vadeyi gir; vergiler (KKDF ve BSMV) dahil aylık taksiti, toplam geri ödemeyi ve ay ay ödeme planını gör.</p>
+      <form class="hs-form" id="krediForm" onsubmit="return false">
+        <label>Kredi türü<select id="kTur"><option value="ihtiyac" data-kkdf="15" data-bsmv="15">İhtiyaç kredisi</option><option value="tasit" data-kkdf="15" data-bsmv="15">Taşıt kredisi</option><option value="konut1" data-kkdf="0" data-bsmv="0">Konut kredisi (ilk konut)</option><option value="konut2" data-kkdf="0" data-bsmv="15">Konut kredisi (ikinci konut)</option></select></label>
+        <label>Kredi tutarı (TL)<input id="kTutar" type="number" inputmode="decimal" min="0" step="any" value="100000"></label>
+        <label>Aylık faiz oranı (%)<input id="kFaiz" type="number" inputmode="decimal" min="0" step="any" value="3.5"></label>
+        <label>Vade (ay)<input id="kVade" type="number" inputmode="numeric" min="1" max="360" step="1" value="12"></label>
+        <label>KKDF (%)<input id="kKkdf" type="number" inputmode="decimal" min="0" step="any" value="15"></label>
+        <label>BSMV (%)<input id="kBsmv" type="number" inputmode="decimal" min="0" step="any" value="15"></label>
+        <label>Dosya masrafı (TL)<input id="kMasraf" type="number" inputmode="decimal" min="0" step="any" value="0"><small>Yasal üst sınır kredi tutarının binde 5'idir.</small></label>
+      </form>
+      <div class="hs-out" id="krediSonuc" aria-live="polite"></div>
+      <details class="hs-plan" id="krediPlanKutu"><summary>Ay ay ödeme planı</summary><div class="hs-kay"><table class="hs-tablo" id="krediPlan"></table></div></details>
+
+      <h2>Kredi taksiti nasıl hesaplanır?</h2>
+      <p>Bankalar tüketici kredilerinde eşit taksitli ödeme planı kullanır. Her ay aynı tutarı ödersin. İlk aylarda taksitin büyük kısmı faiz ve vergi, son aylarda ise anaparadır.</p>
+      <p>Vergiler faizin üzerine eklendiği için hesapta vergili aylık oran kullanılır:</p>
+      <p class="hs-formul">Vergili oran = Aylık faiz × (1 + KKDF + BSMV)</p>
+      <p class="hs-formul">Taksit = Tutar × Oran ÷ (1 − (1 + Oran)<sup>−Vade</sup>)</p>
+      <p><strong>Örnek:</strong> 100.000 TL, aylık %3,5 faiz ve 12 ay vadeli ihtiyaç kredisinde vergili oran %3,5 × 1,30 = %4,55 olur. Aylık taksit yaklaşık 10.998 TL, toplam geri ödeme yaklaşık 131.976 TL'dir.</p>
+
+      <h2>KKDF ve BSMV nedir?</h2>
+      <p><strong>KKDF</strong> (Kaynak Kullanımını Destekleme Fonu) ve <strong>BSMV</strong> (Banka ve Sigorta Muameleleri Vergisi), kredinin faizine eklenen yasal kesintilerdir. Banka bunları senden taksitle birlikte tahsil edip devlete öder. Oranlar kredi türüne göre değişir:</p>
+      <table class="hs-tablo"><thead><tr><th>Kredi türü</th><th>KKDF</th><th>BSMV</th></tr></thead><tbody><tr><td>İhtiyaç kredisi</td><td>%15</td><td>%15</td></tr><tr><td>Taşıt kredisi</td><td>%15</td><td>%15</td></tr><tr><td>Konut kredisi (ilk konut)</td><td>%0</td><td>%0</td></tr><tr><td>Konut kredisi (ikinci konut)</td><td>%0</td><td>%15</td></tr></tbody></table>
+      <p>Konut kredisinde BSMV muafiyeti, kredi kullanıldığı tarihte üzerinde kayıtlı konutu olmayanlar için geçerlidir. Ticari krediler ve iş amaçlı taşıt kredilerinde oranlar farklıdır. Oranlar mevzuatla değişebilir; bankanın ödeme planındaki vergi satırları esas alınır.</p>
+
+      <h2>Kredi çekmeden önce kontrol listesi</h2>
+      <ul>
+        <li><strong>Toplam geri ödemeye bak:</strong> Düşük taksit, uzun vade yüzünden daha yüksek toplam ödeme anlamına gelebilir.</li>
+        <li><strong>Yıllık maliyet oranı:</strong> Bankanın verdiği sözleşme öncesi bilgi formundaki "yıllık maliyet oranı", faiz, vergi ve masrafların hepsini içerir.</li>
+        <li><strong>Erken kapatma:</strong> Tüketici kredisini vadesinden önce kapatırsan kalan sürenin faizi ödenmez; bazı kredilerde küçük bir erken ödeme ücreti olabilir.</li>
+        <li><strong>Sigorta:</strong> Hayat sigortası çoğu zaman isteğe bağlıdır; zorunlu tutulmadığını bankaya sorabilirsin.</li>
+      </ul>
+      <h2>Sık sorulan sorular</h2><details class="faq"><summary>KKDF ve BSMV taksite dahil mi?</summary><p>Evet. Bankaların ödeme planındaki aylık taksit faiz, KKDF ve BSMV&#x27;yi birlikte içerir. Bu araç da taksiti vergiler dahil hesaplar ve ödeme planında her birini ayrı gösterir.</p></details><details class="faq"><summary>Konut kredisinde vergi var mı?</summary><p>İlk konut için kullanılan konut kredilerinde KKDF ve BSMV alınmaz. Kredi kullanılırken üzerinde kayıtlı başka konutu olanlar için faize BSMV eklenir.</p></details><details class="faq"><summary>Dosya masrafı ne kadar olabilir?</summary><p>Tüketici kredilerinde dosya masrafı yasal olarak kredi tutarının binde 5&#x27;ini geçemez. Bazı bankalar kampanyalarda dosya masrafı almaz.</p></details><details class="faq"><summary>Aylık faiz ile yıllık faiz arasındaki ilişki nedir?</summary><p>Bankalar tüketici kredilerinde oranı genelde aylık olarak ilan eder. Kabaca yıllık oran aylık oranın 12 katıdır; ancak gerçek yıllık maliyet, bileşik faiz, vergi ve masraflarla daha yüksektir.</p></details>
+      <p class="notice">Hesaplama bilgilendirme amaçlıdır; bankaların uyguladığı faiz, vergi ve masraflar farklı olabilir. Kesin tutar için bankanın size sunduğu teklif ve ödeme planı esas alınır. Yatırım tavsiyesi değildir.</p>
+    </article>
+    <section class="vp-rel"><h2>Diğer araçlar ve rehberler</h2><ul class="rh-list"><li><a href="mevduat-faizi-hesaplama.html">Mevduat faizi hesaplama (stopaj dahil net faiz geliri)</a></li><li><a href="../rehber/banka-hisseleri.html">Banka hisseleri nasıl takip edilir?</a></li><li><a href="../grafik.html">Ücretsiz hisse ve kripto grafiği çiz</a></li></ul></section>
+  </main>
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 GrafikRota · <a href="mailto:info@grafikrota.com">info@grafikrota.com</a></span>
+      <nav>
+        <a href="https://t.me/grafikrota">Telegram</a>
+        <a href="https://www.youtube.com/@grafikrota">YouTube</a>
+        <a href="https://www.instagram.com/grafikrota">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597002301055">Facebook</a>
+        <a href="https://x.com/grafikrotatr">X</a>
+        <a href="https://www.tiktok.com/@grafikrota">TikTok</a>
+        <a href="../gizlilik.html">Gizlilik</a>
+        <a href="../kullanim-sartlari.html">Kullanım şartları</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../hesap.js?v=1" defer></script>
+  <script src="../ticker.js?v=5" defer></script>
+</body>
+</html>
