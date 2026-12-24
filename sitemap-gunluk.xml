@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://grafikrota.com/gunluk/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://grafikrota.com/gunluk/arsiv.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.4</priority></url>
+  <url><loc>https://grafikrota.com/gunluk/</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://grafikrota.com/gunluk/arsiv.html</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.4</priority></url>
+  <url><loc>https://grafikrota.com/gunluk/2026-12-24-paseu.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://grafikrota.com/gunluk/2026-12-24-nvda.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://grafikrota.com/gunluk/2026-12-24-bimas.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://grafikrota.com/gunluk/2026-12-24-gram-altin.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://grafikrota.com/gunluk/2026-12-23-astor.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://grafikrota.com/gunluk/2026-12-23-isctr.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://grafikrota.com/gunluk/2026-12-23-odine.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
