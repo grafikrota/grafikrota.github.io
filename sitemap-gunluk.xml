@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://grafikrota.com/gunluk/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://grafikrota.com/gunluk/arsiv.html</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.4</priority></url>
+  <url><loc>https://grafikrota.com/gunluk/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://grafikrota.com/gunluk/arsiv.html</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.4</priority></url>
+  <url><loc>https://grafikrota.com/gunluk/2027-01-02-brent.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://grafikrota.com/gunluk/2027-01-02-petrol.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://grafikrota.com/gunluk/2027-01-02-gumus.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://grafikrota.com/gunluk/2027-01-02-nvda.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://grafikrota.com/gunluk/2027-01-01-altin.html</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://grafikrota.com/gunluk/2027-01-01-kontr.html</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://grafikrota.com/gunluk/2027-01-01-gram-gumus.html</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
